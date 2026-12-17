@@ -40,3 +40,4 @@ dotnet run --project src/Smartera.Web      # then open the URL it prints
 - Backend, API and login provider are unchanged.
 - No new third-party packages without approval.
 # smartera-tool-blazor
+# smartera-tool-blazor
