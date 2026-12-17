@@ -41,3 +41,4 @@ dotnet run --project src/Smartera.Web      # then open the URL it prints
 - No new third-party packages without approval.
 # smartera-tool-blazor
 # smartera-tool-blazor
+# smartera-tool-blazor
