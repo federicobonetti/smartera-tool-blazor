@@ -1,0 +1,64 @@
+@page "/sip/{SipId}"
+@page "/sip/{SipId}/{Code}"
+@using Smartera.Web.Board
+@inject AppState State
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@sip.GetTitle()</PageTitle>
+    @if (tile == null)
+    {
+        <main class="page">
+            <header><h1>@Heading</h1></header>
+            <div class="canvas">
+                <IngredientBoard Sip="sip" SelectedSessions="selected" OnOpen="t => Navigation.NavigateTo(Links.Board(sip, t))" />
+            </div>
+            @* Unity: the dashboard (left of the board) and the badge panel (top right) belong to the board only. *@
+            <div class="side"><Dashboard Sip="sip" /></div>
+            <div class="shelf"><BadgeShelf Sip="sip" /></div>
+            <footer>
+                <SessionChips Sessions="sip.GetSessions().Select(s => s.sessionNumber)" Selected="selected" OnChanged="StateHasChanged" />
+            </footer>
+        </main>
+    }
+    else
+    {
+        @* Unity's instance view has no heading: the breadcrumb names the ingredient. The grid covers the window as
+           Unity's camera; the back arrow and the session filters sit over it at the bottom left. *@
+        <main class="instances">
+            <h1 class="visually-hidden">@Heading</h1>
+            <InstanceGrid @key="(sip, tile)" Sip="sip" SelectedSessions="selected" Title="@Heading"
+                          Ingredient="@(tile.Code == BoardLayout.All ? null : BoardLayout.FindIngredient(sip, tile))" />
+            <div class="corner">
+                <a class="back" href="@Links.Board(sip)" aria-label="@Localization.CapGet("board")"><Icon Name="back" /></a>
+                <SessionChips Sessions="sip.GetSessions().Select(s => s.sessionNumber)" Selected="selected" OnChanged="StateHasChanged" />
+            </div>
+        </main>
+    }
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+    [Parameter] public string? Code { get; set; }
+
+    private readonly HashSet<int> selected = new();
+    private SIP? sip;
+    private BoardTile? tile;
+
+    private string Heading => tile == null ? sip!.GetTitle() : Links.Label(tile);
+
+    protected override void OnParametersSet()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        tile = BoardLayout.Tiles.FirstOrDefault(t => t.Code == Code);
+        if (sip == null || (Code != null && tile == null))
+        {
+            Navigation.NavigateTo(sip == null ? "" : Links.Board(sip), replace: true);
+            return;
+        }
+        selected.Clear(); // as in Unity, the session filter starts empty in every view
+        State.Show(sip, tile);
+        if (tile != null && tile.Code != BoardLayout.All) FeedbackManager.IngredientOpened(BoardLayout.FindIngredient(sip, tile));
+    }
+}

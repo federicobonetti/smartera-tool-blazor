@@ -1,0 +1,11 @@
+# Build output
+bin/
+obj/
+# Copies of the Unity assets, made at build time from ../Hexagons (see Smartera.Web.csproj, UnityAsset)
+src/Smartera.Web/wwwroot/unity/
+# macOS and editors
+.DS_Store
+.vs/
+.vscode/
+.idea/
+*.user

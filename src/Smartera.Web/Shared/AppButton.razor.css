@@ -1,0 +1,33 @@
+/* Colours come from theme.css; each style only says which of its variables to use. */
+.app-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.2rem;
+    padding: 0.4rem 1rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: var(--b-normal);
+    color: var(--b-text, #222);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+.app-button:hover:not(:disabled) { background: var(--b-highlighted); }
+.app-button:active:not(:disabled) { background: var(--b-pressed); }
+.app-button:focus-visible { background: var(--b-selected); outline: 3px solid var(--color-active); outline-offset: 2px; }
+.app-button:disabled { background: var(--b-disabled); cursor: not-allowed; opacity: 0.7; }
+
+.app-button.button { --b-normal: var(--button-normal); --b-highlighted: var(--button-highlighted); --b-pressed: var(--button-pressed); --b-selected: var(--button-selected); --b-disabled: var(--button-disabled); }
+.app-button.negative { --b-normal: var(--button-negative-normal); --b-highlighted: var(--button-negative-highlighted); --b-pressed: var(--button-negative-pressed); --b-selected: var(--button-negative-selected); --b-disabled: var(--button-negative-disabled); }
+.app-button.positive { --b-normal: var(--button-positive-normal); --b-highlighted: var(--button-positive-highlighted); --b-pressed: var(--button-positive-pressed); --b-selected: var(--button-positive-selected); --b-disabled: var(--button-positive-disabled); }
+.app-button.theme { --b-normal: var(--button-theme-normal); --b-highlighted: var(--button-theme-highlighted); --b-pressed: var(--button-theme-pressed); --b-selected: var(--button-theme-selected); --b-disabled: var(--button-theme-disabled); --b-text: #fff; }
+.app-button.light { --b-normal: var(--button-light-normal); --b-highlighted: var(--button-light-highlighted); --b-pressed: var(--button-light-pressed); --b-selected: var(--button-light-selected); --b-disabled: var(--button-light-disabled); }
+.app-button.theme-light { --b-normal: var(--button-theme-light-normal); --b-highlighted: var(--button-theme-light-highlighted); --b-pressed: var(--button-theme-light-pressed); --b-selected: var(--button-theme-light-selected); --b-disabled: var(--button-theme-light-disabled); }
+.app-button.theme-alt { --b-normal: var(--button-theme-alt-normal); --b-highlighted: var(--button-theme-alt-highlighted); --b-pressed: var(--button-theme-alt-pressed); --b-selected: var(--button-theme-alt-selected); --b-disabled: var(--button-theme-alt-disabled); }
+.app-button.purple { --b-normal: var(--button-purple-normal); --b-highlighted: var(--button-purple-highlighted); --b-pressed: var(--button-purple-pressed); --b-selected: var(--button-purple-selected); --b-disabled: var(--button-purple-disabled); --b-text: #000; }
+.app-button.purple-light { --b-normal: var(--button-purple-light-normal); --b-highlighted: var(--button-purple-light-highlighted); --b-pressed: var(--button-purple-light-pressed); --b-selected: var(--button-purple-light-selected); --b-disabled: var(--button-purple-light-disabled); }
+.app-button.important { --b-normal: var(--button-important-normal); --b-highlighted: var(--button-important-highlighted); --b-pressed: var(--button-important-pressed); --b-selected: var(--button-important-selected); --b-disabled: var(--button-important-disabled); }
+.app-button.dark { --b-normal: var(--button-dark-normal); --b-highlighted: var(--button-dark-highlighted); --b-pressed: var(--button-dark-pressed); --b-selected: var(--button-dark-selected); --b-disabled: var(--button-dark-disabled); --b-text: #000; }

@@ -1,0 +1,15 @@
+.message { display: flex; align-items: flex-start; justify-content: center; gap: 0.6rem; text-align: left; }
+.mark {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    color: #222;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.error .mark { background: var(--color-negative); }
+.warning .mark { background: var(--button-important-normal); }
+.info .mark { background: var(--color-positive-light); }

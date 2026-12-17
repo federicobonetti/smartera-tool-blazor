@@ -1,0 +1,36 @@
+@page "/login"
+@* Unity: LoginView. Login, guest and the language; Quit, the pilot login and Register are not in the web app. *@
+@inject AppState State
+@inject LocalizationService Texts
+
+<PageTitle>@Localization.CapGet("login") – Smartera Co-design Tool</PageTitle>
+
+<main class="login">
+    <img class="logo" src="unity/images/smartera_logo.png" alt="Smartera" />
+    <h1 tabindex="-1">@Localization.CapGet("welcome")</h1>
+
+    <div class="choices">
+        @* The real login comes with M1-1; until then the button stays visible but off, with the reason under it. *@
+        <AppButton Style="AppButton.ButtonStyle.Theme" Disabled="true" aria-describedby="login-later">@Localization.CapGet("login")</AppButton>
+        <p id="login-later" class="later">@Localization.Get("web_not_available")</p>
+        <AppButton Style="AppButton.ButtonStyle.ThemeLight" Disabled="busy" OnClick="Guest">@Localization.CapGet("guest")</AppButton>
+    </div>
+
+    <nav class="languages" aria-label="@Localization.Get("web_language")">
+        @foreach (var (code, name) in LocalizationService.Languages)
+        {
+            <button lang="@(code)" aria-pressed="@(code == Texts.Current ? "true" : "false")" @onclick="() => Texts.ChooseAsync(code)">@name</button>
+        }
+    </nav>
+</main>
+
+@code {
+    private bool busy;
+
+    private async Task Guest()
+    {
+        busy = true;
+        try { await State.SignInAsGuestAsync(); } // MainLayout then opens the SIPs
+        finally { busy = false; }
+    }
+}

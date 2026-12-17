@@ -1,0 +1,95 @@
+/* A tile is one world unit square, centred on its position: x right, y up, the view centred on (0, -1)
+   (Unity: Pan.homePos), as InstanceGrid's --u. */
+.tile {
+    position: absolute;
+    width: var(--u);
+    height: var(--u);
+    left: calc(50% + (var(--x) - 0.5) * var(--u));
+    top: calc(50% + (-1 * var(--y) - 1.5) * var(--u));
+    animation: pop 1s ease-out backwards;
+}
+
+.hex {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: default;
+    pointer-events: none;
+    transition: scale 0.1s linear;
+}
+button.hex { cursor: pointer; }
+.hex svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* Only the drawn hexagon and its session chip take the pointer, not the square around it, which overlaps the
+   neighbours. Clicks on them reach the button. */
+.hex svg ::deep path, .hex svg ::deep rect, .hex svg ::deep text { pointer-events: visiblePainted; }
+.tile:has(.hex svg :hover) .hex { scale: 1.1; }
+.hex:focus-visible { outline: 3px solid var(--color-active); outline-offset: -0.2rem; border-radius: 50%; }
+
+.lifted { z-index: 3; }
+.lifted .hex { scale: 1.5; }
+.lifted.taken .body { fill: #b44; }
+.lifted .description { display: none; }
+
+.body { transition: fill-opacity 0.2s; }
+.session-number { fill: #444; }
+.tile ::deep .hex-text.light { fill: #fff; }
+.faded .body { fill-opacity: 0.2; }
+.faded ::deep .hex-text { opacity: 0.45; }
+
+.more {
+    position: absolute;
+    top: 4%;
+    right: 2%;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    font: 700 1.1rem/1 inherit;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+    cursor: pointer;
+    opacity: 0;
+}
+.tile:has(.hex svg :hover) .more, .more:hover, .more:focus-visible, .tile:focus-within .more { opacity: 1; }
+.more:focus-visible { outline: 3px solid var(--color-active); outline-offset: 1px; }
+@media (hover: none) { .more { opacity: 1; } }
+
+.description {
+    position: absolute;
+    z-index: 5;
+    bottom: calc(100% + 0.3rem);
+    left: 50%;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(18rem, 80vw);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.6rem;
+    background: #333;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.12s, visibility 0s 0.12s;
+}
+.tile:has(.hex svg :hover) .description.show { visibility: visible; opacity: 1; transition: opacity 0.12s 0.5s, visibility 0s 0.5s; }
+.tile:has(.hex:focus-visible) .description.show { visibility: visible; opacity: 1; transition: opacity 0.12s 0.15s, visibility 0s 0.15s; }
+
+@keyframes pop {
+    from { transform: scale(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tile { animation: none; }
+    .hex { transition: none; }
+    .description, .tile:has(.hex svg :hover) .description.show, .tile:has(.hex:focus-visible) .description.show { transition: none; }
+}

@@ -1,0 +1,63 @@
+@* A window over the page: title, content, actions. Tab stays inside it, Escape cancels, and the focus goes back
+   to where it was when it closes. Put data-autofocus on the element that should get the focus first. *@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="backdrop">
+    <div class="dialog" @ref="box" tabindex="-1" role="@(Alert ? "alertdialog" : "dialog")" aria-modal="true"
+         aria-labelledby="@(Title == null ? null : titleId)" aria-describedby="@bodyId" @onkeydown="OnKey">
+        @if (Title != null)
+        {
+            <h2 id="@titleId">@Title</h2>
+        }
+        <div class="body" id="@bodyId">@ChildContent</div>
+        @if (Actions != null)
+        {
+            <div class="actions">@Actions</div>
+        }
+    </div>
+</div>
+
+@code {
+    private static int count;
+
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public bool Alert { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Actions { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private readonly string titleId = $"dialog-title-{++count}";
+    private readonly string bodyId = $"dialog-body-{count}";
+    private ElementReference box;
+    private IJSObjectReference? module;
+    private int handle;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/dialog.js");
+            handle = await module.InvokeAsync<int>("open", box);
+        }
+        catch (JSException)
+        {
+            // Without the module the dialog still works; only the focus handling is missing.
+            await box.FocusAsync();
+        }
+    }
+
+    private Task OnKey(KeyboardEventArgs e) => e.Key == "Escape" ? OnCancel.InvokeAsync() : Task.CompletedTask;
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module == null) return;
+        try
+        {
+            await module.InvokeVoidAsync("close", handle);
+            await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

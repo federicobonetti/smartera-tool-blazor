@@ -1,0 +1,47 @@
+@* Create or edit a SIP (Unity: InputDialogSIP). Title and description are both needed, as Unity's submit check.
+   Unity's SIPPicture.currentlySelectedPicture outlived the dialog, so a new SIP took the last picture chosen;
+   here every form starts with the SIP's own picture, or none. *@
+<Dialog Title="@Localization.CapGet(Sip == null ? "create_sip" : "edit")" OnCancel="() => OnCancel.InvokeAsync()">
+    <ChildContent>
+        <form id="@formId" class="form" @onsubmit="Submit">
+            <label for="@($"{formId}-title")">@Localization.CapGet("insert_title")</label>
+            <input id="@($"{formId}-title")" @bind="title" @bind:event="oninput" autocomplete="off" data-autofocus />
+            <label for="@($"{formId}-description")">@Localization.CapGet("insert_description")</label>
+            <textarea id="@($"{formId}-description")" rows="3" @bind="description" @bind:event="oninput"></textarea>
+            <fieldset>
+                <legend>@Localization.CapGet("add_image")</legend>
+                <PicturePicker @bind-Selected="picture" />
+            </fieldset>
+        </form>
+    </ChildContent>
+    <Actions>
+        <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => OnCancel.InvokeAsync()">@Localization.CapGet("web_cancel")</AppButton>
+        <AppButton Style="AppButton.ButtonStyle.Theme" Type="submit" form="@formId" Disabled="!Valid">@Localization.CapGet("confirm")</AppButton>
+    </Actions>
+</Dialog>
+
+@code {
+    public record Result(string Title, string Description, string? Picture);
+
+    private static int count;
+    private readonly string formId = $"sip-form-{++count}";
+
+    // Null: a new SIP.
+    [Parameter] public SIP? Sip { get; set; }
+    [Parameter] public EventCallback<Result> OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private string title = "", description = "";
+    private string? picture;
+
+    private bool Valid => !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(description);
+
+    protected override void OnInitialized()
+    {
+        if (Sip == null) return;
+        (title, description) = (Sip.GetTitle() ?? "", Sip.GetDescription() ?? "");
+        picture = SipEditing.Pictures.Contains(Sip.picturePath) ? Sip.picturePath : null;
+    }
+
+    private Task Submit() => Valid ? OnConfirm.InvokeAsync(new Result(title, description, picture)) : Task.CompletedTask;
+}

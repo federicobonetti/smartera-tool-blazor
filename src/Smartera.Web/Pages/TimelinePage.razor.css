@@ -1,0 +1,89 @@
+/* Unity (video 225-245 s): the SIP's creation date (grey chip) on the left, now (green chip) on the right, the
+   view button top right; dotted lanes from a dot to an arrow, in the ingredient colours. */
+.timeline { --lane-gap: 2.5rem; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; color: #444; }
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.date { padding: 0.35rem 1.2rem; border-radius: 0.6rem; background: #eef1ef; color: #777; font-size: 0.8rem; }
+.date.now { margin-left: auto; background: #a8f08c; color: #555; }
+.switch {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.6rem;
+    background: #d4d4d4;
+    color: #fff;
+    cursor: pointer;
+}
+.switch:hover { background: #bdbdbd; }
+.switch svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+.lanes { position: relative; height: calc(var(--lanes) * var(--lane-gap)); margin: 0 1.5rem 0 0.5rem; transition: height 0.4s ease; }
+.lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--lane) * var(--lane-gap) + var(--lane-gap) / 2);
+    border-top: 3px dotted var(--lane-color);
+    transition: top 0.4s ease;
+}
+.lane::before, .lane::after { content: ""; position: absolute; top: -0.55rem; }
+.lane::before { left: -0.5rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--lane-color); top: -0.6rem; }
+.lane::after { right: -0.6rem; border: 0.45rem solid transparent; border-left: 0.7rem solid var(--lane-color); border-right: 0; }
+
+.items { margin: 0; padding: 0; list-style: none; }
+.item {
+    position: absolute;
+    left: clamp(0.8rem, var(--x), calc(100% - 0.8rem));
+    top: calc(var(--lane) * var(--lane-gap) + var(--lane-gap) / 2);
+    transform: translate(-50%, -50%);
+    transition: top 0.4s ease;
+}
+.item a {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.5rem;
+    color: #777;
+    font-size: 1.9rem;
+}
+.item a:hover { background: rgb(0 0 0 / 0.05); }
+.item a:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+.hex { width: 2rem; height: 2rem; overflow: visible; }
+.hex polygon { fill: #fff; stroke: var(--lane-color); stroke-width: 0.3; stroke-linejoin: round; }
+
+.tip {
+    position: absolute;
+    z-index: 3;
+    bottom: calc(100% + 0.3rem);
+    left: 50%;
+    display: none;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.6rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    color: #333;
+    font-size: 0.85rem;
+    transform: translateX(-50%);
+}
+.tip strong { display: block; }
+.item:hover .tip, .item:focus-within .tip { display: block; }
+.item:hover, .item:focus-within { z-index: 3; }
+
+@media (max-width: 640px) {
+    .timeline { --lane-gap: 2.1rem; padding-inline: 0.75rem; }
+    .date { padding-inline: 0.6rem; font-size: 0.72rem; }
+}

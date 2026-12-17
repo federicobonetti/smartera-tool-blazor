@@ -1,0 +1,23 @@
+@* Small drawn icons, coloured by the text around them. *@
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round">@((MarkupString)Shapes[Name])</svg>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    private static readonly Dictionary<string, string> Shapes = new()
+    {
+        ["hexagon"] = "<path stroke-width='3.5' d='M7 3.5h10l5 8.5-5 8.5H7L2 12z'/>",
+        ["sessions"] = "<g fill='currentColor' stroke='none'><circle cx='5' cy='8' r='2.6'/><circle cx='12' cy='6' r='3'/><circle cx='19' cy='8' r='2.6'/><path d='M1 18v-3.5c0-1.5 1-2.5 2.5-2.5h3L9 11h6l2.500 1h3c1.500 0 2.500 1 2.500 2.500V18z'/></g>",
+        ["heart"] = "<path fill='currentColor' d='M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z'/>",
+        ["globe"] = "<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3.500 3.500 3.500 14.500 0 18M12 3c-3.500 3.500-3.500 14.500 0 18'/>",
+        // Unity's sort button: three hexagons over an arrow to the right.
+        ["sort"] = "<g fill='currentColor' stroke='none'><path d='M5 4.500h3.200l1.600 2.700-1.600 2.700H5L3.400 7.200z'/><path d='M10.400 1.500h3.200l1.600 2.700-1.600 2.700h-3.200L8.800 4.200z'/><path d='M15.800 4.500H19l1.600 2.700L19 9.900h-3.200l-1.600-2.700z'/><path d='M10.400 7.500h3.200l1.600 2.700-1.600 2.700h-3.200L8.800 10.200z'/></g><path d='M7 18h10m-3-3 3 3-3 3'/>",
+        ["back"] = "<path stroke-width='3.5' stroke-linecap='butt' d='M22 12H5'/><path fill='currentColor' stroke='none' d='M1 12l8-6v12z'/>",
+        ["plus"] = "<path stroke-width='5' stroke-linecap='butt' d='M12 2v20M2 12h20'/>",
+        ["pencil"] = "<path fill='currentColor' d='M3 21l1.500-5.500L16 4l4 4L8.500 19.500z'/>",
+        ["person"] = "<g fill='currentColor' stroke='none'><circle cx='12' cy='6.5' r='3.5'/><path d='M5 22v-5.5C5 13.500 7 12 9.500 12h5c2.500 0 4.500 1.500 4.500 4.500V22z'/></g>",
+        ["arrow"] = "<path stroke-width='3' d='M6 18L18 6M9 6h9v9'/>",
+        ["share"] = "<circle cx='6' cy='12' r='2.500'/><circle cx='18' cy='5' r='2.500'/><circle cx='18' cy='19' r='2.500'/><path d='M8.200 10.800l7.600-4.500M8.200 13.200l7.600 4.500'/>"
+    };
+}

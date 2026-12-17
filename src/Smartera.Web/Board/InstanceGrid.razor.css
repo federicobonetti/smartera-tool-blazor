@@ -1,0 +1,100 @@
+/* The grid covers its box (the whole window in the instance view, as Unity's camera); --u is one world unit:
+   a fifth of the height (orthographic size 2.5). */
+.grid {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+    --u: 20cqh;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+}
+.grid.dragging { cursor: grabbing; }
+.grid:focus-visible { box-shadow: inset 0 0 0 3px var(--color-active); }
+.layer { position: absolute; inset: 0; will-change: transform; }
+
+.cells { position: absolute; inset: 0; z-index: 4; }
+.cell {
+    position: absolute;
+    width: calc(var(--u) * 0.75);
+    height: calc(var(--u) * 0.866);
+    left: calc(50% + (var(--x) - 0.375) * var(--u));
+    top: calc(50% + (-1 * var(--y) - 1 - 0.433) * var(--u));
+    cursor: pointer;
+}
+
+.instructions {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: min(28rem, 80vw);
+    margin: 0;
+    transform: translate(-50%, -50%);
+    color: #666;
+    font-size: 1.15rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+.placing-help {
+    position: absolute;
+    z-index: 6;
+    top: 1rem;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-radius: 0.8rem;
+    background: #333;
+    color: #fff;
+    transform: translateX(-50%);
+}
+
+/* Unity: sort and "+" at the bottom right; Recenter left of them. */
+.tools {
+    position: absolute;
+    z-index: 3;
+    right: 1.5rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.tool {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #444;
+    font-size: 3rem;
+    cursor: pointer;
+}
+.tool:hover { color: #111; background: rgb(0 0 0 / 0.06); }
+.tool:disabled { opacity: 0.35; cursor: default; }
+.tool:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+.recenter {
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: #d0d0d0;
+    color: #333;
+    font: inherit;
+    cursor: pointer;
+}
+.recenter:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+    .tools { right: 0.75rem; bottom: 3.5rem; gap: 0.5rem; }
+    .tool { width: 3rem; height: 3rem; font-size: 2.4rem; }
+}

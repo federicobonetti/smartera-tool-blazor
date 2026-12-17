@@ -1,0 +1,23 @@
+@* The bundled pictures as one group of radio buttons: one Tab stop, the arrow keys move between pictures.
+   Unity: ImageSelectorWindow / SIPPictureSelector. Desktop-only custom pictures cannot be read by a browser. *@
+<div class="pictures" role="radiogroup" aria-label="@Localization.CapGet("select_sip_image")">
+    @for (int i = 0; i < SipEditing.Pictures.Length; i++)
+    {
+        string name = SipEditing.Pictures[i];
+        <label class="picture" @key="name">
+            <input type="radio" name="@group" value="@name" checked="@(name == Selected)" @onchange="() => Choose(name)"
+                   aria-label="@($"{Localization.CapGet("add_image")} {i + 1}")" />
+            <img src="unity/pictures/@(Uri.EscapeDataString(name)).jpg" alt="" loading="lazy" decoding="async" />
+        </label>
+    }
+</div>
+
+@code {
+    private static int count;
+    private readonly string group = $"sip-picture-{++count}";
+
+    [Parameter] public string? Selected { get; set; }
+    [Parameter] public EventCallback<string?> SelectedChanged { get; set; }
+
+    private Task Choose(string name) => SelectedChanged.InvokeAsync(name);
+}

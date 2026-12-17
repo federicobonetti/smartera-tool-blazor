@@ -1,0 +1,22 @@
+@* One chip per session; several can be on at once. *@
+<div class="chips">
+    @foreach (int number in Sessions)
+    {
+        <button class="chip" aria-pressed="@(Selected.Contains(number) ? "true" : "false")" @onclick="() => Toggle(number)">
+            <svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1h12M2 5h8M4 9h4" /></svg>
+            @Localization.CapGet("session") @number
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<int> Sessions { get; set; } = default!;
+    [Parameter, EditorRequired] public HashSet<int> Selected { get; set; } = default!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private Task Toggle(int number)
+    {
+        if (!Selected.Remove(number)) Selected.Add(number);
+        return OnChanged.InvokeAsync();
+    }
+}

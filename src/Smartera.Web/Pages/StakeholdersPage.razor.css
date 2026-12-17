@@ -1,0 +1,64 @@
+/* Unity (video 70 s): a left-aligned heading over a grey line; rows of icon, type, description and Delete;
+   then "Add stakeholder": the list of types, the text and Add. */
+.stakeholders { position: relative; max-width: 56rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 2rem; }
+header { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.9rem; border-bottom: 3px solid #b3b3b3; }
+.back {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    color: #555;
+    font-size: 1.8rem;
+}
+.back:hover { background: rgb(0 0 0 / 0.06); color: #111; }
+.back:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+h1 { margin: 0; color: #444; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 400; outline: none; }
+
+.list { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.list li {
+    display: grid;
+    grid-template-columns: auto minmax(8rem, 16rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.4rem 0;
+}
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    background: #e4e4e4;
+    color: #888;
+    font-size: 1.5rem;
+}
+.list h2 { margin: 0; color: #444; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.list p { margin: 0; color: #555; text-align: center; overflow-wrap: anywhere; }
+
+.add-title { margin: 1.75rem 0 1rem; color: #444; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 400; }
+.add { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field label { color: #555; font-size: 0.9rem; font-weight: 600; }
+select, textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: #e4e4e4;
+    color: #333;
+    font: inherit;
+}
+textarea { min-height: 3.2rem; resize: vertical; }
+select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-active); outline-offset: 1px; }
+textarea::placeholder { color: #666; font-style: italic; }
+
+@media (max-width: 640px) {
+    .list li { grid-template-columns: auto minmax(0, 1fr); }
+    .list p { grid-column: 2; text-align: left; }
+    .list li ::deep .app-button { grid-column: 2; justify-self: start; }
+    .add { grid-template-columns: 1fr; }
+    .add ::deep .app-button { justify-self: end; }
+}

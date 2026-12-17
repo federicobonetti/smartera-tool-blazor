@@ -1,0 +1,21 @@
+key	bg
+web_view	Преглед
+web_language	Език
+web_account	Профил
+web_not_available	Все още не е налично
+web_copy	Копирай
+web_new_code_warning	Да се създаде ли нов код за покана? Сегашният код ще спре да работи.
+web_cancel	Отказ
+web_more_actions	Още действия
+web_like	Харесвам
+web_badges	Значки
+web_place_help	Щракнете върху свободно място, за да поставите шестоъгълника там. Клавиатура: стрелките го местят, Enter го поставя, Esc отказва.
+web_cell_taken	Това място е заето: изберете свободно.
+web_cards	Карти
+web_reflection_questions	Въпроси за размисъл
+web_close	Затвори
+web_stakeholder_type	Вид заинтересована страна
+web_already_added	вече е добавен
+web_go_to	Отиди към
+web_deadline	Краен срок
+web_switch_view	Смяна на изгледа

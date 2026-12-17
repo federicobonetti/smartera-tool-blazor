@@ -1,0 +1,743 @@
+{
+  "currentAccount": {
+    "username": "Guest",
+    "accountType": 2
+  },
+  "SIPs": [
+    {
+      "id": "demo-forest",
+      "title": "Smart forest management in Pine Valley",
+      "description": "Use LiDAR scanning, soil sensors and local knowledge to plan climate-resilient forests with the valley's forest owners.",
+      "creationDate": "2026-06-10 09:12:00",
+      "ingredients": [
+        {
+          "name": "people",
+          "active": true,
+          "instances": [
+            {
+              "id": "924e44b6-6a8e-4916-8ef4-b2e440865180",
+              "name": "Forest owners' association",
+              "description": "About 180 small private owners managing 2,300 ha.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-06-18T14:40:00",
+              "ingredientCategory": "people",
+              "creationDate": "2026-06-18 14:40:00"
+            },
+            {
+              "id": "02048071-467e-48e1-8894-3fbf920c2683",
+              "name": "Volunteer fire brigade",
+              "description": "Knows access roads and fire risk hot spots.",
+              "pos": {
+                "x": -2.25,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-06-18T15:55:00",
+              "ingredientCategory": "people",
+              "creationDate": "2026-06-18 15:55:00"
+            },
+            {
+              "id": "527d1b81-875d-4874-a533-97c7e3a0408c",
+              "name": "Seasonal forestry workers",
+              "description": "Crews for thinning and replanting, hired each spring.",
+              "pos": {
+                "x": -1.5,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T15:50:00",
+              "ingredientCategory": "people",
+              "creationDate": "2026-11-05 15:50:00"
+            }
+          ]
+        },
+        {
+          "name": "incentives",
+          "active": true,
+          "instances": [
+            {
+              "id": "47b2091a-824d-4bce-bdfb-948391673815",
+              "name": "Payment for ecosystem services pilot",
+              "description": "Small yearly payment to owners who keep mixed stands.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T16:20:00",
+              "ingredientCategory": "incentives",
+              "creationDate": "2026-11-05 16:20:00"
+            }
+          ]
+        },
+        {
+          "name": "equipment",
+          "active": true,
+          "instances": [
+            {
+              "id": "8cf996e2-2a02-49c8-87c2-2b0bd8afd8a3",
+              "name": "Tree nursery greenhouse",
+              "description": "Municipal greenhouse used to grow local seedlings.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 2,
+              "timestamp": "2026-07-09T11:10:00",
+              "ingredientCategory": "equipment",
+              "creationDate": "2026-07-09 11:10:00"
+            },
+            {
+              "id": "950dbadf-477d-44c6-90a0-3d0654f19860",
+              "name": "Terrestrial LiDAR scanner",
+              "description": "Tripod scanner for stem diameter and tree height on inventory plots.",
+              "pos": {
+                "x": -2.25,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 3,
+              "timestamp": "2026-09-10T10:35:00",
+              "ingredientCategory": "equipment",
+              "creationDate": "2026-09-10 10:35:00"
+            },
+            {
+              "id": "3382a115-69b7-43be-8995-68132fa29331",
+              "name": "Drone with LiDAR payload",
+              "description": "Canopy height and gap mapping over the 40 ha pilot area.",
+              "pos": {
+                "x": -1.5,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 3,
+              "timestamp": "2026-09-10T11:20:00",
+              "ingredientCategory": "equipment",
+              "creationDate": "2026-09-10 11:20:00"
+            },
+            {
+              "id": "dee20601-ac84-4e04-805f-ba641c51f4b6",
+              "name": "Handheld mobile LiDAR scanner",
+              "description": "Walk-through scanning for quick plot updates after storms.",
+              "pos": {
+                "x": -0.75,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 3,
+              "timestamp": "2026-09-17T10:25:00",
+              "ingredientCategory": "equipment",
+              "creationDate": "2026-09-17 10:25:00"
+            }
+          ]
+        },
+        {
+          "name": "economic",
+          "active": true,
+          "instances": [
+            {
+              "id": "94a55790-e8e4-441f-a90a-3ccb1e9b813b",
+              "name": "Rural development fund call",
+              "description": "Regional call that can co-finance monitoring equipment.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T15:25:00",
+              "ingredientCategory": "economic",
+              "creationDate": "2026-11-05 15:25:00"
+            }
+          ]
+        },
+        {
+          "name": "political",
+          "active": true,
+          "instances": [
+            {
+              "id": "6f4e56ac-5baa-4199-9071-190503f20c87",
+              "name": "Municipal forest management plan 2027-2036",
+              "description": "The new ten-year plan is being drafted now.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-06-18T15:10:00",
+              "ingredientCategory": "political",
+              "creationDate": "2026-06-18 15:10:00"
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "active": true,
+          "instances": [
+            {
+              "id": "23ff9266-4feb-4079-824b-2d110195d846",
+              "name": "Forest inventory plots",
+              "description": "120 permanent plots measured every five years.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 2,
+              "timestamp": "2026-07-09T09:40:00",
+              "ingredientCategory": "data",
+              "creationDate": "2026-07-09 09:40:00"
+            },
+            {
+              "id": "9785fab8-10c2-4841-aa28-f99cac0990b7",
+              "name": "Bark beetle trap counts",
+              "description": "Weekly counts from 25 pheromone traps.",
+              "pos": {
+                "x": -2.25,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 2,
+              "timestamp": "2026-07-09T10:30:00",
+              "ingredientCategory": "data",
+              "creationDate": "2026-07-09 10:30:00"
+            },
+            {
+              "id": "90dfe2ca-abea-42c1-ac42-46c092ae38b6",
+              "name": "LiDAR point cloud archive",
+              "description": "Shared storage for all scans, organised by plot and date.",
+              "pos": {
+                "x": -1.5,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 3,
+              "timestamp": "2026-09-17T11:05:00",
+              "ingredientCategory": "data",
+              "creationDate": "2026-09-17 11:05:00"
+            }
+          ]
+        },
+        {
+          "name": "communication",
+          "active": true,
+          "instances": [
+            {
+              "id": "4438be9d-9d0d-4395-82f5-5c5fd1ba0832",
+              "name": "Workshop for forest owners",
+              "description": "Hands-on day showing the LiDAR results and the dashboard.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T16:45:00",
+              "ingredientCategory": "communication",
+              "creationDate": "2026-11-05 16:45:00"
+            }
+          ]
+        },
+        {
+          "name": "legal",
+          "active": true,
+          "instances": [
+            {
+              "id": "b6cfbee3-db3c-4bf1-9f9b-f293d99c7521",
+              "name": "Natura 2000 constraints",
+              "description": "Rules for felling and access in the protected part of the valley.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T16:05:00",
+              "ingredientCategory": "legal",
+              "creationDate": "2026-11-05 16:05:00"
+            }
+          ]
+        },
+        {
+          "name": "knowledge",
+          "active": true,
+          "instances": [
+            {
+              "id": "a36caa11-381c-4d6c-90e7-26a9f10e13a6",
+              "name": "Traditional silviculture practices",
+              "description": "Selective felling knowledge from older owners.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-06-18T16:10:00",
+              "ingredientCategory": "knowledge",
+              "creationDate": "2026-06-18 16:10:00"
+            },
+            {
+              "id": "d362eb14-3b01-40a8-a99c-61efa45c7b98",
+              "name": "Horticulture know-how for seedling selection",
+              "description": "Experts' advice on species, provenance and nursery care.",
+              "pos": {
+                "x": -2.25,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 2,
+              "timestamp": "2026-07-09T11:45:00",
+              "ingredientCategory": "knowledge",
+              "creationDate": "2026-07-09 11:45:00"
+            }
+          ]
+        },
+        {
+          "name": "smartness",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "hardware",
+          "active": true,
+          "instances": [
+            {
+              "id": "b682aaf9-a730-4616-bfb3-dfa2c92d5011",
+              "name": "LoRaWAN soil moisture sensors",
+              "description": "Twelve sensors reporting drought stress in the pilot area.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 3,
+              "timestamp": "2026-09-10T11:45:00",
+              "ingredientCategory": "hardware",
+              "creationDate": "2026-09-10 11:45:00"
+            }
+          ]
+        },
+        {
+          "name": "digital",
+          "active": true,
+          "instances": [
+            {
+              "id": "b5075df6-3eb5-4814-a9f4-9b5b27f5799c",
+              "name": "Forest digital twin dashboard",
+              "description": "Combines LiDAR, sensor and inventory data on one map.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 3,
+              "timestamp": "2026-09-17T11:20:00",
+              "ingredientCategory": "digital",
+              "creationDate": "2026-09-17 11:20:00"
+            },
+            {
+              "id": "1964aade-0e4b-4791-8fd5-c94f9405c853",
+              "name": "Mobile app for felling reports",
+              "description": "Idea set aside for now: owners prefer the paper form.",
+              "pos": {
+                "x": -2.25,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": false,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T16:35:00",
+              "ingredientCategory": "digital",
+              "creationDate": "2026-11-05 16:35:00"
+            }
+          ]
+        },
+        {
+          "name": "sustainability",
+          "active": true,
+          "instances": [
+            {
+              "id": "5490688a-6754-432f-aed5-28f63e656bf5",
+              "name": "Climate-resilient species mix",
+              "description": "Shift from spruce monoculture to mixed beech, fir and larch.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 2,
+              "timestamp": "2026-07-09T12:00:00",
+              "ingredientCategory": "sustainability",
+              "creationDate": "2026-07-09 12:00:00"
+            },
+            {
+              "id": "32ba8029-35dc-40bc-aa13-97675ff0756f",
+              "name": "Carbon stock baseline",
+              "description": "Biomass estimate from LiDAR, used for future carbon credits.",
+              "pos": {
+                "x": -2.25,
+                "y": -0.433012754,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 4,
+              "timestamp": "2026-11-05T16:55:00",
+              "ingredientCategory": "sustainability",
+              "creationDate": "2026-11-05 16:55:00"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "8b117d40-4cfc-4b5b-b61b-b2de67bd62d6",
+          "sessionNumber": 1,
+          "title": "Kick-off with forest stakeholders",
+          "creationDate": "2026-06-18 14:00:00"
+        },
+        {
+          "id": "500846d3-0fb6-4356-8bdd-f3b24ac511f0",
+          "sessionNumber": 2,
+          "title": "Field walk and forest inventory",
+          "creationDate": "2026-07-09 09:00:00"
+        },
+        {
+          "id": "efd67613-2403-4e79-b5f1-f13016b9b3dd",
+          "sessionNumber": 3,
+          "title": "Monitoring technologies workshop",
+          "creationDate": "2026-09-10 10:00:00"
+        },
+        {
+          "id": "05d28e69-e609-4f7a-8611-703c1eba7b8a",
+          "sessionNumber": 4,
+          "title": "Funding, rules and next steps",
+          "creationDate": "2026-11-05 15:00:00"
+        }
+      ],
+      "picturePath": "pexels-alena-koval-233944-886521_processed_by_imagy",
+      "associatedUsers": [
+        {
+          "username": "Guest",
+          "role": 10
+        },
+        {
+          "username": "codesigner.one@example.org",
+          "role": 20,
+          "blocked": false,
+          "creationDate": "2026-06-12 10:05:00"
+        },
+        {
+          "username": "codesigner.two@example.org",
+          "role": 20,
+          "blocked": false,
+          "creationDate": "2026-06-18 14:00:00"
+        }
+      ]
+    },
+    {
+      "id": "demo-storm",
+      "title": "Post-storm reforestation network",
+      "description": "Coordinate seedling supply and volunteer planting days after the 2025 windstorm.",
+      "creationDate": "2026-10-21 17:40:00",
+      "ingredients": [
+        {
+          "name": "people",
+          "active": true,
+          "instances": [
+            {
+              "id": "a3c57400-6d59-43cb-9506-fd6aca59862d",
+              "name": "Planting day volunteers",
+              "description": "About 60 volunteers signed up after the storm.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-10-29T18:40:00",
+              "ingredientCategory": "people",
+              "creationDate": "2026-10-29 18:40:00"
+            }
+          ]
+        },
+        {
+          "name": "incentives",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "equipment",
+          "active": true,
+          "instances": [
+            {
+              "id": "d7679025-9275-4c56-a5a7-976d8e02e0d9",
+              "name": "Mobile LiDAR scanner (borrowed)",
+              "description": "Used once to measure windthrow gaps.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-10-29T19:20:00",
+              "ingredientCategory": "equipment",
+              "creationDate": "2026-10-29 19:20:00"
+            }
+          ]
+        },
+        {
+          "name": "economic",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "political",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "data",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "communication",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "legal",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "knowledge",
+          "active": true,
+          "instances": [
+            {
+              "id": "fb91d6a7-34ab-4e0e-8518-bbb487e6972e",
+              "name": "Seedling care after planting",
+              "description": "Horticulture experts' guidance on watering and browsing protection.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-10-29T19:05:00",
+              "ingredientCategory": "knowledge",
+              "creationDate": "2026-10-29 19:05:00"
+            }
+          ]
+        },
+        {
+          "name": "smartness",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "hardware",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "digital",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "sustainability",
+          "active": true,
+          "instances": []
+        }
+      ],
+      "sessions": [
+        {
+          "id": "748984ea-6773-4a3f-922f-898348bb6c8f",
+          "sessionNumber": 1,
+          "title": "First coordination meeting",
+          "creationDate": "2026-10-29 18:00:00"
+        }
+      ],
+      "picturePath": "pexels-jplenio-1118865_processed_by_imagy",
+      "associatedUsers": [
+        {
+          "username": "Guest",
+          "role": 10
+        }
+      ]
+    }
+  ],
+  "publishedSIPs": [
+    {
+      "id": "demo-repair",
+      "title": "Village repair workshop",
+      "description": "A shared space where neighbours mend tools, bikes and appliances together.",
+      "creationDate": "2026-10-21 17:40:00",
+      "ingredients": [
+        {
+          "name": "people",
+          "active": true,
+          "instances": [
+            {
+              "id": "repair-0",
+              "name": "Tool library",
+              "description": "Tools that members can borrow.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-10-29T18:40:00",
+              "ingredientCategory": "people",
+              "creationDate": "2026-10-29 18:40:00"
+            }
+          ]
+        },
+        {
+          "name": "incentives",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "equipment",
+          "active": true,
+          "instances": [
+            {
+              "id": "repair-1",
+              "name": "Volunteer repairers",
+              "description": "Residents who teach basic repairs.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-10-29T19:20:00",
+              "ingredientCategory": "equipment",
+              "creationDate": "2026-10-29 19:20:00"
+            }
+          ]
+        },
+        {
+          "name": "economic",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "political",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "data",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "communication",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "legal",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "knowledge",
+          "active": true,
+          "instances": [
+            {
+              "id": "repair-2",
+              "name": "Old school hall",
+              "description": "Space offered by the municipality.",
+              "pos": {
+                "x": -3.0,
+                "y": -0.866025448,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "timestamp": "2026-10-29T19:05:00",
+              "ingredientCategory": "knowledge",
+              "creationDate": "2026-10-29 19:05:00"
+            }
+          ]
+        },
+        {
+          "name": "smartness",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "hardware",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "digital",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "sustainability",
+          "active": true,
+          "instances": []
+        }
+      ],
+      "sessions": [
+        {
+          "id": "repair-s1",
+          "sessionNumber": 1,
+          "title": "First open day",
+          "creationDate": "2026-10-29 18:00:00"
+        }
+      ],
+      "picturePath": "pexels-burst-374103_processed_by_imagy",
+      "pub": true,
+      "associatedUsers": [
+        {
+          "username": "Guest",
+          "role": 10
+        }
+      ]
+    }
+  ]
+}

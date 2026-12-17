@@ -1,0 +1,45 @@
+@* The board's dashboard, as in Unity's BoardView InfoPanel: a big Sessions button (green with an active session, red
+   without; Unity: SessionDashboardInfo) and a smaller yellow Stakeholders button (StakeholderDashboardInfo).
+   Unity's ingredient count (HexGroup) is switched off in the scene, so it is not shown.
+   Saves follow every change, so the buttons are read again on each save instead of Unity's per-frame checks. *@
+@implements IDisposable
+
+<div class="dashboard">
+    @if (ready)
+    {
+        <a class="sessions ready" href="@Links.Sessions(Sip)"><Icon Name="sessions" /><span>@SessionsText</span><Icon Name="arrow" /></a>
+    }
+    else
+    {
+        @* Unity shows this text as a guide next to the red button. *@
+        <Tooltip Text="@Localization.CapGet("g_create_new_session")" Placement="above" Id="@tipId">
+            <a class="sessions none" href="@Links.Sessions(Sip)" aria-describedby="@tipId"><Icon Name="sessions" /><span>@SessionsText</span><Icon Name="arrow" /></a>
+        </Tooltip>
+    }
+    @* Unity: StakeholderDashboardInfo opens StakeholderView. *@
+    <a class="stakeholders" href="@Links.Stakeholders(Sip)"><Icon Name="person" /><span>@BoardDashboard.Text(BoardDashboard.Stakeholders(Sip), BoardDashboard.StakeholdersKey)</span><Icon Name="arrow" /></a>
+</div>
+
+@code {
+    private static int count;
+    private readonly string tipId = $"dashboard-tip-{++count}";
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+
+    private bool ready;
+
+    private string SessionsText => BoardDashboard.Text(BoardDashboard.Sessions(Sip), BoardDashboard.SessionsKey);
+
+    protected override void OnInitialized() => SaveManager.SaveRequested += Refresh;
+
+    protected override void OnParametersSet() => ready = BoardDashboard.SessionsReady(Sip);
+
+    private void Refresh() => _ = InvokeAsync(() =>
+    {
+        ready = BoardDashboard.SessionsReady(Sip);
+        StateHasChanged();
+    });
+
+
+    public void Dispose() => SaveManager.SaveRequested -= Refresh;
+}

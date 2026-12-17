@@ -1,0 +1,24 @@
+@* A titled grid of SIP cards; Start is an optional first slot. *@
+<section>
+    <h2>@Title</h2>
+    <div class="cards">
+        @Start
+        @foreach (SIP sip in Sips)
+        {
+            <SipCard @key="sip" Sip="sip" Published="Published" OnTogglePublished="OnTogglePublished"
+                     OnEdit="OnEdit" OnDelete="OnDelete" OnLike="OnLike" CanLike="CanLike" />
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<SIP> Sips { get; set; } = default!;
+    [Parameter] public RenderFragment? Start { get; set; }
+    [Parameter] public bool Published { get; set; }
+    [Parameter] public EventCallback<SIP> OnTogglePublished { get; set; }
+    [Parameter] public EventCallback<SIP> OnEdit { get; set; }
+    [Parameter] public EventCallback<SIP> OnDelete { get; set; }
+    [Parameter] public EventCallback<SIP> OnLike { get; set; }
+    [Parameter] public bool CanLike { get; set; }
+}

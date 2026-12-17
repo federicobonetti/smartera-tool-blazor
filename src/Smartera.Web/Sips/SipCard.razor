@@ -1,0 +1,91 @@
+@* One SIP, in either section of the SIPs page. *@
+<article class="card">
+    @if (Picture != null)
+    {
+        <div class="picture" style="background-image:url('@Picture')"></div>
+    }
+    @if (canEdit)
+    {
+        @* Unity: right-click on a card opened Edit and Delete. A button works with touch and the keyboard too. *@
+        <div class="more" @onkeydown="MenuKey">
+            <button class="more-toggle" @ref="toggle" aria-expanded="@(menuOpen ? "true" : "false")" aria-controls="@menuId"
+                    aria-label="@($"{Localization.CapGet("web_more_actions")}: {Sip.GetTitle()}")" @onclick="ToggleMenu">⋯</button>
+            @if (menuOpen)
+            {
+                <div class="menu" id="@menuId">
+                    <button @ref="firstItem" @onclick="() => Choose(OnEdit)">@Localization.CapGet("edit")</button>
+                    <button class="delete" @onclick="() => Choose(OnDelete)">@Localization.CapGet("delete")</button>
+                </div>
+            }
+        </div>
+    }
+    <h3>@Sip.GetTitle()</h3>
+    <p class="description">@Sip.GetDescription()</p>
+    <ul class="counts">
+        <li><Icon Name="hexagon" />@instances @Localization.Get("instances")</li>
+        <li><Icon Name="sessions" />@sessions @Localization.Get(sessions == 1 ? "session" : "sessions")</li>
+    </ul>
+    <div class="actions">
+        <a class="action view" href="@Links.Board(Sip)">@Localization.CapGet("web_view")</a>
+        @* The report arrives with its own page (M3). *@
+        <button class="action report" disabled title="@Localization.Get("web_not_available")">@Localization.CapGet("sip_report")</button>
+        @* Likes are kept on the server: guests see the saved number. *@
+        <button class="action like" disabled="@(!CanLike)" title="@(CanLike ? null : Localization.Get("web_not_available"))"
+                aria-label="@($"{Localization.CapGet("web_like")}: {Sip.likes}")" @onclick="() => OnLike.InvokeAsync(Sip)"><Icon Name="heart" />@Sip.likes</button>
+        <button class="action publish" disabled="@(!SipLists.CanPublish(Sip))" @onclick="() => OnTogglePublished.InvokeAsync(Sip)">
+            <Icon Name="globe" />@Localization.CapGet(Published ? "revoke" : "publish")
+        </button>
+    </div>
+</article>
+
+@code {
+    private const string CustomPrefix = "custom:"; // pictures stored on a desktop; a browser cannot read them
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter] public bool Published { get; set; }
+    [Parameter] public EventCallback<SIP> OnTogglePublished { get; set; }
+    [Parameter] public EventCallback<SIP> OnEdit { get; set; }
+    [Parameter] public EventCallback<SIP> OnDelete { get; set; }
+    [Parameter] public EventCallback<SIP> OnLike { get; set; }
+    [Parameter] public bool CanLike { get; set; }
+
+    private static int count;
+    private readonly string menuId = $"sip-menu-{++count}";
+    private ElementReference toggle, firstItem;
+    private bool menuOpen, focusMenu, canEdit;
+
+    private int instances, sessions;
+
+    private string? Picture => string.IsNullOrEmpty(Sip.picturePath) || Sip.picturePath.StartsWith(CustomPrefix)
+        ? null
+        : $"unity/pictures/{Uri.EscapeDataString(Sip.picturePath)}.jpg";
+
+    protected override void OnParametersSet()
+    {
+        (instances, sessions) = (Sip.GetAllInstances().Count, Sip.GetSessions().Count);
+        canEdit = SipEditing.CanEditOrDelete(Sip);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusMenu) return;
+        focusMenu = false;
+        await firstItem.FocusAsync();
+    }
+
+    private void ToggleMenu() => focusMenu = menuOpen = !menuOpen;
+
+    private async Task Choose(EventCallback<SIP> action)
+    {
+        menuOpen = false;
+        await toggle.FocusAsync(); // the dialog that opens next gives the focus back here
+        await action.InvokeAsync(Sip);
+    }
+
+    private async Task MenuKey(KeyboardEventArgs e)
+    {
+        if (e.Key != "Escape" || !menuOpen) return;
+        menuOpen = false;
+        await toggle.FocusAsync();
+    }
+}

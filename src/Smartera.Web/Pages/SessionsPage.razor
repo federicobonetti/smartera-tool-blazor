@@ -1,0 +1,147 @@
+@page "/sip/{SipId}/sessions"
+@* Unity: SessionsView. The SIP's working sessions: add one, switch which one is active, change a session's details.
+   At most one session is active; its active time adds up (SessionRules). *@
+@using Smartera.Web.Sessions
+@inject AppState State
+@inject Dialogs Dialogs
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@Localization.CapGet("sessions") – @sip.GetTitle()</PageTitle>
+    <main class="sessions">
+        <header>
+            <a class="back" aria-label="@Localization.CapGet("board")" href="@Links.Board(sip)"><Icon Name="back" /></a>
+            <h1>@Localization.CapGet("sessions")</h1>
+        </header>
+
+        @if (sip.GetSessions().Count == 0)
+        {
+            <p class="instructions">@Localization.Get("session_instructions")</p>
+        }
+        else
+        {
+            @* Unity: SessionsManager lists them newest first (sessionNumber descending). *@
+            <ul class="list">
+                @foreach (Session session in sip.GetSessions().OrderByDescending(s => s.sessionNumber))
+                {
+                    <li @key="session" class="@(session.active ? "active" : null)">
+                        <span class="avatar"><Icon Name="sessions" /></span>
+                        <div class="text">
+                            <h2>
+                                @if (session.active)
+                                {
+                                    <span class="mark">@Localization.CapGet("active") • </span>
+                                }
+                                @SessionRules.TitleText(session)
+                            </h2>
+                            <p>@SessionRules.DetailsText(session)</p>
+                        </div>
+                        <div class="buttons">
+                            @if (canEditDetails)
+                            {
+                                <AppButton Style="AppButton.ButtonStyle.Dark" OnClick="() => OpenDetails(session)"
+                                           aria-label="@($"{Localization.CapGet("edit")}: {SessionRules.TitleText(session)}")">@Localization.CapGet("edit")</AppButton>
+                            }
+                            @if (canToggle)
+                            {
+                                <AppButton Style="@(session.active ? AppButton.ButtonStyle.ThemeLight : AppButton.ButtonStyle.Theme)" Class="toggle"
+                                           OnClick="() => Toggle(session)" aria-label="@($"{Localization.CapGet(session.active ? "deactivate" : "activate")}: {SessionRules.TitleText(session)}")">
+                                    @Localization.CapGet(session.active ? "deactivate" : "activate")
+                                </AppButton>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (canCreate)
+        {
+            @* Unity: a big "+" in the bottom right corner. *@
+            <div class="add">
+                <Tooltip Text="@Localization.CapGet("add_session")">
+                    <button class="plus" type="button" aria-label="@Localization.CapGet("add_session")" @onclick="Add"><Icon Name="plus" /></button>
+                </Tooltip>
+            </div>
+        }
+
+        @if (formOpen)
+        {
+            <SessionForm Session="editing" OnConfirm="Confirm" OnCancel="CloseForm" />
+        }
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    private SIP? sip;
+    private bool canCreate, canToggle, canEditDetails;
+    private bool formOpen;
+    private Session? editing;
+
+    protected override void OnParametersSet()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        if (sip == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        State.Show(sip, null);
+        (canCreate, canToggle, canEditDetails) = (SessionRules.CanCreate(sip), SessionRules.CanToggle(sip), SessionRules.CanEditDetails(sip));
+    }
+
+    // Unity: AddElementButton. With a session active, "warning_active_session" comes first; a cancelled form changes nothing.
+    private async Task Add()
+    {
+        if (!SessionRules.CanCreate(sip!)) { await Unauthorized(); return; }
+        if (SessionRules.NeedsClosingFirst(sip!) && !await AskToClose()) return;
+        (formOpen, editing) = (true, null);
+    }
+
+    // Unity: SessionItem.Action (details). Owners and above.
+    private async Task OpenDetails(Session session)
+    {
+        if (!SessionRules.CanEditDetails(sip!)) { await Unauthorized(); return; }
+        (formOpen, editing) = (true, session);
+    }
+
+    private void CloseForm() => (formOpen, editing) = (false, null);
+
+    private void Confirm(SessionForm.Result result)
+    {
+        if (editing == null)
+        {
+            SessionRules.Create(sip!, result.Title, result.Description);
+            FeedbackManager.ActionPerformed(ElementType.Session, ActionMode.Creation);
+        }
+        else
+        {
+            SessionRules.Edit(editing, result.Title, result.Description);
+            FeedbackManager.ActionPerformed(ElementType.Session, ActionMode.Deletion);
+        }
+        CloseForm();
+    }
+
+    // Unity: SessionButton.Toggle. Activating while another session is active asks first.
+    private async Task Toggle(Session session)
+    {
+        if (!SessionRules.CanToggle(sip!)) { await Unauthorized(); return; }
+        if (session.active)
+        {
+            SessionRules.Deactivate(session);
+        }
+        else
+        {
+            if (SessionRules.NeedsClosingFirst(sip!, session) && !await AskToClose()) return;
+            SessionRules.Activate(sip!, session);
+        }
+        FeedbackManager.ActionPerformed(ElementType.Session, ActionMode.Interaction);
+    }
+
+    private Task<bool> AskToClose() => Dialogs.ConfirmAsync(Localization.CapGet("warning_active_session"), Localization.CapGet("warning"));
+
+    private Task Unauthorized() => Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+}

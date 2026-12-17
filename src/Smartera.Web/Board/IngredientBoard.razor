@@ -1,0 +1,84 @@
+@* The fixed board: 13 ingredients and "All ingredients". No pan, no zoom (as in Unity).
+   Hovering or focusing an ingredient shows its description (Unity: OpenBubble + IngredientBubbleBehaviour, FIX-15). *@
+<div class="wrap" @onkeydown="HideOnEscape">
+<svg class="board" viewBox="-2.1 -1.5 4.2 5" role="group" aria-label="@Localization.CapGet("board")">
+    @for (int i = 0; i < BoardLayout.Tiles.Count; i++)
+    {
+        BoardTile tile = BoardLayout.Tiles[i];
+        bool isAll = tile.Code == BoardLayout.All;
+        Ingredient? ingredient = isAll ? null : BoardLayout.FindIngredient(Sip, tile);
+        bool active = isAll || ingredient?.active == true;
+        bool faded = !active || (ingredient != null && !SessionFilter.Shows(SelectedSessions, ingredient));
+        int count = ingredient?.instances?.Count ?? 0;
+        string label = isAll ? Localization.CapGet("all_ingredients") : Ingredient.GetTranslationFromCode(tile.Code);
+
+        <g @key="tile.Code" transform="@HexShape.Translate(tile.X, tile.Y)">
+            <g class="tile enter @(faded ? "faded" : "") @(active ? "active" : "")" style="animation-delay:@((i + 1) * 25)ms"
+               role="button" tabindex="@(active ? 0 : -1)" aria-disabled="@(active ? "false" : "true")"
+               aria-label="@(count > 0 ? $"{label}, {count}" : label)" aria-describedby="@(isAll ? null : DescriptionId(tile))"
+               @onmouseenter="() => Hover(isAll ? null : tile.Code)" @onmouseleave="() => Hover(null)"
+               @onfocus="() => Focus(isAll ? null : tile.Code)" @onblur="() => Focus(null)"
+               @onclick="() => Open(tile, active)" @onkeydown="e => OpenWithKey(e, tile, active)">
+                @if (isAll)
+                {
+                    <circle class="frame" r="0.395" stroke="@tile.Color" />
+                }
+                else
+                {
+                    <path class="frame" d="@HexShape.Tile" stroke="@tile.Color" />
+                }
+                <HexText Text="@label" />
+                @if (count > 0)
+                {
+                    <g transform="translate(0.192 -0.288)">
+                        <path d="@HexShape.Badge" fill="@tile.Color" />
+                        <text class="badge-number" y="0.047" font-size="0.135" text-anchor="middle">@count</text>
+                    </g>
+                }
+            </g>
+        </g>
+    }
+</svg>
+@* One text per ingredient, always in the page so aria-describedby finds it; only the hovered or focused one shows. *@
+@foreach (BoardTile tile in BoardLayout.Tiles)
+{
+    if (tile.Code == BoardLayout.All) continue;
+    Ingredient? ingredient = BoardLayout.FindIngredient(Sip, tile);
+    string state = dismissed ? "" : tile.Code == focused ? "show focus" : tile.Code == hovered && focused == null ? "show hover" : "";
+    <div class="description @state" id="@DescriptionId(tile)" role="tooltip"
+         style="--fx:@HexShape.Number((tile.X - ViewLeft) / ViewWidth);--fy:@HexShape.Number((-tile.Y - ViewTop) / ViewHeight)">
+        @LoadingManager.GetIngredientDescription(ingredient?.name ?? tile.Code)
+    </div>
+}
+</div>
+
+@code {
+    // The SVG's viewBox; the descriptions use it to sit above their tile.
+    private const float ViewLeft = -2.1f, ViewTop = -1.5f, ViewWidth = 4.2f, ViewHeight = 5f;
+
+    private static int count;
+    private readonly int id = ++count;
+    private string? hovered, focused;
+    private bool dismissed;
+
+    private string DescriptionId(BoardTile tile) => $"ingdesc-{id}-{tile.Code}";
+
+    // Escape hides the description until the pointer or the focus moves to another tile.
+    private void HideOnEscape(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") dismissed = true;
+    }
+
+    private void Hover(string? code) => (hovered, dismissed) = (code, false);
+
+    private void Focus(string? code) => (focused, dismissed) = (code, false);
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter, EditorRequired] public HashSet<int> SelectedSessions { get; set; } = default!;
+    [Parameter] public EventCallback<BoardTile> OnOpen { get; set; }
+
+    private Task Open(BoardTile tile, bool active) => active ? OnOpen.InvokeAsync(tile) : Task.CompletedTask;
+
+    private Task OpenWithKey(KeyboardEventArgs e, BoardTile tile, bool active) =>
+        e.Key is "Enter" or " " ? Open(tile, active) : Task.CompletedTask;
+}

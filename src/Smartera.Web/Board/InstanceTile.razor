@@ -1,0 +1,85 @@
+@* One instance hexagon, placed over the grid by its world position (InstanceGrid sets --u, one world unit).
+   The description shows on hover and keyboard focus (Unity FIX-16: the hover bubble); Escape hides it.
+   Renders only when its own data changes, so panning does not touch it. *@
+<div class="tile @(Lifted ? "lifted" : "") @(Taken ? "taken" : "") @(Faded ? "faded" : "")"
+     style="--x:@HexShape.Number(X);--y:@HexShape.Number(Y);animation-delay:@(Order * DelayMilliseconds)ms" @onkeydown="OnKey">
+    @if (Interactive)
+    {
+        <button class="hex" type="button" aria-label="@Label" aria-describedby="@DescriptionId" aria-pressed="@(Lifted ? "true" : null)"
+                @onclick="() => OnActivate.InvokeAsync(Instance)">@Drawing</button>
+    }
+    else
+    {
+        <div class="hex" tabindex="@(Decorative ? null : "0")" role="@(Decorative ? null : "img")" aria-label="@(Decorative ? null : Label)"
+             aria-describedby="@(Decorative ? null : DescriptionId)" aria-hidden="@(Decorative ? "true" : null)">@Drawing</div>
+    }
+    @if (OnMenu.HasDelegate)
+    {
+        <button class="more" type="button" aria-label="@($"{Localization.CapGet("web_more_actions")}: {Instance.name}")" aria-haspopup="menu"
+                @onclick="() => OnMenu.InvokeAsync(Instance)">⋯</button>
+    }
+    @if (!Decorative)
+    {
+        <div class="description @(hidden ? "" : "show")" role="tooltip" id="@DescriptionId">@Description</div>
+    }
+</div>
+
+@code {
+    private static int count;
+    private readonly string id = $"instdesc-{++count}";
+
+    [Parameter, EditorRequired] public Instance Instance { get; set; } = default!;
+    [Parameter] public float X { get; set; }
+    [Parameter] public float Y { get; set; }
+    [Parameter] public string Color { get; set; } = "";
+    [Parameter] public bool Faded { get; set; }
+    [Parameter] public int Order { get; set; }
+    [Parameter] public int DelayMilliseconds { get; set; }
+    /// <summary>A button: clicking or Enter picks it up (Unity: Placement.Lift).</summary>
+    [Parameter] public bool Interactive { get; set; }
+    /// <summary>Lifted: being moved or placed, drawn larger as Unity's 1.5 scale.</summary>
+    [Parameter] public bool Lifted { get; set; }
+    /// <summary>Lifted over a taken cell.</summary>
+    [Parameter] public bool Taken { get; set; }
+    /// <summary>A copy that follows the pointer: no name for screen readers and no description.</summary>
+    [Parameter] public bool Decorative { get; set; }
+    [Parameter] public EventCallback<Instance> OnActivate { get; set; }
+    [Parameter] public EventCallback<Instance> OnMenu { get; set; }
+
+    private bool hidden;
+    private (Instance, string?, string?, float, float, string, bool, bool, bool, bool, bool, bool) rendered;
+
+    private string DescriptionId => id;
+    private string Label => $"{Instance.name}, {Localization.CapGet("session")} {Instance.sessionNumber}";
+    private string Description => string.IsNullOrWhiteSpace(Instance.description) ? Localization.CapGet("no_description") : Instance.description;
+
+    private RenderFragment Drawing => __builder =>
+    {
+        <svg viewBox="-0.5 -0.5 1 1" aria-hidden="true" focusable="false">
+            <path class="body" d="@HexShape.Instance" fill="@Color" />
+            <HexText Text="@(Instance.name ?? "")" Class="light" Width="0.72f" />
+            <g transform="translate(0.15 0.385)">
+                <rect x="-0.185" y="-0.085" width="0.37" height="0.17" rx="0.085" fill="#d0d0d0" />
+                <g fill="#666" transform="translate(-0.07 0)">
+                    <circle cx="-0.05" cy="-0.022" r="0.018" /><circle cy="-0.034" r="0.02" /><circle cx="0.05" cy="-0.022" r="0.018" />
+                    <path d="M-0.078 0.045V0.012H-0.03L0 -0.006L0.03 0.012H0.078V0.045Z" />
+                </g>
+                <text class="session-number" x="0.085" y="0.04" font-size="0.11" text-anchor="middle">@Instance.sessionNumber</text>
+            </g>
+        </svg>
+    };
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") hidden = true;
+        else if (hidden) hidden = false;
+    }
+
+    protected override bool ShouldRender()
+    {
+        var current = (Instance, Instance.name, Instance.description, X, Y, Color, Faded, Interactive, Lifted, Taken, hidden, OnMenu.HasDelegate);
+        if (current == rendered) return false;
+        rendered = current;
+        return true;
+    }
+}

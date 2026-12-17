@@ -1,0 +1,18 @@
+@* An error, warning or information with one OK button. Escape also closes it. Opened with Dialogs.MessageAsync. *@
+<Dialog Title="@Title" Alert="@(Kind != MessageKind.Info)" OnCancel="() => OnClose.InvokeAsync()">
+    <ChildContent>
+        <p class="message @Kind.ToString().ToLowerInvariant()"><span class="mark" aria-hidden="true">@Mark</span>@Text</p>
+    </ChildContent>
+    <Actions>
+        <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="() => OnClose.InvokeAsync()" data-autofocus>@Localization.CapGet("ok")</AppButton>
+    </Actions>
+</Dialog>
+
+@code {
+    [Parameter] public MessageKind Kind { get; set; } = MessageKind.Info;
+    [Parameter] public string? Title { get; set; }
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private string Mark => Kind switch { MessageKind.Error => "✕", MessageKind.Warning => "!", _ => "i" };
+}

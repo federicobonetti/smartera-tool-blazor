@@ -1,0 +1,10 @@
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    color: #444;
+    font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+}
+
+.content { flex: 1; min-height: 0; overflow: auto; }

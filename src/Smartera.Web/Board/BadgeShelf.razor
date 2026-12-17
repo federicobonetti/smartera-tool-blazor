@@ -1,0 +1,50 @@
+@* The SIP's earned badges (Unity: BadgePanel, BadgeBubbleBehaviour). Name and description show on hover and on
+   keyboard focus. Read again on every save, when a badge may have been earned, instead of Unity's per-frame check. *@
+@implements IDisposable
+
+@if (earned.Count > 0)
+{
+    <section class="badges" aria-label="@Localization.CapGet("web_badges")">
+        <ul>
+            @foreach (Badge badge in earned)
+            {
+                string tip = $"badge-tip-{id}-{badge.identifier}";
+                string? picture = BadgeRules.PictureName(badge);
+                <li @key="badge">
+                    <Tooltip Text="@(string.IsNullOrEmpty(badge.description) ? badge.name : $"{badge.name}: {badge.description}")" Placement="above" Id="@tip">
+                        @if (picture != null)
+                        {
+                            <img tabindex="0" src="unity/badges/@(Uri.EscapeDataString(picture)).png" alt="@badge.name" aria-describedby="@tip" />
+                        }
+                        else
+                        {
+                            @* Unity keeps the prefab's default picture: an earned badge is never hidden. *@
+                            <span class="plain" tabindex="0" role="img" aria-label="@badge.name" aria-describedby="@tip">★</span>
+                        }
+                    </Tooltip>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    private static int count;
+    private readonly int id = ++count;
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+
+    private List<Badge> earned = [];
+
+    protected override void OnInitialized() => SaveManager.SaveRequested += Refresh;
+
+    protected override void OnParametersSet() => earned = BadgeRules.Earned(Sip);
+
+    private void Refresh() => _ = InvokeAsync(() =>
+    {
+        earned = BadgeRules.Earned(Sip);
+        StateHasChanged();
+    });
+
+    public void Dispose() => SaveManager.SaveRequested -= Refresh;
+}

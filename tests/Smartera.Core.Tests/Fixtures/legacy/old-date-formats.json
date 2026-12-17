@@ -1,0 +1,97 @@
+{
+  "currentAccount": {
+    "email": null,
+    "username": "tester",
+    "accountType": 0
+  },
+  "userPreferences": {
+    "language": "en",
+    "privacyTermsViewed": true,
+    "privacyTermsAccepted": true,
+    "completedTutorials": []
+  },
+  "SIPs": [
+    {
+      "id": "dates",
+      "inviteCode": "ABCD",
+      "title": "Old date formats",
+      "description": "Hand-made test save (M2-1).",
+      "creationDate": "28/05/2025 10:00:00",
+      "formed": 1,
+      "associatedUsers": [
+        {
+          "username": "tester",
+          "role": 10,
+          "blocked": false,
+          "creationDate": "2025-05-20 09:00:00"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "people",
+          "active": true,
+          "instances": [
+            {
+              "id": "i-day-first",
+              "name": "Day-first",
+              "description": "",
+              "linkedInstances": [],
+              "active": true,
+              "sessionNumber": 1,
+              "ingredientCategory": "people",
+              "creationDate": "28/05/2025 10:00:00"
+            },
+            {
+              "id": "i-us",
+              "name": "US",
+              "description": "",
+              "linkedInstances": [],
+              "active": true,
+              "sessionNumber": 1,
+              "ingredientCategory": "people",
+              "creationDate": "5/28/2025 10:00:00 AM"
+            },
+            {
+              "id": "i-unreadable",
+              "name": "Unreadable",
+              "description": "",
+              "linkedInstances": [],
+              "active": true,
+              "sessionNumber": 1,
+              "ingredientCategory": "people",
+              "creationDate": "someday"
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "s1",
+          "sessionNumber": 1,
+          "active": false,
+          "order": 0,
+          "title": "Day-first session",
+          "startDate": "28/05/2025 10:00:00",
+          "restartDate": "28/05/2025 10:00:00",
+          "endDate": "28/05/2025 12:30:00",
+          "duration": "02:30:00",
+          "cumulativeDuration": "02:30:00",
+          "creationDate": "28/05/2025 10:00:00"
+        },
+        {
+          "id": "s2",
+          "sessionNumber": 2,
+          "active": false,
+          "order": 1,
+          "title": "US session",
+          "startDate": "5/29/2025 2:00:00 PM",
+          "restartDate": "5/29/2025 2:00:00 PM",
+          "endDate": "5/29/2025 3:15:00 PM",
+          "duration": "01:15:00",
+          "cumulativeDuration": "01:15:00",
+          "creationDate": "5/29/2025 2:00:00 PM"
+        }
+      ]
+    }
+  ]
+}

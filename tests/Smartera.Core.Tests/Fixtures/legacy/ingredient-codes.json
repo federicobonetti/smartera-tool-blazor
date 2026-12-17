@@ -1,0 +1,85 @@
+{
+  "currentAccount": {
+    "email": null,
+    "username": "tester",
+    "accountType": 0
+  },
+  "userPreferences": {
+    "language": "en",
+    "privacyTermsViewed": true,
+    "privacyTermsAccepted": true,
+    "completedTutorials": []
+  },
+  "SIPs": [
+    {
+      "id": "codes",
+      "inviteCode": "ABCD",
+      "title": "Ingredient codes",
+      "description": "Hand-made test save (M2-1).",
+      "creationDate": "2025-05-20 09:00:00",
+      "formed": 1,
+      "associatedUsers": [
+        {
+          "username": "tester",
+          "role": 10,
+          "blocked": false,
+          "creationDate": "2025-05-20 09:00:00"
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "people",
+          "active": true,
+          "instances": [
+            {
+              "id": "i-farmers",
+              "name": "Farmers",
+              "description": "",
+              "linkedInstances": [],
+              "active": true,
+              "sessionNumber": 1,
+              "ingredientCategory": "people",
+              "creationDate": "2025-05-21 10:00:00"
+            }
+          ]
+        },
+        {
+          "name": "equipment",
+          "active": true,
+          "instances": [
+            {
+              "id": "i-sawmill",
+              "name": "Sawmill",
+              "description": "",
+              "linkedInstances": [],
+              "active": true,
+              "sessionNumber": 1,
+              "ingredientCategory": "equipment",
+              "creationDate": "2025-05-21 10:00:00"
+            }
+          ]
+        },
+        {
+          "name": "legal",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "digital",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "smartness",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "sustainability",
+          "active": true,
+          "instances": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.form { display: flex; flex-direction: column; gap: 0.35rem; text-align: left; }
+label, legend { color: #444; font-size: 1rem; font-weight: 600; }
+label:not(:first-child), fieldset { margin-top: 0.6rem; }
+
+input, textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #bbb;
+    border-radius: 0.7rem;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-size: 1rem;
+}
+textarea { resize: vertical; min-height: 4.5rem; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-active); outline-offset: 1px; }
+
+fieldset { min-width: 0; margin: 0.6rem 0 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 0.35rem; }

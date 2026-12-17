@@ -1,0 +1,17 @@
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: #d0d0d0;
+    color: #444;
+    font: inherit;
+    cursor: pointer;
+}
+
+.chip[aria-pressed="true"] { background: #555; color: #fff; }
+.chip svg { width: 0.9em; height: 0.75em; stroke: currentColor; stroke-width: 1.8; fill: none; }

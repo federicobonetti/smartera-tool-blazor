@@ -1,0 +1,70 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject AppState State
+@inject NavigationManager Navigation
+@inject Dialogs Dialogs
+@inject LocalizationService Texts
+
+@if (State.Ready && (State.HasSession || OpenWithoutSession))
+{
+    @* Keyed by language: choosing another one rebuilds the page with the new texts. *@
+    <div class="app" lang="@Texts.Current" @key="Texts.Current">
+        @if (State.HasSession)
+        {
+            <TopBar />
+        }
+        <div class="content">@Body</div>
+        @foreach (var request in Dialogs.Open)
+        {
+            if (request.Message is MessageKind kind)
+            {
+                <MessageDialog @key="request" Kind="kind" Title="@request.Title" Text="@request.Text" OnClose="() => Dialogs.Close(request, true)" />
+            }
+            else
+            {
+                <ConfirmDialog @key="request" Title="@request.Title" Text="@request.Text" OnAnswer="answer => Dialogs.Close(request, answer)" />
+            }
+        }
+        <Notifications />
+    </div>
+}
+
+@code {
+    // Unity: LoginView opens first, and again after "Log out".
+    private string Path => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0];
+    private bool OnLoginPage => Path == "login";
+    // The M1-2 save check (only in builds made with -p:SaveCheck=true) loads its own saves and needs no session.
+    private bool OpenWithoutSession => OnLoginPage || Path == "save-check";
+
+    protected override async Task OnInitializedAsync()
+    {
+        State.Changed += OnChanged;
+        Dialogs.Changed += StateHasChanged;
+        Texts.Changed += StateHasChanged;
+        string query = Navigation.ToAbsoluteUri(Navigation.Uri).Query.TrimStart('?');
+        await State.StartAsync(query.Split('&').FirstOrDefault(p => p.StartsWith("lang="))?["lang=".Length..]);
+    }
+
+    protected override void OnParametersSet() => Guard();
+
+    private void OnChanged()
+    {
+        Guard();
+        StateHasChanged();
+    }
+
+    // Without a session every page leads to the login page; with one, the login page leads to the SIPs.
+    private void Guard()
+    {
+        if (!State.Ready) return;
+        if (!State.HasSession && !OpenWithoutSession) Navigation.NavigateTo("login", replace: true);
+        else if (State.HasSession && OnLoginPage) Navigation.NavigateTo("", replace: true);
+    }
+
+    public void Dispose()
+    {
+        State.Changed -= OnChanged;
+        Dialogs.Changed -= StateHasChanged;
+        Texts.Changed -= StateHasChanged;
+    }
+}

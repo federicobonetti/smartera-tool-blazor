@@ -1,0 +1,74 @@
+/* Unity's palette (Assets/Plugins/ColorManagerScriptableObject.asset) as CSS variables.
+   Values are the asset's colours rounded to 8 bits; ThemeTests compares them with the asset, so change both together.
+   Button states: normal, highlighted (hover), pressed (active), selected (focus), disabled. */
+:root {
+    --color-uibg: #f3f6f5;
+    --color-active: #165040;
+    --color-inactive: #8ad6b6;
+    --color-bar: #f0ecdf;
+    --color-positive: #c4da8b;
+    --color-negative: #ffbdbd;
+    --color-active2: #74c8b1;
+    --color-positive-light: #d9ece6;
+    --color-purple-light: #e6d9ec;
+    --color-active3: #abffa5;
+    --color-purple: #b055ff;
+    --color-people: #2c503f;
+    --color-knowledge: #f9d978;
+
+    --button-normal: #ffffff;
+    --button-highlighted: #dbdbdb;
+    --button-pressed: #adadad;
+    --button-selected: #d4d4d4;
+    --button-disabled: #d4d4d480;
+    --button-negative-normal: #ffa0a0;
+    --button-negative-highlighted: #ffbdbd;
+    --button-negative-pressed: #e05c5c;
+    --button-negative-selected: #ff8f8f;
+    --button-negative-disabled: #ff8f8f80;
+    --button-positive-normal: #8ad6b6;
+    --button-positive-highlighted: #b9f1d9;
+    --button-positive-pressed: #5ab991;
+    --button-positive-selected: #6fcca5;
+    --button-positive-disabled: #8ad6b680;
+    --button-theme-normal: #165040;
+    --button-theme-highlighted: #4a9c85;
+    --button-theme-pressed: #104b3a;
+    --button-theme-selected: #317d68;
+    --button-theme-disabled: #317d6880;
+    --button-light-normal: #d6d6d6;
+    --button-light-highlighted: #e2e2e2;
+    --button-light-pressed: #d9d9d9;
+    --button-light-selected: #cfcfcf;
+    --button-light-disabled: #e9e9e980;
+    --button-theme-light-normal: #8fcfbf;
+    --button-theme-light-highlighted: #b2e0d5;
+    --button-theme-light-pressed: #74c5b1;
+    --button-theme-light-selected: #61b29d;
+    --button-theme-light-disabled: #87d4c180;
+    --button-theme-alt-normal: #c4da8b;
+    --button-theme-alt-highlighted: #cedda6;
+    --button-theme-alt-pressed: #b8d471;
+    --button-theme-alt-selected: #a6c063;
+    --button-theme-alt-disabled: #bfd68480;
+    --button-purple-normal: #b055ff;
+    --button-purple-highlighted: #9c5ed1;
+    --button-purple-pressed: #7b2ebe;
+    --button-purple-selected: #8d44cc;
+    --button-purple-disabled: #8d44cc80;
+    --button-purple-light-normal: #ca8dff;
+    --button-purple-light-highlighted: #b38dd4;
+    --button-purple-light-pressed: #8b59b7;
+    --button-purple-light-selected: #a271cb;
+    --button-purple-light-disabled: #a271cb80;
+    --button-important-normal: #ffc78d;
+    --button-important-highlighted: #f1cea9;
+    --button-important-pressed: #e99b4a;
+    --button-important-selected: #f1cea9;
+    --button-important-disabled: #f1cea980;
+    --button-dark-normal: #808080;
+    --button-dark-highlighted: #a4a4a4;
+    --button-dark-pressed: #6c6c6c;
+    --button-dark-selected: #a4a4a4;
+    --button-dark-disabled: #a4a4a480;
+}

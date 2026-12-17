@@ -1,0 +1,30 @@
+.pictures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.5rem;
+    max-height: 14rem;
+    overflow-y: auto;
+    padding: 0.25rem;
+}
+
+.picture { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 0.6rem; overflow: hidden; cursor: pointer; background: var(--color-uibg); }
+.picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* The radio button stays in the page for the keyboard and screen readers; the picture shows its state. */
+.picture input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.picture:has(input:checked) { outline: 4px solid var(--color-active); outline-offset: -4px; }
+.picture:has(input:checked)::after {
+    content: "✓";
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--color-active);
+    color: #fff;
+    font-size: 0.9rem;
+}
+.picture:has(input:focus-visible) { box-shadow: 0 0 0 3px #6248ff; }

@@ -1,0 +1,65 @@
+@* A zoomed deck (Unity: IngredientCardDeck / RQDeck zoom): one card at a time, ◀ ▶ or the arrow keys to browse,
+   ✕ or Escape to close. Only the card on show loads its picture. *@
+<div class="deck">
+    <Dialog Title="@Title" OnCancel="() => OnClose.InvokeAsync()">
+        <ChildContent>
+            <div class="stage" @onkeydown="OnKey">
+                <button class="nav" type="button" aria-label="@Localization.CapGet("previous")" disabled="@(index == 0)" @onclick="() => Go(-1)">◀</button>
+                <div class="card">
+                    @if (Cards != null && Cards.Count > 0)
+                    {
+                        Card card = Cards[index];
+                        <figure>
+                            <img src="@($"unity/cards/{InstanceRules.CardImage(card)}")" alt="" />
+                            <figcaption tabindex="0">
+                                <h3>@card.title</h3>
+                                @if (!string.IsNullOrWhiteSpace(card.description)) { <p class="lead">@card.description</p> }
+                                @foreach (Paragraph p in card.paragraphs ?? new())
+                                {
+                                    @if (!string.IsNullOrWhiteSpace(p.title)) { <h4>@p.title</h4> }
+                                    @if (!string.IsNullOrWhiteSpace(p.text)) { <p>@p.text</p> }
+                                }
+                                @if (!string.IsNullOrWhiteSpace(card.question)) { <p class="question">@card.question</p> }
+                            </figcaption>
+                        </figure>
+                    }
+                    else if (Pictures != null && Pictures.Count > 0)
+                    {
+                        <img class="picture" src="@Pictures[index]" alt="@($"{Title} {index + 1}/{Count}")" />
+                    }
+                    <p class="count" aria-live="polite">@(index + 1) / @Count</p>
+                </div>
+                <button class="nav" type="button" aria-label="@Localization.CapGet("next")" disabled="@(index >= Count - 1)" @onclick="() => Go(1)">▶</button>
+            </div>
+        </ChildContent>
+        <Actions>
+            @if (OnAddInstance.HasDelegate)
+            {
+                <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="() => OnAddInstance.InvokeAsync()"><Icon Name="plus" /> @Localization.CapGet("add_instance")</AppButton>
+            }
+            <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => OnClose.InvokeAsync()" data-autofocus>✕ @Localization.CapGet("web_close")</AppButton>
+        </Actions>
+    </Dialog>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    /// <summary>Ingredient cards, or else Pictures (the reflection questions).</summary>
+    [Parameter] public List<Card>? Cards { get; set; }
+    [Parameter] public List<string>? Pictures { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    /// <summary>Unity: IngredientCardLayout.AddInstance (FIX-13), the card's "Add instance" button.</summary>
+    [Parameter] public EventCallback OnAddInstance { get; set; }
+
+    private int index;
+
+    private int Count => Cards?.Count > 0 ? Cards.Count : Pictures?.Count ?? 0;
+
+    private void Go(int step) => index = Math.Clamp(index + step, 0, Math.Max(0, Count - 1));
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "ArrowLeft") Go(-1);
+        else if (e.Key == "ArrowRight") Go(1);
+    }
+}

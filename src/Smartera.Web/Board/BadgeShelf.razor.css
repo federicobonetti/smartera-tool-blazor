@@ -1,0 +1,12 @@
+.badges ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+
+/* The badge pictures are round white badges with their own shadow: shown as they are. */
+img, .plain { display: block; box-sizing: border-box; width: 3.4rem; height: 3.4rem; border-radius: 50%; object-fit: contain; }
+.plain { display: grid; place-items: center; background: #fff; box-shadow: 0 1px 6px rgb(0 0 0 / 0.2); color: var(--color-active); font-size: 1.4rem; }
+img:focus-visible, .plain:focus-visible { outline: 3px solid #6248ff; outline-offset: 2px; }
+
+/* The shelf sits at the right edge: every tip lines up with the shelf's right edge and opens towards the page,
+   so it stays on screen whichever badge it belongs to. */
+.badges { position: relative; }
+.badges ul ::deep .tip-host { position: static; } /* "ul" outweighs Tooltip's own rule */
+.badges ul ::deep .tip { left: auto; right: 0; transform: none; }

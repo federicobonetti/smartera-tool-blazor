@@ -1,0 +1,24 @@
+@* A short text shown above its content after a short delay, on hover and on keyboard focus. Escape hides it until
+   the pointer or the focus leaves. Screen readers get it through the content's aria-describedby: pass Id there. *@
+<span class="tip-host @(dismissed ? "dismissed" : "")" @onkeydown="OnKey" @onmouseleave="Reset" @onfocusout="Reset">
+    @ChildContent
+    <span class="tip @Placement" role="tooltip" id="@Id">@Text</span>
+</span>
+
+@code {
+    private static int count;
+
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Placement { get; set; } = "above"; // above or below
+    [Parameter] public string Id { get; set; } = $"tooltip-{++count}";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private bool dismissed;
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") dismissed = true;
+    }
+
+    private void Reset() => dismissed = false;
+}

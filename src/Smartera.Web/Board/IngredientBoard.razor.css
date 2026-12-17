@@ -1,0 +1,63 @@
+.wrap { position: relative; width: 100%; height: 100%; container-type: size; }
+.board { display: block; width: 100%; height: 100%; }
+
+/* An ingredient's description, above its tile. The SVG keeps its 4.2 x 5 viewBox centred in the wrap, so
+   --lw/--lh are the drawn board's size and --fx/--fy the tile's place in it. Kept inside the wrap's width. */
+.description {
+    --lw: min(100cqw, 100cqh * 0.84);
+    --lh: calc(var(--lw) / 0.84);
+    --w: min(18rem, calc(100cqw - 1rem));
+    position: absolute;
+    z-index: 5;
+    box-sizing: border-box;
+    width: var(--w);
+    left: clamp(0.5rem, calc((100cqw - var(--lw)) / 2 + var(--lw) * var(--fx) - var(--w) / 2), calc(100cqw - var(--w) - 0.5rem));
+    top: calc((100cqh - var(--lh)) / 2 + var(--lh) * (var(--fy) - 0.1));
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.6rem;
+    background: #333;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+    white-space: pre-line;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity 0.12s, visibility 0s 0.12s;
+}
+/* Unity: OpenBubble after half a second of hover; on keyboard focus almost at once. */
+.description.show.hover { visibility: visible; opacity: 1; transition: opacity 0.12s 0.5s, visibility 0s 0.5s; }
+.description.show.focus { visibility: visible; opacity: 1; transition: opacity 0.12s 0.15s, visibility 0s 0.15s; }
+
+.tile { outline: none; }
+.tile.active { cursor: pointer; }
+
+.frame {
+    fill: #fff;
+    stroke-width: 0.045;
+    transition: stroke-opacity 0.2s;
+}
+
+.badge-number { fill: #fff; }
+
+.tile.faded .frame { stroke-opacity: 0.3; }
+.tile.faded ::deep .hex-text { opacity: 0.25; }
+
+/* BoardView.EntryAnimation: half a unit up in a third of a second, one tile every 25 ms. */
+.enter { animation: enter 0.333s cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(0.5px); }
+}
+
+.tile { transition: scale 0.1s linear; }
+.tile.active:hover { scale: 1.1; }
+.tile:focus-visible .frame { stroke-width: 0.08; }
+
+@media (prefers-reduced-motion: reduce) {
+    .enter { animation: none; }
+    .description, .description.show.hover, .description.show.focus { transition: none; }
+    .tile { transition: none; }
+}

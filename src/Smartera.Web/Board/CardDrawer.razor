@@ -1,0 +1,62 @@
+@* The drawer on the right of the instance view (Unity: the card panel and its handle): the ingredient's card deck
+   and its reflection-question deck. Opening a deck zooms it (CardDeck). The pictures load only while it is open. *@
+@inject LocalizationService Languages
+
+<aside class="drawer @(open ? "open" : "")" aria-label="@Localization.CapGet("web_cards")">
+    <button class="handle" type="button" aria-expanded="@(open ? "true" : "false")" aria-controls="@panelId"
+            aria-label="@Localization.CapGet("web_cards")" @onclick="() => open = !open">
+        <span aria-hidden="true">@(open ? "▶" : "◀")</span>
+    </button>
+    <div class="panel" id="@panelId" hidden="@(!open)">
+        @if (open)
+        {
+            @if (cards.Count > 0)
+            {
+                <button class="stack" type="button" @onclick="() => zoomed = Deck.Cards">
+                    <img src="@($"unity/cards/{InstanceRules.CardImage(cards[0])}")" alt="" />
+                    <span>@Localization.CapGet("web_cards")</span>
+                </button>
+            }
+            <button class="stack" type="button" @onclick="() => zoomed = Deck.Questions">
+                <img src="@QuestionPictures[0]" alt="" />
+                <span>@Localization.CapGet("web_reflection_questions")</span>
+            </button>
+        }
+    </div>
+</aside>
+
+@if (zoomed == Deck.Cards)
+{
+    <CardDeck Title="@Localization.CapGet("web_cards")" Cards="cards" OnClose="() => zoomed = Deck.None"
+              OnAddInstance="@(OnAddInstance.HasDelegate ? EventCallback.Factory.Create(this, AddInstance) : default(EventCallback))" />
+}
+else if (zoomed == Deck.Questions)
+{
+    <CardDeck Title="@Localization.CapGet("web_reflection_questions")" Pictures="QuestionPictures" OnClose="() => zoomed = Deck.None" />
+}
+
+@code {
+    private enum Deck { None, Cards, Questions }
+
+    private static int count;
+    private readonly string panelId = $"card-drawer-{++count}";
+
+    [Parameter, EditorRequired] public Ingredient Ingredient { get; set; } = default!;
+    [Parameter] public EventCallback OnAddInstance { get; set; }
+
+    private bool open = true;
+    private Deck zoomed;
+    private List<Card> cards = new();
+
+    private List<string> QuestionPictures =>
+        InstanceRules.QuestionImages(Ingredient).Select(name => $"unity/rq/{Languages.Current}/{name}").ToList();
+
+    protected override void OnParametersSet() => cards = InstanceRules.Cards(Ingredient);
+
+    // Unity's card button closes the zoom (DezoomDeck), then starts the view's add flow.
+    private async Task AddInstance()
+    {
+        zoomed = Deck.None;
+        await OnAddInstance.InvokeAsync();
+    }
+}

@@ -1,0 +1,41 @@
+@* Add an instance, or change its name and description (Unity: InstanceDialog through InputInstanceBehaviour).
+   Both fields are needed. *@
+<div class="instance-form">
+    <Dialog Title="@Localization.CapGet(Instance == null ? "add_instance" : "edit")" OnCancel="() => OnCancel.InvokeAsync()">
+        <ChildContent>
+            <form id="@formId" class="form" @onsubmit="Submit">
+                <label for="@($"{formId}-title")">@Localization.CapGet("insert_title")</label>
+                <input id="@($"{formId}-title")" @bind="title" @bind:event="oninput" autocomplete="off" data-autofocus />
+                <label for="@($"{formId}-description")">@Localization.CapGet("insert_description")</label>
+                <textarea id="@($"{formId}-description")" rows="3" @bind="description" @bind:event="oninput"></textarea>
+            </form>
+        </ChildContent>
+        <Actions>
+            <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => OnCancel.InvokeAsync()">@Localization.CapGet("web_cancel")</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.Theme" Type="submit" form="@formId" Disabled="!Valid">@Localization.CapGet("confirm")</AppButton>
+        </Actions>
+    </Dialog>
+</div>
+
+@code {
+    public record Result(string Title, string Description);
+
+    private static int count;
+    private readonly string formId = $"instance-form-{++count}";
+
+    // Null: a new instance.
+    [Parameter] public Instance? Instance { get; set; }
+    [Parameter] public EventCallback<Result> OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private string title = "", description = "";
+
+    private bool Valid => !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(description);
+
+    protected override void OnInitialized()
+    {
+        if (Instance != null) (title, description) = (Instance.name ?? "", Instance.description ?? "");
+    }
+
+    private Task Submit() => Valid ? OnConfirm.InvokeAsync(new Result(title.Trim(), description.Trim())) : Task.CompletedTask;
+}

@@ -1,0 +1,36 @@
+/* The zoomed card, as Unity's: the picture large, the title and description over it. */
+.deck ::deep .dialog { width: min(100%, 62rem); padding: 1rem 1.25rem; background: #e4e4e4; }
+.deck ::deep .dialog h2 { margin-bottom: 0.5rem; }
+.deck ::deep .dialog .body { margin-bottom: 0.75rem; }
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+.nav {
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.nav:disabled { opacity: 0.35; cursor: default; }
+.nav:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+.card { min-width: 0; }
+figure { margin: 0; border-radius: 1.4rem; overflow: hidden; background: #fff; text-align: left; }
+figure img { display: block; width: 100%; height: 34vh; object-fit: cover; background: #ccc; }
+/* The picture stays in view; only the text scrolls. */
+figcaption { max-height: calc(100vh - 34vh - 15rem); overflow: auto; padding: 1rem 1.25rem 1.25rem; }
+figcaption:focus-visible { outline: 3px solid var(--color-active); outline-offset: -3px; }
+h3 { margin: 0 0 0.5rem; color: #333; font-size: 1.3rem; }
+h4 { margin: 0.9rem 0 0.25rem; color: #333; font-size: 1.05rem; }
+p { margin: 0; line-height: 1.45; }
+.lead { font-size: 1.05rem; }
+.question { margin-top: 1rem; font-weight: 700; }
+.picture { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 1rem; background: #fff; }
+.count { margin-top: 0.5rem; color: #555; text-align: center; }
+
+@media (max-width: 600px) {
+    .stage { grid-template-columns: 1fr 1fr; }
+    .card { grid-column: 1 / -1; grid-row: 1; }
+    .nav { justify-self: center; }
+}

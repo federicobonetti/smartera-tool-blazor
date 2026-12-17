@@ -1,0 +1,121 @@
+@page "/sip/{SipId}/timeline"
+@* Unity: TimelineView (video 225-245 s). The SIP's instances, sessions and stakeholder types placed by creation date
+   between the SIP's creation (left) and now (right). "multi": a lane each for sessions, stakeholders and every
+   ingredient; "single": everything on one line. The button top right switches (SIP.favTimelineView). *@
+@implements IDisposable
+@inject AppState State
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@Localization.CapGet("timeline_view") – @sip.GetTitle()</PageTitle>
+    <main class="timeline @(multi ? "multi" : "single")">
+        <h1 class="visually-hidden">@Localization.CapGet("timeline_view")</h1>
+        <div class="bar">
+            <span class="date start">@Format(start)</span>
+            <span class="date now">@Format(now)</span>
+            <Tooltip Text="@Localization.CapGet("web_switch_view")">
+                <button class="switch" type="button" aria-label="@Localization.CapGet("web_switch_view")" aria-pressed="@(multi ? "true" : "false")" @onclick="Switch">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg>
+                </button>
+            </Tooltip>
+        </div>
+
+        <div class="lanes" style="--lanes:@(multi ? LaneCount : 1)">
+            @for (int lane = 0; lane < LaneCount; lane++)
+            {
+                <div class="lane" style="--lane:@(multi ? lane : 0);--lane-color:@LaneColor(lane)" aria-hidden="true"></div>
+            }
+            <ul class="items" aria-label="@Localization.CapGet("timeline_view")">
+                @foreach (TimelineItem item in items)
+                {
+                    <li @key="item" class="item @item.Type.ToString().ToLowerInvariant()"
+                        style="--x:@Percent(item.Position);--lane:@(multi ? item.Lane : 0);--lane-color:@LaneColor(item.Lane)">
+                        <a href="@LinkOf(item)" aria-describedby="@($"tip-{items.IndexOf(item)}")">
+                            @if (item.Type == ElementType.Instance)
+                            {
+                                <svg class="hex" viewBox="-1 -1 2 2" aria-hidden="true"><polygon points="-0.85,0 -0.425,-0.74 0.425,-0.74 0.85,0 0.425,0.74 -0.425,0.74" /></svg>
+                            }
+                            else
+                            {
+                                <Icon Name="@(item.Type == ElementType.Session ? "sessions" : "person")" />
+                            }
+                            <span class="visually-hidden">@KindOf(item): @item.Title</span>
+                        </a>
+                        <span class="tip" role="tooltip" id="@($"tip-{items.IndexOf(item)}")"><strong>@item.Title</strong> @Format(item.Date)</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    // Sessions, stakeholders and one lane per ingredient (Timeline.LaneOf).
+    private static readonly int LaneCount = Timeline.StakeholderLane + 1 + Timeline.IngredientLanes.Count;
+
+    private SIP? sip;
+    private List<TimelineItem> items = new();
+    private DateTime start, now;
+    private bool multi;
+    private System.Threading.Timer? clock;
+
+    protected override void OnInitialized() =>
+        // Unity refreshes the "now" label every frame; once a second is enough here.
+        clock = new System.Threading.Timer(_ => InvokeAsync(() => { now = DateTime.Now; StateHasChanged(); }), null, 1000, 1000);
+
+    public void Dispose() => clock?.Dispose();
+
+    protected override void OnParametersSet()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        if (sip == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        State.Show(sip, null);
+        now = DateTime.Now;
+        start = Timeline.StartOf(sip, now);
+        // Positions are fixed when the page opens, as Unity places its items when the view opens.
+        items = Timeline.ItemsOf(sip, now).OrderBy(i => i.Date).ToList();
+        multi = Timeline.ViewOf(sip) == Timeline.Multi;
+    }
+
+    // Unity: CycleView. Kept in the SIP, stored with its next save.
+    private void Switch()
+    {
+        Timeline.ToggleView(sip!);
+        multi = Timeline.ViewOf(sip!) == Timeline.Multi;
+    }
+
+    private static string Format(DateTime date) => date.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
+
+    private static string Percent(double position) =>
+        (Math.Clamp(position, 0, 1) * 100).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    private static string LaneColor(int lane) => lane switch
+    {
+        Timeline.SessionLane => "#c9b8e8",
+        Timeline.StakeholderLane => "#b9dcc0",
+        _ => BoardLayout.ColorOf(Timeline.IngredientLanes[lane - Timeline.StakeholderLane - 1])
+    };
+
+    private static string KindOf(TimelineItem item) => item.Type switch
+    {
+        ElementType.Session => Localization.CapGet("session"),
+        ElementType.Stakeholder => Localization.CapGet("stakeholders"),
+        _ => Ingredient.GetTranslationFromCode(item.Ingredient)
+    };
+
+    // Unity: DummyTakeMeThere. An instance opens its ingredient, a session the sessions, a stakeholder the stakeholders.
+    private string LinkOf(TimelineItem item)
+    {
+        if (item.Type == ElementType.Session) return Links.Sessions(sip!);
+        if (item.Type == ElementType.Stakeholder) return Links.Stakeholders(sip!);
+        BoardTile? tile = BoardLayout.Tiles.FirstOrDefault(t => t.Code != BoardLayout.All && Ingredient.GetCode(t.Code) == item.Ingredient);
+        return tile == null ? Links.Board(sip!) : Links.Board(sip!, tile);
+    }
+}

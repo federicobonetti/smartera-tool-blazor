@@ -1,0 +1,136 @@
+@page "/"
+@using Smartera.Web.Sips
+@inject AppState State
+@inject AuthState Auth
+@inject ApiClient Api
+@inject Dialogs Dialogs
+
+<PageTitle>Smartera Co-design Tool</PageTitle>
+
+<main>
+    <SipSection Title="@Localization.Get("current_sips")" Sips="SipLists.Current(State.Session)" OnTogglePublished="Ask"
+                OnEdit="Edit" OnDelete="Delete" OnLike="Like" CanLike="!Auth.IsGuest">
+        <Start><CreateJoinSlot OnCreate="() => form = FormKind.Create" OnJoin="OpenJoin" /></Start>
+    </SipSection>
+    <SipSection Title="@Localization.Get("completed_sips")" Sips="SipLists.Published(State.Session)" Published="true" OnTogglePublished="Ask"
+                OnEdit="Edit" OnDelete="Delete" OnLike="Like" CanLike="!Auth.IsGuest" />
+</main>
+
+@if (form == FormKind.Create || form == FormKind.Edit)
+{
+    <SipForm Sip="editing" OnConfirm="Confirm" OnCancel="CloseForm" />
+}
+else if (form == FormKind.Join)
+{
+    <JoinForm OnConfirm="Join" OnCancel="CloseForm" />
+}
+
+@code {
+    private enum FormKind { None, Create, Edit, Join }
+
+    private FormKind form;
+    private SIP? editing;
+
+    protected override async Task OnInitializedAsync()
+    {
+        State.Show(null, null);
+        // Unity: SIPCardLogic.SetLikeNumber for every card. Guests make no requests: they see the saved numbers.
+        if (Auth.IsGuest) return;
+        await Task.WhenAll(SipLists.Current(State.Session).Concat(SipLists.Published(State.Session))
+            .DistinctBy(sip => sip.id).Select(LoadLikes));
+    }
+
+    private async Task LoadLikes(SIP sip)
+    {
+        int? likes = SipEditing.LikeCount(await Api.GetSIPLikes(sip.IsCurrentAccountOwner(), sip.id));
+        if (likes != null) sip.likes = likes.Value;
+    }
+
+    private void CloseForm() => (form, editing) = (FormKind.None, null);
+
+    private void Confirm(SipForm.Result result)
+    {
+        if (editing == null)
+        {
+            // Unity: InputSIPBehaviour.Add, then AssignCurrentSIP and Save.
+            SIP sip = SipEditing.Create(State.Session, result.Title, result.Description, result.Picture);
+            SaveManager.currentSIP = sip;
+            LoadingManager.CheckMissions();
+            LoadingManager.CheckBadges();
+        }
+        else
+        {
+            SipEditing.Edit(editing, result.Title, result.Description, result.Picture);
+        }
+        CloseForm();
+        SaveManager.Save();
+    }
+
+    private async Task Edit(SIP sip)
+    {
+        if (!SipEditing.CanEditOrDelete(sip))
+        {
+            await Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+            return;
+        }
+        (form, editing) = (FormKind.Edit, sip);
+    }
+
+    // Unity: EditSIP.Delete and Effect.
+    private async Task Delete(SIP sip)
+    {
+        if (!SipEditing.CanEditOrDelete(sip))
+        {
+            await Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+            return;
+        }
+        if (!await Dialogs.ConfirmAsync(Localization.CapGet("warning_delete"), Localization.CapGet("warning"))) return;
+        SipEditing.Delete(State.Session, sip);
+        StateHasChanged();
+        await Api.DeleteSIP(sip);
+        SaveManager.Save();
+    }
+
+    // Unity: SIPPublishing. The server is told, then the SIP is saved (SaveSIP).
+    private async Task Ask(SIP sip)
+    {
+        bool published = SipLists.IsPublished(State.Session, sip);
+        if (!await Dialogs.ConfirmAsync(Localization.Get(published ? "warning_sip_revoke" : "warning_sip_publication"))) return;
+        if (published) SipLists.Revoke(State.Session, sip);
+        else SipLists.Publish(State.Session, sip);
+        StateHasChanged();
+        await Api.Publish(sip.id, !published);
+        SaveManager.Save();
+    }
+
+    // Unity: SIPCardLogic.LikeSIP. Unity left the number as it was; here it is read again.
+    private async Task Like(SIP sip)
+    {
+        if (Auth.IsGuest) return;
+        await Api.PutLike(sip.id);
+        await LoadLikes(sip);
+    }
+
+    // Unity: guests have no server account, so joining did nothing for them.
+    private async Task OpenJoin()
+    {
+        if (Auth.IsGuest)
+        {
+            await Dialogs.MessageAsync(MessageKind.Info, Localization.CapGet("web_not_available"));
+            return;
+        }
+        form = FormKind.Join;
+    }
+
+    // Unity: InputInviteCodeBehaviour → API.AcceptInvite → GetSIPsInvited → AddInvitedSIPRange → RefreshSIPs.
+    private async Task Join(string code)
+    {
+        CloseForm();
+        if (!await Api.AcceptInvite(code))
+        {
+            await Dialogs.MessageAsync(MessageKind.Error, Localization.CapGet("wrong_invite_code"));
+            return;
+        }
+        State.Session.AddInvitedSIPRange(await Api.GetSIPsInvited());
+    }
+}

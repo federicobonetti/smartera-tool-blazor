@@ -1,0 +1,21 @@
+key	fi
+web_view	Näytä
+web_language	Kieli
+web_account	Tili
+web_not_available	Ei vielä saatavilla
+web_copy	Kopioi
+web_new_code_warning	Luodaanko uusi kutsukoodi? Nykyinen koodi lakkaa toimimasta.
+web_cancel	Peruuta
+web_more_actions	Lisää toimintoja
+web_like	Tykkää
+web_badges	Merkit
+web_place_help	Napsauta vapaata paikkaa asettaaksesi kuusikulmion siihen. Näppäimistö: nuolinäppäimet siirtävät, Enter asettaa, Esc peruuttaa.
+web_cell_taken	Tämä paikka on varattu: valitse vapaa paikka.
+web_cards	Kortit
+web_reflection_questions	Pohdintakysymykset
+web_close	Sulje
+web_stakeholder_type	Sidosryhmän tyyppi
+web_already_added	jo lisätty
+web_go_to	Siirry
+web_deadline	Määräaika
+web_switch_view	Vaihda näkymää

@@ -1,0 +1,30 @@
+.dashboard { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+
+.sessions, .stakeholders {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 0.7rem;
+    color: #444;
+    font: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.sessions ::deep .icon, .stakeholders ::deep .icon { color: #fff; flex: none; }
+
+/* The big one: Unity's SessionGroup, buttonPositive with an active session, buttonNegative without. */
+.sessions { gap: 0.6rem; min-height: 3.6rem; padding: 0.4rem 1.1rem; font-size: 1.6rem; }
+.sessions ::deep .icon { font-size: 1.9rem; }
+.sessions.ready { background: var(--button-positive-normal); }
+.sessions.ready:hover { background: var(--button-positive-highlighted); }
+.sessions.none { background: var(--button-negative-normal); }
+.sessions.none:hover { background: var(--button-negative-highlighted); }
+
+/* The small one: Unity's StakeholderGroup, #ffea94 (#fff4c9 on hover). */
+.stakeholders { gap: 0.6rem; min-height: 2.4rem; padding: 0.3rem 0.9rem; background: #ffea94; font-size: 1rem; }
+.stakeholders:hover { background: #fff4c9; }
+.stakeholders ::deep .icon { font-size: 1.4rem; }
+
+.sessions:focus-visible, .stakeholders:focus-visible { outline: 3px solid #6248ff; outline-offset: 2px; }

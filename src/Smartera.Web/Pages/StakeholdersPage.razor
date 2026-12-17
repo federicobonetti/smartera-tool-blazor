@@ -1,0 +1,114 @@
+@page "/sip/{SipId}/stakeholders"
+@* Unity: StakeholderView. The SIP's stakeholder types, each with its description: delete (owners and above), and
+   add one of the 6 types (co-designers and above). Stored as Unity stores them (StakeholderRules). *@
+@inject AppState State
+@inject Dialogs Dialogs
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@Localization.CapGet("stakeholders") – @sip.GetTitle()</PageTitle>
+    <main class="stakeholders">
+        <header>
+            <a class="back" aria-label="@Localization.CapGet("board")" href="@Links.Board(sip)"><Icon Name="back" /></a>
+            <h1 tabindex="-1" @ref="heading">@Localization.CapGet("stakeholders")</h1>
+        </header>
+
+        @if (Types.Count > 0)
+        {
+            <ul class="list">
+                @foreach (StakeholderType type in Types)
+                {
+                    string label = StakeholderRules.Label(type.type);
+                    <li @key="type">
+                        <span class="avatar"><Icon Name="person" /></span>
+                        <h2>@label</h2>
+                        <p>@type.description</p>
+                        @if (canDelete)
+                        {
+                            <AppButton Style="AppButton.ButtonStyle.Negative" OnClick="() => Delete(type)"
+                                       aria-label="@($"{Localization.CapGet("delete")}: {label}")">@Localization.CapGet("delete")</AppButton>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (canAdd)
+        {
+            <h2 class="add-title" id="add-title">@Localization.CapGet("add_stakeholder")</h2>
+            <form class="add" aria-labelledby="add-title" @onsubmit="Add">
+                <div class="field type">
+                    <label for="stakeholder-type">@Localization.CapGet("web_stakeholder_type")</label>
+                    <select id="stakeholder-type" @bind="code">
+                        @foreach (string c in StakeholderRules.Codes)
+                        {
+                            bool taken = StakeholderRules.Has(sip, c);
+                            <option value="@c" disabled="@taken">@StakeholderType.GetTranslatedTypeFromCode(c)@(taken ? $" ({Localization.Get("web_already_added")})" : "")</option>
+                        }
+                    </select>
+                </div>
+                <div class="field text">
+                    <label for="stakeholder-description">@Localization.CapGet("description")</label>
+                    <textarea id="stakeholder-description" rows="2" placeholder="@($"{Localization.CapGet("enter_text")}...")" @bind="description" @bind:event="oninput"></textarea>
+                </div>
+                <AppButton Style="AppButton.ButtonStyle.Positive" Type="submit" Disabled="@(!CanSubmit)">@Localization.CapGet("add")</AppButton>
+            </form>
+        }
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    private SIP? sip;
+    private ElementReference heading;
+    private bool canAdd, canDelete;
+    private string code = "";
+    private string description = "";
+
+    private List<StakeholderType> Types => sip?.stakeholderTypes?.Where(t => t != null).ToList() ?? new();
+    private bool CanSubmit => StakeholderRules.Codes.Contains(code) && !StakeholderRules.Has(sip, code);
+
+    protected override void OnParametersSet()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        if (sip == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        State.Show(sip, null);
+        canAdd = StakeholderRules.CanAdd(sip);
+        canDelete = StakeholderRules.CanDelete(sip);
+        ChooseFirstFree();
+    }
+
+    // The list starts on the first type the SIP does not have yet.
+    private void ChooseFirstFree() => code = StakeholderRules.Codes.FirstOrDefault(c => !StakeholderRules.Has(sip, c)) ?? "";
+
+    // Unity: AddStakeholder (Creation) → StakeholderManager.AddToSIP → UpdateStakeholderBadges, then Save.
+    private void Add()
+    {
+        if (!CanSubmit || !StakeholderRules.Add(sip!, code, description.Trim())) return;
+        FeedbackManager.ActionPerformed(ElementType.Stakeholder, ActionMode.Creation);
+        FeedbackManager.UpdateStakeholderBadges();
+        SaveManager.Save();
+        description = "";
+        ChooseFirstFree();
+    }
+
+    // Unity: DeleteStakeholderType (Deletion), after warning_delete. The stakeholder count is recounted.
+    private async Task Delete(StakeholderType type)
+    {
+        if (!StakeholderRules.CanDelete(sip!)) { await Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized")); return; }
+        if (!await Dialogs.ConfirmAsync(Localization.CapGet("warning_delete"), Localization.CapGet("warning"))) return;
+        FeedbackManager.ActionPerformed(ElementType.Stakeholder, ActionMode.Deletion);
+        StakeholderRules.Delete(sip!, type);
+        FeedbackManager.UpdateStakeholderBadges();
+        SaveManager.Save();
+        ChooseFirstFree();
+        await Task.Yield(); // renders without the deleted row, whose button had the focus
+        try { await heading.FocusAsync(); } catch (Microsoft.JSInterop.JSException) { }
+    }
+}

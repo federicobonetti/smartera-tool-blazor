@@ -1,0 +1,115 @@
+/* Unity (video 292-316 s): a heading over a purple line; "My missions" as rounded cards, green when completed;
+   "Custom missions" in Completed and To do, each row with its deadline, a tick box and a bin; "+" bottom right. */
+.missions { max-width: 56rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 6rem; color: #444; }
+header { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.9rem; border-bottom: 4px solid #724cf0; }
+.back {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    color: #555;
+    font-size: 1.8rem;
+}
+.back:hover { background: rgb(0 0 0 / 0.06); color: #111; }
+.back:focus-visible, .go:focus-visible, .tick:focus-visible, .trash:focus-visible, .plus:focus-visible {
+    outline: 3px solid var(--color-active);
+    outline-offset: 2px;
+}
+h1 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 400; outline: none; }
+h2 { margin: 1.4rem 0 0.9rem; font-size: clamp(1.2rem, 2.2vw, 1.45rem); font-weight: 600; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    min-height: 10rem;
+    padding: 1.1rem 1.1rem 0.9rem;
+    border-radius: 1.6rem;
+    background: #f0f0f0;
+}
+.card.done { background: #c4dc8a; }
+.card h3 { margin: 0 0 0.6rem; color: #555; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.card .description { flex: 1; margin: 0 0 0.6rem; color: #555; font-size: 0.78rem; overflow-wrap: anywhere; }
+.progress { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0; color: #111; font-size: 1.05rem; }
+.go {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    color: #8c7cf0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.go:hover { background: rgb(0 0 0 / 0.07); color: #5b40d8; }
+
+.column { margin: 1.1rem 0 0.4rem; color: #666; font-size: 1.25rem; font-weight: 400; }
+.items { margin: 0; padding: 0; list-style: none; }
+.items li { display: grid; grid-template-columns: minmax(0, 1fr) 9rem auto auto; align-items: center; gap: 0.5rem 0.75rem; padding: 0.45rem 0.2rem; }
+.items h4 { margin: 0; font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+.items p { margin: 0.1rem 0 0; color: #666; overflow-wrap: anywhere; }
+.deadline { padding: 0.45rem 0.6rem; border-radius: 0.6rem; background: #eef1ef; color: #555; text-align: center; overflow-wrap: anywhere; }
+.deadline:empty { visibility: hidden; }
+.tick, .trash {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+.tick { background: #a9c46c; color: rgb(255 255 255 / 0.55); }
+.tick.on { background: #174d3a; color: #fff; }
+.tick:hover { filter: brightness(0.92); }
+.trash { background: none; color: #777; }
+.trash:hover { background: rgb(0 0 0 / 0.06); color: #b3261e; }
+.tick svg, .trash svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.add { position: fixed; z-index: 2; right: 2rem; bottom: 1.5rem; }
+.plus {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #444;
+    font-size: 3rem;
+    cursor: pointer;
+}
+.plus:hover { color: #111; background: rgb(0 0 0 / 0.06); }
+
+@media (max-width: 640px) {
+    .items li { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .deadline { grid-column: 1; justify-self: start; }
+    .add { right: 1rem; bottom: 1rem; }
+}
+
+/* The add form (a Dialog, so ::deep). */
+::deep .form { display: flex; flex-direction: column; gap: 0.35rem; text-align: left; }
+::deep .form label { color: #444; font-weight: 600; }
+::deep .form label:not(:first-child) { margin-top: 0.6rem; }
+::deep .form input, ::deep .form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #b3b3b3;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+::deep .form textarea { resize: vertical; min-height: 4.5rem; }
+::deep .form input:focus-visible, ::deep .form textarea:focus-visible { outline: 3px solid var(--color-active); outline-offset: 1px; }

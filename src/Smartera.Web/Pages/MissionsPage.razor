@@ -1,0 +1,178 @@
+@page "/sip/{SipId}/missions"
+@* Unity: MissionsView (video 292-316 s). The SIP's missions as cards with progress and an arrow to where they are
+   done; custom missions in "Completed" and "To do", ticked and deleted by co-designers and above (FIX-19). *@
+@implements IDisposable
+@inject AppState State
+@inject Dialogs Dialogs
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@Localization.CapGet("missions_view") – @sip.GetTitle()</PageTitle>
+    <main class="missions">
+        <header>
+            <a class="back" aria-label="@Localization.CapGet("board")" href="@Links.Board(sip)"><Icon Name="back" /></a>
+            <h1 tabindex="-1" @ref="heading">@Localization.CapGet("missions_view")</h1>
+        </header>
+
+        <h2>@Localization.CapGet("my_missions")</h2>
+        <ul class="cards">
+            @foreach (Mission mission in MissionRules.Standard(sip))
+            {
+                bool done = MissionRules.ShowsCompleted(mission);
+                string? link = LinkOf(mission);
+                <li @key="mission" class="card @(done ? "done" : "")">
+                    <h3>@mission.title</h3>
+                    <p class="description">@mission.description</p>
+                    <p class="progress">
+                        <span>@MissionRules.ProgressText(mission)</span>
+                        @if (link != null)
+                        {
+                            <a class="go" href="@link" aria-label="@($"{Localization.CapGet("web_go_to")}: {mission.title}")">→</a>
+                        }
+                    </p>
+                </li>
+            }
+        </ul>
+
+        <h2>@Localization.CapGet("custom_missions")</h2>
+        @foreach (bool completed in new[] { true, false })
+        {
+            <h3 class="column">@Localization.CapGet(completed ? "completed_missions" : "to_do_missions")</h3>
+            <ul class="items">
+                @foreach (Mission mission in MissionRules.Custom(sip, completed))
+                {
+                    <li @key="mission">
+                        <div class="text">
+                            <h4>@mission.title</h4>
+                            <p>@mission.description</p>
+                        </div>
+                        <span class="deadline">@mission.deadline</span>
+                        <button class="tick @(completed ? "on" : "")" type="button" role="checkbox" aria-checked="@(completed ? "true" : "false")"
+                                aria-label="@($"{Localization.CapGet("Completed")}: {mission.title}")" @ref="ticks[mission.identifier ?? string.Empty]" @onclick="() => Toggle(mission)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" /></svg>
+                        </button>
+                        <button class="trash" type="button" aria-label="@($"{Localization.CapGet("delete")}: {mission.title}")" @onclick="() => Delete(mission)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg>
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (MissionRules.CanAdd(sip))
+        {
+            <div class="add">
+                <Tooltip Text="@Localization.CapGet("add_mission")">
+                    <button class="plus" type="button" aria-label="@Localization.CapGet("add_mission")" @ref="addRef" @onclick="() => formOpen = true"><Icon Name="plus" /></button>
+                </Tooltip>
+            </div>
+        }
+
+        @if (formOpen)
+        {
+            <div class="mission-form">
+                <Dialog Title="@Localization.CapGet("add_mission")" OnCancel="() => formOpen = false">
+                    <ChildContent>
+                        <form id="mission-form" class="form" @onsubmit="Add">
+                            <label for="mission-title">@Localization.CapGet("insert_title")</label>
+                            <input id="mission-title" @bind="title" @bind:event="oninput" autocomplete="off" data-autofocus />
+                            <label for="mission-description">@Localization.CapGet("insert_description")</label>
+                            <textarea id="mission-description" rows="3" @bind="description" @bind:event="oninput"></textarea>
+                            <label for="mission-deadline">@Localization.CapGet("web_deadline")</label>
+                            <input id="mission-deadline" @bind="deadline" @bind:event="oninput" autocomplete="off" />
+                        </form>
+                    </ChildContent>
+                    <Actions>
+                        <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => formOpen = false">@Localization.CapGet("web_cancel")</AppButton>
+                        <AppButton Style="AppButton.ButtonStyle.Theme" Type="submit" form="mission-form" Disabled="@string.IsNullOrWhiteSpace(title)">@Localization.CapGet("confirm")</AppButton>
+                    </Actions>
+                </Dialog>
+            </div>
+        }
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    private SIP? sip;
+    private ElementReference heading, addRef;
+    private readonly Dictionary<string, ElementReference> ticks = new();
+    private bool formOpen;
+    private string title = "", description = "", deadline = "";
+
+    protected override void OnInitialized() => SaveManager.SaveRequested += Refresh;
+    public void Dispose() => SaveManager.SaveRequested -= Refresh;
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    protected override void OnParametersSet()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        if (sip == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        State.Show(sip, null);
+    }
+
+    // Unity: MissionCard.TakeMeThere. The report (TemplateView) arrives in M3-7; until then no arrow for it.
+    private string? LinkOf(Mission mission) => MissionRules.DestinationOf(mission) switch
+    {
+        MissionDestination.Board => Links.Board(sip!),
+        MissionDestination.Stakeholders => Links.Stakeholders(sip!),
+        MissionDestination.CoDesigners => Links.Access(sip!),
+        MissionDestination.Sessions => Links.Sessions(sip!),
+        MissionDestination.Ingredient => IngredientLink(),
+        _ => null
+    };
+
+    private string? IngredientLink()
+    {
+        Ingredient? busiest = MissionRules.DestinationIngredient(sip!);
+        BoardTile? tile = busiest == null ? null
+            : BoardLayout.Tiles.FirstOrDefault(t => t.Code != BoardLayout.All && Ingredient.GetCode(t.Code) == Ingredient.GetCode(busiest.name));
+        return tile == null ? Links.Board(sip!) : Links.Board(sip!, tile);
+    }
+
+    // Unity: AddElementButton (Mission, Creation) → MissionDialog → InputMissionBehaviour.Add.
+    private async Task Add()
+    {
+        if (string.IsNullOrWhiteSpace(title)) return;
+        if (!MissionRules.CanAdd(sip!)) { await Unauthorized(); return; }
+        FeedbackManager.ActionPerformed(ElementType.Mission, ActionMode.Creation);
+        MissionRules.AddCustom(title.Trim(), description.Trim(), deadline.Trim());
+        (formOpen, title, description, deadline) = (false, "", "", "");
+        await Task.Yield();
+        await Focus(addRef);
+    }
+
+    // Unity: CustomCheckbox → CustomMissionCheckbox.StoreInfo (FIX-19 check) → MissionItem.Move.
+    private async Task Toggle(Mission mission)
+    {
+        if (!MissionRules.CanChange(sip!)) { await Unauthorized(); return; }
+        MissionRules.SetCustomCompleted(mission.identifier, !mission.completed);
+        await Task.Yield(); // the item moves to the other list: its box keeps the focus
+        if (ticks.TryGetValue(mission.identifier ?? "", out ElementReference tick)) await Focus(tick);
+    }
+
+    // Unity: MissionItem.Delete (FIX-19 check), then warning_delete.
+    private async Task Delete(Mission mission)
+    {
+        if (!MissionRules.CanChange(sip!)) { await Unauthorized(); return; }
+        if (!await Dialogs.ConfirmAsync(Localization.CapGet("warning_delete"), Localization.CapGet("warning"))) return;
+        MissionRules.DeleteCustom(mission);
+        await Task.Yield();
+        await Focus(heading);
+    }
+
+    private Task Unauthorized() => Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+
+    private static async Task Focus(ElementReference element)
+    {
+        try { await element.FocusAsync(); }
+        catch (Microsoft.JSInterop.JSException) { }
+        catch (InvalidOperationException) { }
+    }
+}

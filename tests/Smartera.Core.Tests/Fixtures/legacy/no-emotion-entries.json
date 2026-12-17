@@ -1,0 +1,54 @@
+{
+  "currentAccount": {
+    "email": null,
+    "username": "tester",
+    "accountType": 0
+  },
+  "userPreferences": {
+    "language": "en",
+    "privacyTermsViewed": true,
+    "privacyTermsAccepted": true,
+    "completedTutorials": []
+  },
+  "SIPs": [
+    {
+      "id": "no-emotions-key",
+      "inviteCode": "ABCD",
+      "title": "SESAM without emotionEntries",
+      "description": "Hand-made test save (M2-1).",
+      "creationDate": "2025-05-20 09:00:00",
+      "formed": 1,
+      "associatedUsers": [
+        {
+          "username": "tester",
+          "role": 10,
+          "blocked": false,
+          "creationDate": "2025-05-20 09:00:00"
+        }
+      ],
+      "sesam": {
+        "answers": {},
+        "notes": {}
+      }
+    },
+    {
+      "id": "null-emotions",
+      "inviteCode": "ABCD",
+      "title": "SESAM with null emotionEntries",
+      "description": "Hand-made test save (M2-1).",
+      "creationDate": "2025-05-20 09:00:00",
+      "formed": 1,
+      "associatedUsers": [
+        {
+          "username": "tester",
+          "role": 10,
+          "blocked": false,
+          "creationDate": "2025-05-20 09:00:00"
+        }
+      ],
+      "sesam": {
+        "emotionEntries": null
+      }
+    }
+  ]
+}

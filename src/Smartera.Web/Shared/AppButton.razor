@@ -1,0 +1,25 @@
+@* A button in one of Unity's 11 button styles (ColorManagerScriptableObject, buttonColorPalette).
+   Hover, pressed, focus and disabled use the style's own colours from theme.css. *@
+<button type="@Type" class="app-button @StyleClass(Style) @Class" disabled="@Disabled" @onclick="OnClick" @attributes="Attributes">@ChildContent</button>
+
+@code {
+    public enum ButtonStyle { Button, Negative, Positive, Theme, Light, ThemeLight, ThemeAlt, Purple, PurpleLight, Important, Dark }
+
+    [Parameter] public ButtonStyle Style { get; set; } = ButtonStyle.Button;
+    [Parameter] public string Type { get; set; } = "button";
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+
+    // Matches the variable names in theme.css: --button-theme-light-normal and so on.
+    public static string StyleClass(ButtonStyle style) => style switch
+    {
+        ButtonStyle.Button => "button",
+        ButtonStyle.ThemeLight => "theme-light",
+        ButtonStyle.ThemeAlt => "theme-alt",
+        ButtonStyle.PurpleLight => "purple-light",
+        _ => style.ToString().ToLowerInvariant()
+    };
+}

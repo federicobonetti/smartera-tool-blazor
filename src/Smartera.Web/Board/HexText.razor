@@ -1,0 +1,18 @@
+@* Centred, wrapped text inside a hexagon. *@
+<text class="hex-text @Class" font-size="@HexShape.Number(label.FontSize)" text-anchor="middle">
+    @for (int i = 0; i < label.Lines.Count; i++)
+    {
+        <tspan x="0" y="@HexShape.Number((i - (label.Lines.Count - 1) / 2f) * label.LineSpacing + label.FontSize * 0.35f)">@label.Lines[i]</tspan>
+    }
+</text>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Class { get; set; } = "";
+    [Parameter] public float Width { get; set; } = 0.66f;
+    [Parameter] public float Height { get; set; } = 0.48f;
+
+    private HexLabel label = HexLabel.Fit("", 1, 1);
+
+    protected override void OnParametersSet() => label = HexLabel.Fit(Text, Width, Height);
+}

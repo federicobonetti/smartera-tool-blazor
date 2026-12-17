@@ -1,0 +1,16 @@
+/* As the session form on the Sessions page. */
+.instance-form ::deep .form { display: flex; flex-direction: column; gap: 0.35rem; text-align: left; }
+.instance-form ::deep .form label { color: #444; font-weight: 600; }
+.instance-form ::deep .form label:not(:first-child) { margin-top: 0.6rem; }
+.instance-form ::deep .form input, .instance-form ::deep .form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #bbb;
+    border-radius: 0.7rem;
+    background: #fff;
+    color: #222;
+    font: inherit;
+}
+.instance-form ::deep .form textarea { resize: vertical; min-height: 4.5rem; }
+.instance-form ::deep .form input:focus-visible, .instance-form ::deep .form textarea:focus-visible { outline: 3px solid var(--color-active); outline-offset: 1px; }

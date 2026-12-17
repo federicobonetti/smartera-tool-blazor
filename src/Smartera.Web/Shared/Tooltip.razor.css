@@ -1,0 +1,32 @@
+.tip-host { position: relative; display: inline-flex; }
+
+.tip {
+    position: absolute;
+    left: 50%;
+    z-index: 15;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    background: #333;
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.12s, visibility 0s 0.12s;
+}
+.tip.above { bottom: calc(100% + 0.4rem); }
+.tip.below { top: calc(100% + 0.4rem); }
+
+/* Half a second on hover; at once on keyboard focus, where the user asked for this element. */
+.tip-host:hover .tip { visibility: visible; opacity: 1; transition: opacity 0.12s 0.5s, visibility 0s 0.5s; }
+.tip-host:has(:focus-visible) .tip { visibility: visible; opacity: 1; transition: opacity 0.12s 0.15s, visibility 0s 0.15s; }
+.tip-host.dismissed .tip { visibility: hidden; opacity: 0; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tip { transition: none !important; }
+}

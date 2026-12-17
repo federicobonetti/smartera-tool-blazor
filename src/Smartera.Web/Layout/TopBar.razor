@@ -1,0 +1,111 @@
+@* Logo, breadcrumb, the views of the open SIP, and the account menu with the language choice. *@
+@inject AppState State
+@inject LocalizationService Texts
+@inject AuthState Auth
+@inject Dialogs Dialogs
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<header class="bar">
+    <a class="logo" href=""><img src="unity/images/smartera_logo.png" alt="Smartera" /></a>
+
+    <nav class="crumbs" aria-label="@Localization.Get("sips")">
+        <a class="crumb" href="">@Localization.Get("sips")</a>
+        @if (State.Sip != null)
+        {
+            <span aria-hidden="true">›</span>
+            <a class="crumb sip" href="@Links.Board(State.Sip)">@State.Sip.GetTitle()</a>
+        }
+        @if (State.Tile != null)
+        {
+            <span aria-hidden="true">›</span>
+            <span class="crumb" aria-current="page" style="background:@State.Tile.Color;color:@Links.TextOn(State.Tile.Color)">@Links.Label(State.Tile)</span>
+        }
+    </nav>
+
+    @if (State.Sip != null)
+    {
+        <div class="views">
+            <a class="view timeline" href="@Links.Timeline(State.Sip)" aria-current="@(On(Links.Timeline(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Timeline(State.Sip))">@Localization.Get("timeline")</a>
+            <a class="view missions" href="@Links.Missions(State.Sip)" aria-current="@(On(Links.Missions(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Missions(State.Sip))">@Localization.Get("missions")</a>
+            @* Enabled one by one as their pages are built (M3). *@
+            @foreach (string view in new[] { "sesam", "report" })
+            {
+                <button class="view @view" disabled title="@Localization.Get("web_not_available")">@Localization.Get(view)</button>
+            }
+            <button class="view share" aria-current="@(OnAccess ? "page" : null)" @onclick="OpenAccess"><Icon Name="share" />@Localization.Get("share")</button>
+        </div>
+    }
+
+    <div class="account" @onkeydown="CloseOnEscape">
+        <button class="avatar" aria-label="@Localization.Get("web_account")" aria-expanded="@(open ? "true" : "false")" @onclick="() => open = !open"></button>
+        @if (open)
+        {
+            <div class="outside" @onclick="() => open = false"></div>
+            <div class="menu">
+                <strong class="user">@Auth.Account.username</strong>
+                <button class="logout" @onclick="LogOut">@Localization.CapGet("logout")</button>
+                <strong id="menu-language">@Localization.Get("web_language")</strong>
+                <div role="group" aria-labelledby="menu-language" style="display:flex;flex-direction:column">
+                @foreach (var (code, name) in LocalizationService.Languages)
+                {
+                    <button lang="@(code)" aria-pressed="@(code == Texts.Current ? "true" : "false")" @onclick="() => ChooseLanguage(code)">@name</button>
+                }
+                </div>
+            </div>
+        }
+    </div>
+</header>
+
+@code {
+    private bool open;
+
+    // The open page's button is marked, so the bar follows navigation as well as the state.
+    protected override void OnInitialized()
+    {
+        State.Changed += StateHasChanged;
+        Navigation.LocationChanged += Moved;
+    }
+
+    public void Dispose()
+    {
+        State.Changed -= StateHasChanged;
+        Navigation.LocationChanged -= Moved;
+    }
+
+    private void Moved(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    private Task ChooseLanguage(Localization.Language language)
+    {
+        open = false;
+        return Texts.ChooseAsync(language);
+    }
+
+    // Unity: the open view's button is grey.
+    private string LinkStyle(string link) => "text-decoration:none" + (On(link) ? ";background:#d4d4d4" : "");
+
+    private bool On(string link) => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0] == link;
+
+    private bool OnAccess => State.Sip != null && Navigation.ToBaseRelativePath(Navigation.Uri) == Links.Access(State.Sip);
+
+    // Unity FIX-8: only the SIP owner (and above) may open Access; others get "unauthorized".
+    private Task OpenAccess()
+    {
+        if (State.Sip == null) return Task.CompletedTask;
+        if (!AccessRules.CanOpen(State.Sip)) return Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+        Navigation.NavigateTo(Links.Access(State.Sip));
+        return Task.CompletedTask;
+    }
+
+    // Unity: AccountMenu "Log out" -> SaveManager.RevokeSession -> LoginView.
+    private void LogOut()
+    {
+        open = false;
+        State.SignOut();
+    }
+
+    private void CloseOnEscape(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") open = false;
+    }
+}

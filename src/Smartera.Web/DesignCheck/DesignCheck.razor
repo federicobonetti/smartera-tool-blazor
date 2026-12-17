@@ -1,0 +1,96 @@
+@page "/design"
+@* Developer sample of the design base (M2-5). Only in Debug builds (Smartera.Web.csproj), so the published app does
+   not contain it; its labels are therefore not translated. *@
+@inject AppState State
+@inject Dialogs Dialogs
+
+<PageTitle>Design base</PageTitle>
+
+<main>
+    <h1 tabindex="-1">Design base</h1>
+
+    <section>
+        <h2>Palette</h2>
+        <ul class="swatches">
+            @foreach (string name in Palette)
+            {
+                <li><span class="swatch" style="background: var(--color-@name)"></span><code>--color-@name</code></li>
+            }
+        </ul>
+    </section>
+
+    <section>
+        <h2>Buttons</h2>
+        <table>
+            <thead><tr><th>Style</th><th>Enabled</th><th>Disabled</th></tr></thead>
+            <tbody>
+                @foreach (var style in Enum.GetValues<AppButton.ButtonStyle>())
+                {
+                    <tr>
+                        <td><code>@style</code></td>
+                        <td><AppButton Style="style" OnClick="() => UIManager.ShowNotification(style.ToString())">@Localization.CapGet("ok")</AppButton></td>
+                        <td><AppButton Style="style" Disabled="true">@Localization.CapGet("ok")</AppButton></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Dialogs</h2>
+        <div class="row">
+            <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="Confirm">Confirm</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.Negative" OnClick="() => Dialogs.MessageAsync(MessageKind.Error, Localization.Get(LongText))">Error</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.Important" OnClick="() => Dialogs.MessageAsync(MessageKind.Warning, Localization.Get(LongText))">Warning</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.ThemeLight" OnClick="() => Dialogs.MessageAsync(MessageKind.Info, Localization.Get(LongText))">Info</AppButton>
+            <AppButton OnClick="Stacked">Question, then message</AppButton>
+        </div>
+        <p>Last answer: <output>@answer</output></p>
+    </section>
+
+    <section>
+        <h2>Tooltips</h2>
+        <div class="row">
+            <Tooltip Text="@Localization.CapGet("info")" Id="tip-above">
+                <AppButton aria-describedby="tip-above">Above</AppButton>
+            </Tooltip>
+            <Tooltip Text="@Localization.Get(LongText)" Placement="below" Id="tip-below">
+                <AppButton aria-describedby="tip-below">Below, long text</AppButton>
+            </Tooltip>
+        </div>
+    </section>
+
+    <section>
+        <h2>Notifications</h2>
+        <div class="row">
+            <AppButton OnClick="@(() => UIManager.ShowNotification(Localization.CapGet("info")))">One</AppButton>
+            <AppButton OnClick="Three">Three at once</AppButton>
+        </div>
+    </section>
+</main>
+
+@code {
+    // The palette keys of ColorManagerScriptableObject, in the asset's order.
+    private static readonly string[] Palette =
+        ["uibg", "active", "inactive", "bar", "positive", "negative", "active2", "positive-light", "purple-light", "active3", "purple", "people", "knowledge"];
+
+    // A real, long text in every language, to see wrapping.
+    private const string LongText = "warning_sip_publication";
+
+    private string answer = "-";
+
+    protected override void OnInitialized() => State.Show(null, null);
+
+    private async Task Confirm() => answer = await Dialogs.ConfirmAsync(Localization.Get(LongText), Localization.CapGet("warning")) ? "yes" : "no";
+
+    private async Task Stacked()
+    {
+        bool yes = await Dialogs.ConfirmAsync(Localization.Get(LongText));
+        await Dialogs.MessageAsync(MessageKind.Info, yes ? Localization.CapGet("yes") : Localization.CapGet("no"));
+    }
+
+    private static void Three()
+    {
+        for (int i = 1; i <= 3; i++) UIManager.ShowNotification($"{Localization.CapGet("info")} {i}");
+    }
+}

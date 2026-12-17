@@ -1,0 +1,138 @@
+@page "/sip/{SipId}/access"
+@* Unity: AccessView. The invite code (copy, new code) and the co-designers, who can be blocked. Owners and above only. *@
+@inject AppState State
+@inject AuthState Auth
+@inject ApiClient Api
+@inject Dialogs Dialogs
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@Localization.CapGet("share_project") – @sip.GetTitle()</PageTitle>
+    @* Unity (video 322 s): "Share project" over a purple line; the code with a copy icon; people with a Block switch. *@
+    <main class="access">
+        <header>
+            <a class="back" aria-label="@Localization.CapGet("board")" href="@Links.Board(sip)"><Icon Name="back" /></a>
+            <h1 tabindex="-1">@Localization.CapGet("share_project")</h1>
+        </header>
+
+        <section aria-labelledby="code-heading">
+            <h2 id="code-heading"><label for="invite-code">@Localization.CapGet("see_invite_code")</label></h2>
+            <div class="code-row">
+                <div class="code">
+                    <input id="invite-code" @ref="codeField" readonly value="@sip.GetInviteCode()" @onfocus="SelectCode" />
+                    <Tooltip Text="@Localization.CapGet("web_copy")">
+                        <button class="copy" type="button" aria-label="@Localization.CapGet("web_copy")" @onclick="Copy"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></svg></button>
+                    </Tooltip>
+                </div>
+                @* Hidden in Unity's scene; kept here (M3-1, option A), as a small secondary button. *@
+                <AppButton Style="AppButton.ButtonStyle.Light" Class="generate" OnClick="NewCode">@Localization.CapGet("generate_link")</AppButton>
+            </div>
+        </section>
+
+        <section aria-labelledby="people-heading">
+            <h2 id="people-heading">@Localization.CapGet("people_with_access")</h2>
+            @if (people.Count == 0)
+            {
+                <p class="none">–</p>
+            }
+            else
+            {
+                <ul class="people">
+                    @foreach (User user in people)
+                    {
+                        <li @key="user.username">
+                            <span class="avatar"><Icon Name="person" /></span>
+                            <span class="name">@user.username</span>
+                            @* Unity: AccessToggle. Switching it on blocks the person, after a confirmation. *@
+                            <button class="switch" type="button" role="switch" aria-checked="false" @onclick="() => Block(user)"
+                                    aria-label="@($"{Localization.CapGet("block_access")}: {user.username}")">
+                                <span class="switch-label" aria-hidden="true">@Localization.CapGet("block_access")</span>
+                                <span class="track" aria-hidden="true"><span class="knob"></span></span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    private SIP? sip;
+    private List<User> people = [];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        if (sip == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        State.Show(sip, null);
+        if (!AccessRules.CanOpen(sip))
+        {
+            SIP board = sip;
+            sip = null;
+            Navigation.NavigateTo(Links.Board(board), replace: true);
+            await Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+            return;
+        }
+        people = AccessRules.People(sip);
+        // Unity: signed-in users first get the invited people from the server; guests see the saved ones.
+        if (!Auth.IsGuest)
+        {
+            ApiClient.AddInvitedUsers(sip, await Api.GetInvitedUsers(sip));
+            people = AccessRules.People(sip);
+        }
+        // Unity: the "share with co-designers" mission counts the people listed.
+        if (FeedbackManager.UpdateCountedProgress()) SaveManager.Save();
+    }
+
+    private ElementReference codeField;
+
+    // select.call(field): selects the code, so Ctrl+C works too.
+    private async Task SelectCode()
+    {
+        try { await JS.InvokeVoidAsync("HTMLInputElement.prototype.select.call", codeField); }
+        catch (JSException) { } // selecting is only a convenience
+    }
+
+    private async Task Copy()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", sip!.GetInviteCode());
+            await Dialogs.MessageAsync(MessageKind.Info, Localization.CapGet("link_copied"));
+        }
+        catch (JSException)
+        {
+            // The browser refused (no permission, or not a secure page): the code stays selected for Ctrl+C.
+            await SelectCode();
+        }
+    }
+
+    // Web decision 2026-12-17: a new code is kept and sent to the server; the old one stops working.
+    private async Task NewCode()
+    {
+        if (!await Dialogs.ConfirmAsync(Localization.Get("web_new_code_warning"), Localization.CapGet("warning"))) return;
+        AccessRules.NewInviteCode(sip!); // sent as Unity sends a code change: PUT sip/{id}/invite-code
+    }
+
+    // Unity: AccessToggle. Blocking is a deletion; the old code stops working.
+    private async Task Block(User user)
+    {
+        if (!AccessRules.CanBlock(sip!))
+        {
+            await Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+            return;
+        }
+        if (!await Dialogs.ConfirmAsync(Localization.CapGet("warning_delete_codesigner"), Localization.CapGet("warning"))) return;
+        AccessRules.Block(sip!, user);
+        people = AccessRules.People(sip!);
+    }
+}

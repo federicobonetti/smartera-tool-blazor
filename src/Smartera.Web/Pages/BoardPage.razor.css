@@ -1,0 +1,71 @@
+/* Narrow screens: the board, then the dashboard and the badges in rows, then the session filters.
+   Wide screens: as Unity, the dashboard sits left of the board and the badges top right, over the board area. */
+.page {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "header" "canvas" "side" "shelf" "footer";
+    height: 100%;
+    overflow: hidden;
+}
+header { grid-area: header; }
+.canvas { grid-area: canvas; }
+footer { grid-area: footer; }
+.side { grid-area: side; padding: 0.5rem 1.5rem 0; }
+.side ::deep .dashboard { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.shelf { grid-area: shelf; padding: 0.5rem 1.5rem 0; }
+
+@media (min-width: 1000px) {
+    .page { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "header" "canvas" "footer"; }
+    /* As Unity's camera (orthographic size 2.5): the board's 5 units fill the window's height, centred on the
+       window; the title, dashboard, badges and session filters sit over it. */
+    .page .canvas { position: fixed; inset: 0; z-index: 0; }
+    header, footer { position: relative; z-index: 1; pointer-events: none; }
+    header > *, footer > * { pointer-events: auto; }
+    .side { grid-area: canvas; z-index: 1; align-self: center; justify-self: start; padding: 0 0 0 2rem; }
+    .side ::deep .dashboard { flex-direction: column; align-items: flex-start; }
+    .shelf { grid-area: canvas; z-index: 1; align-self: start; justify-self: end; padding: 0.5rem 1.5rem 0 0; }
+    .page .shelf ::deep ul { flex-direction: column; flex-wrap: nowrap; }
+    /* In the column, a badge's text opens to its left. */
+    .page .shelf ::deep ul .tip-host { position: relative; }
+    .page .shelf ::deep ul .tip { top: 50%; bottom: auto; left: auto; right: calc(100% + 0.6rem); transform: translateY(-50%); }
+}
+
+header { display: flex; align-items: center; justify-content: center; min-height: 4rem; padding: 0 4rem; position: relative; }
+h1 { margin: 0; font-size: clamp(1.1rem, 2.4vw, 2rem); font-weight: 400; text-align: center; outline: none; }
+.canvas { min-height: 0; position: relative; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem; }
+
+/* The instance view: the grid covers the window under the top bar, as Unity's camera covers the screen. */
+.instances { position: fixed; inset: 0; z-index: 0; }
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.corner {
+    position: absolute;
+    z-index: 3;
+    left: 1.5rem;
+    bottom: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.5rem;
+    max-width: calc(100vw - 3rem);
+}
+.back {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    color: #555;
+    font-size: 2.2rem;
+}
+.back:hover { color: #111; background: rgb(0 0 0 / 0.06); }
+.back:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+.corner ::deep .chips { flex-wrap: wrap; }
+@media (max-width: 600px) { .corner { gap: 0.75rem; left: 0.75rem; } }

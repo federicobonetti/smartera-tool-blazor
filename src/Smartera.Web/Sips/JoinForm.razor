@@ -1,0 +1,30 @@
+@* Join a SIP with its invite code (Unity: InputDialogACCESS, InputInviteCodeBehaviour). The page sends the code.
+   Styles are inline: this form has no stylesheet of its own. *@
+<Dialog Title="@Localization.CapGet("join_sip")" OnCancel="() => OnCancel.InvokeAsync()">
+    <ChildContent>
+        <form id="@formId" @onsubmit="Submit" style="display:flex;flex-direction:column;gap:0.4rem;text-align:left">
+            <label for="@($"{formId}-code")" style="color:#444;font-weight:600">@Localization.CapGet("insert_invite_code")</label>
+            <input id="@($"{formId}-code")" @bind="code" @bind:event="oninput" autocomplete="off" spellcheck="false" data-autofocus
+                   style="box-sizing:border-box;width:100%;padding:0.5rem 0.75rem;border:1px solid #bbb;border-radius:0.7rem;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace" />
+        </form>
+    </ChildContent>
+    <Actions>
+        <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => OnCancel.InvokeAsync()">@Localization.CapGet("web_cancel")</AppButton>
+        <AppButton Style="AppButton.ButtonStyle.Theme" Type="submit" form="@formId" Disabled="!Valid">@Localization.CapGet("confirm")</AppButton>
+    </Actions>
+</Dialog>
+
+@code {
+    private static int count;
+    private readonly string formId = $"join-form-{++count}";
+
+    [Parameter] public EventCallback<string> OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private string code = "";
+
+    private bool Valid => !string.IsNullOrWhiteSpace(code);
+
+    // Invite codes have no spaces: the ones around a pasted code are dropped.
+    private Task Submit() => Valid ? OnConfirm.InvokeAsync(code.Trim()) : Task.CompletedTask;
+}

@@ -1,0 +1,48 @@
+@* Shows UIManager.ShowNotification texts like Unity's Notification: slides in at the bottom right, stays 3 seconds,
+   slides out. Several stack upwards. Screen readers hear each one once. *@
+@implements IDisposable
+
+<div class="stack" role="status" aria-live="polite">
+    @foreach (var item in items)
+    {
+        <div @key="item" class="note @(item.Leaving ? "leaving" : "")">@item.Text</div>
+    }
+</div>
+
+@code {
+    private const int ShownMilliseconds = 3000;
+    private const int SlideMilliseconds = 300; // matches the animation in Notifications.razor.css
+
+    private sealed class Item(string text)
+    {
+        public string Text { get; } = text;
+        public bool Leaving { get; set; }
+    }
+
+    private readonly List<Item> items = [];
+    private bool disposed;
+
+    protected override void OnInitialized() => UIManager.NotificationRequested += Show;
+
+    private void Show(string text) => _ = InvokeAsync(() => Run(new Item(text)));
+
+    private async Task Run(Item item)
+    {
+        items.Add(item);
+        StateHasChanged();
+        await Task.Delay(ShownMilliseconds);
+        if (disposed) return;
+        item.Leaving = true;
+        StateHasChanged();
+        await Task.Delay(SlideMilliseconds);
+        if (disposed) return;
+        items.Remove(item);
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        disposed = true;
+        UIManager.NotificationRequested -= Show;
+    }
+}

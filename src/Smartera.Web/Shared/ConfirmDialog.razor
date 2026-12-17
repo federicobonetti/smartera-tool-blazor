@@ -1,0 +1,14 @@
+@* A yes/no question. Escape and "no" both cancel; "no" has the focus first. Opened with Dialogs.ConfirmAsync. *@
+<Dialog Title="@Title" Alert="true" OnCancel="() => OnAnswer.InvokeAsync(false)">
+    <ChildContent><p>@Text</p></ChildContent>
+    <Actions>
+        <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="() => OnAnswer.InvokeAsync(true)">@Localization.CapGet("yes")</AppButton>
+        <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => OnAnswer.InvokeAsync(false)" data-autofocus>@Localization.CapGet("no")</AppButton>
+    </Actions>
+</Dialog>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public EventCallback<bool> OnAnswer { get; set; }
+}

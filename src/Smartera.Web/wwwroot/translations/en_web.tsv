@@ -1,0 +1,21 @@
+key	en
+web_view	View
+web_language	Language
+web_account	Account
+web_not_available	Not available yet
+web_copy	Copy
+web_new_code_warning	Create a new invite code? The current code will stop working.
+web_cancel	Cancel
+web_more_actions	More actions
+web_like	Like
+web_badges	Badges
+web_place_help	Click a free place to put the hexagon there. Keyboard: arrow keys to move it, Enter to place it, Escape to cancel.
+web_cell_taken	This place is taken: choose a free one.
+web_cards	Cards
+web_reflection_questions	Reflection questions
+web_close	Close
+web_stakeholder_type	Type of stakeholder
+web_already_added	already added
+web_go_to	Go to
+web_deadline	Deadline
+web_switch_view	Switch view

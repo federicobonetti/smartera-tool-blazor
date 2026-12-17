@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <StaticWebAssetSpaFallbackEnabled>true</StaticWebAssetSpaFallbackEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Gateway" Version="11.0.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Smartera.Core\Smartera.Core.csproj" />
+  </ItemGroup>
+
+  <!-- M1-2 save check: only in builds made with -p:SaveCheck=true (tools/save-check.sh). Normal builds
+       contain neither the page nor the saves, which may hold personal data. -->
+  <ItemGroup Condition="'$(SaveCheck)' != 'true'">
+    <Compile Remove="SaveCheck\**" />
+    <Content Remove="SaveCheck\**" />
+    <RazorComponent Remove="SaveCheck\**" />
+  </ItemGroup>
+
+  <!-- M2-5 design sample (/design): Debug builds only. "dotnet publish" builds Release, so the published app lacks it. -->
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="DesignCheck\**" />
+    <Content Remove="DesignCheck\**" />
+    <RazorComponent Remove="DesignCheck\**" />
+    <None Remove="DesignCheck\**" />
+  </ItemGroup>
+
+  <!-- Texts and images come straight from the Unity project (read only). The build also copies them into wwwroot/unity,
+       where "dotnet run" looks for them; that folder is generated, so never edit it. -->
+  <ItemGroup>
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_ui.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\Resources\Pictures\*.jpg" Folder="pictures" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\UI\Images\smartera_logo.png" Folder="images" />
+    <!-- M3-3: the earned-badge pictures on the board (Unity: Resources/badge_*.png, named by the badges TSV). -->
+    <UnityAsset Include="..\..\..\Hexagons\Assets\Resources\badge_*.png" Folder="badges" />
+    <!-- M3-4: the instance view's decks (Unity: StreamingAssets/CardImages and RQ/<language>), loaded only when shown. -->
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\CardImages\*.png" Folder="cards" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\en\*.png" Folder="rq\en" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\it\*.png" Folder="rq\it" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\es\*.png" Folder="rq\es" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\fi\*.png" Folder="rq\fi" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\bg\*.png" Folder="rq\bg" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\bs\*.png" Folder="rq\bs" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\sl\*.png" Folder="rq\sl" />
+    <!-- M2-2: what Unity's LoadingManager reads besides the interface texts. -->
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_missions.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_badges.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_cards.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_SESAMQualitative.json" Folder="translations" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_SESAMQuantitative.json" Folder="translations" />
+    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\SESAMPairwiseMap.json;..\..\..\Hexagons\Assets\StreamingAssets\sesamScoring.json;..\..\..\Hexagons\Assets\StreamingAssets\dimension-ingredient_mapping.json" Folder="data" />
+    <Content Remove="wwwroot\unity\**" />
+    <Content Include="@(UnityAsset)" Link="wwwroot\unity\%(Folder)\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyUnityAssetsForDevelopment" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="@(UnityAsset)" DestinationFolder="wwwroot\unity\%(Folder)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

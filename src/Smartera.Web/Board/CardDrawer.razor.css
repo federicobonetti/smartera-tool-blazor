@@ -1,0 +1,62 @@
+/* Unity: a grey panel at the right edge, vertically centred, with a handle on its left. */
+.drawer {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    transform: translateY(-50%);
+}
+.handle {
+    width: 2.2rem;
+    height: 4.2rem;
+    border: 0;
+    border-radius: 0.9rem 0 0 0.9rem;
+    background: #e8e8e8;
+    color: #999;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+.open .handle { margin-right: -0.4rem; }
+.handle:hover { color: #555; }
+.handle:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 11.5rem;
+    padding: 1.5rem 1rem;
+    border-radius: 1rem 0 0 1rem;
+    background: #e8e8e8;
+}
+.panel[hidden] { display: none; }
+.stack {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.stack img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 0.3rem solid #fff;
+    border-radius: 0.6rem;
+    background: #ccc;
+    box-shadow: 0.25rem 0.25rem 0 #fff, 0.25rem 0.25rem 0.5rem rgb(0 0 0 / 0.3);
+    rotate: -2deg;
+    transition: rotate 0.15s, scale 0.15s;
+}
+.stack:hover img { rotate: 0deg; scale: 1.05; }
+.stack span { display: block; margin-top: 0.6rem; color: #333; font-size: 0.95rem; }
+.stack:focus-visible { outline: 3px solid var(--color-active); outline-offset: 4px; border-radius: 0.6rem; }
+
+@media (max-width: 700px) {
+    .panel { width: 8rem; padding: 1rem 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stack img { transition: none; }
+}

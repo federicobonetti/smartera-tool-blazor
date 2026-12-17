@@ -1,0 +1,62 @@
+@* The instances of one ingredient, or of all of them. Separate from InstanceGrid so that panning, which
+   renders the grid on every pointer move, does not go through every hexagon. *@
+@foreach (Placed p in placed)
+{
+    bool lifted = p.Instance == Lifted;
+    <InstanceTile @key="p.Instance" Instance="p.Instance" X="@(lifted ? LiftedAt.x : p.X)" Y="@(lifted ? LiftedAt.y : p.Y)"
+                  Color="@p.Color" Order="p.Order" DelayMilliseconds="@(Ingredient == null ? 10 : 50)"
+                  Faded="!SessionFilter.Shows(SelectedSessions, p.Instance)"
+                  Interactive="Interactive" Lifted="lifted" Taken="lifted && LiftedTaken"
+                  OnActivate="OnActivate" OnMenu="@(CanEdit && Lifted == null ? OnMenu : default)" />
+}
+
+@code {
+    private record Placed(Instance Instance, float X, float Y, string Color, int Order);
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter, EditorRequired] public HashSet<int> SelectedSessions { get; set; } = default!;
+    /// <summary>The ingredient to show; null shows the instances of all ingredients.</summary>
+    [Parameter] public Ingredient? Ingredient { get; set; }
+    /// <summary>Changes whenever an instance is added, moved, edited, deleted or sorted.</summary>
+    [Parameter] public int Revision { get; set; }
+    [Parameter] public bool Interactive { get; set; }
+    [Parameter] public bool CanEdit { get; set; }
+    /// <summary>The instance being moved, drawn at LiftedAt.</summary>
+    [Parameter] public Instance? Lifted { get; set; }
+    [Parameter] public (float x, float y) LiftedAt { get; set; }
+    [Parameter] public bool LiftedTaken { get; set; }
+    [Parameter] public EventCallback<Instance> OnActivate { get; set; }
+    [Parameter] public EventCallback<Instance> OnMenu { get; set; }
+
+    private List<Placed> placed = new();
+    private int? placedRevision;
+    private object? rendered;
+
+    protected override void OnParametersSet()
+    {
+        if (placedRevision == Revision) return;
+        placedRevision = Revision;
+        placed = Ingredient == null ? PlaceAll() : PlaceOne(Ingredient);
+    }
+
+    protected override bool ShouldRender()
+    {
+        var current = (Revision, string.Join(",", SelectedSessions.OrderBy(s => s)), Interactive, CanEdit, Lifted, LiftedAt, LiftedTaken);
+        if (current.Equals(rendered)) return false;
+        rendered = current;
+        return true;
+    }
+
+    // Stored positions are trusted, as in InstanceView.ProgressiveInstanceLoad.
+    private static List<Placed> PlaceOne(Ingredient ingredient) => (ingredient.instances ?? new())
+        .OrderBy(i => i.timestamp)
+        .Select((i, order) => new Placed(i, i.pos?.x ?? 0, i.pos?.y ?? 0, BoardLayout.ColorOf(ingredient.name), order)).ToList();
+
+    private List<Placed> PlaceAll()
+    {
+        List<Instance> instances = Sip.GetAllInstances();
+        var places = HexGrid.LayoutRows(instances.Count, -BoardLayout.AllIngredientsColumns, BoardLayout.AllIngredientsColumns);
+        return instances.Select((i, order) =>
+            new Placed(i, places[order].x, places[order].y, BoardLayout.ColorOf(i.ingredientCategory), order)).ToList();
+    }
+}

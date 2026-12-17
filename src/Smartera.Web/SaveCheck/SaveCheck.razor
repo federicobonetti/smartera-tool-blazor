@@ -1,0 +1,61 @@
+@page "/save-check"
+@inject HttpClient Http
+
+<PageTitle>Save check</PageTitle>
+<h1>Save check (M1-2)</h1>
+<p id="summary">@summary</p>
+<table>
+    @foreach (Result r in results)
+    {
+        <tr class="result"><td>@(r.Passed ? "PASS" : "FAIL")</td><td>@r.File</td><td>@r.Milliseconds ms</td><td>@r.Detail</td></tr>
+    }
+</table>
+
+@code {
+    private record Result(string File, bool Passed, long Milliseconds, string Detail);
+
+    private readonly List<Result> results = new();
+    private string summary = "Running";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            string missions = await Http.GetStringAsync("save-check/en_missions.tsv");
+            string badges = await Http.GetStringAsync("save-check/en_badges.tsv");
+            var expected = Newtonsoft.Json.Linq.JArray.Parse(await Http.GetStringAsync("save-check/expected.json"));
+
+            foreach (var item in expected)
+            {
+                string file = (string)item["File"]!;
+                string json = await Http.GetStringAsync("save-check/saves/" + Uri.EscapeDataString(file));
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                try
+                {
+                    string detail = Compare("save", (string)item["Saved"]!, SaveProbe.Mask(SaveProbe.Run(json, missions, badges), Paths(item["SavedGenerated"]!)));
+                    detail += Compare("server list", (string)item["ServerList"]!, SaveProbe.Mask(SaveProbe.RunServerList(json), Paths(item["ServerListGenerated"]!)));
+                    results.Add(new(file, detail == "", watch.ElapsedMilliseconds, detail));
+                }
+                catch (Exception e)
+                {
+                    results.Add(new(file, false, watch.ElapsedMilliseconds, e.ToString()));
+                }
+            }
+            summary = $"Done: {results.Count(r => r.Passed)}/{results.Count} passed";
+        }
+        catch (Exception e)
+        {
+            summary = "Done: error " + e;
+        }
+    }
+
+    private static List<string> Paths(Newtonsoft.Json.Linq.JToken token) => token.Select(t => (string)t!).ToList();
+
+    private static string Compare(string name, string expected, string actual)
+    {
+        if (expected == actual) return "";
+        int at = expected.Zip(actual).TakeWhile(p => p.First == p.Second).Count();
+        string Part(string s) => s.Substring(Math.Max(0, at - 60), Math.Min(120, s.Length - Math.Max(0, at - 60)));
+        return $"{name} differs at {at}: expected …{Part(expected)}… got …{Part(actual)}… ";
+    }
+}
