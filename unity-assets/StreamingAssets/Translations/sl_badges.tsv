@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Ustvarjalec sestavin	Ustvarite 50 primerkov sestavin.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Širša slika	Raziščite vseh 13 kategorij sestavin.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Junak	Opravite vse misije.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Celoten spekter	Ustvarite vsaj eno sestavino v vsaki kategoriji.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Superjunak	Opravite 10 misij, vnaprej določenih ali lastnih.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	Prvi korak	Ustvarite svoj prvi primerek sestavine.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	Dober začetek	Ustvarite 10 primerkov sestavin.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Vključujoče	Vključite 6 deležnikov v SIP.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

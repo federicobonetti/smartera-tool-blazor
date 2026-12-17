@@ -1,0 +1,466 @@
+{
+  "dimensions": [
+    {
+      "dimension": "1",
+      "comparisons": [
+        {
+          "indicator_a": "IND_01_1",
+          "indicator_b": "IND_02_1"
+        },
+        {
+          "indicator_a": "IND_01_1",
+          "indicator_b": "IND_03_1"
+        },
+        {
+          "indicator_a": "IND_01_1",
+          "indicator_b": "IND_04_1"
+        },
+        {
+          "indicator_a": "IND_05_1",
+          "indicator_b": "IND_02_1"
+        },
+        {
+          "indicator_a": "IND_05_1",
+          "indicator_b": "IND_03_1"
+        },
+        {
+          "indicator_a": "IND_05_1",
+          "indicator_b": "IND_04_1"
+        },
+        {
+          "indicator_a": "IND_02_1",
+          "indicator_b": "IND_03_1"
+        },
+        {
+          "indicator_a": "IND_02_1",
+          "indicator_b": "IND_04_1"
+        },
+        {
+          "indicator_a": "IND_03_1",
+          "indicator_b": "IND_04_1"
+        },
+        {
+          "indicator_a": "IND_01_1",
+          "indicator_b": "IND_05_1"
+        }
+      ]
+    },
+    {
+      "dimension": "2",
+      "comparisons": [
+        {
+          "indicator_a": "IND_06_2",
+          "indicator_b": "IND_07_2"
+        },
+        {
+          "indicator_a": "IND_06_2",
+          "indicator_b": "IND_08_2"
+        },
+        {
+          "indicator_a": "IND_06_2",
+          "indicator_b": "IND_09_2"
+        },
+        {
+          "indicator_a": "IND_06_2",
+          "indicator_b": "IND_10_2"
+        },
+        {
+          "indicator_a": "IND_06_2",
+          "indicator_b": "IND_11_2"
+        },
+        {
+          "indicator_a": "IND_07_2",
+          "indicator_b": "IND_08_2"
+        },
+        {
+          "indicator_a": "IND_07_2",
+          "indicator_b": "IND_09_2"
+        },
+        {
+          "indicator_a": "IND_07_2",
+          "indicator_b": "IND_10_2"
+        },
+        {
+          "indicator_a": "IND_07_2",
+          "indicator_b": "IND_11_2"
+        },
+        {
+          "indicator_a": "IND_08_2",
+          "indicator_b": "IND_09_2"
+        },
+        {
+          "indicator_a": "IND_08_2",
+          "indicator_b": "IND_10_2"
+        },
+        {
+          "indicator_a": "IND_08_2",
+          "indicator_b": "IND_11_2"
+        },
+        {
+          "indicator_a": "IND_09_2",
+          "indicator_b": "IND_10_2"
+        },
+        {
+          "indicator_a": "IND_09_2",
+          "indicator_b": "IND_11_2"
+        },
+        {
+          "indicator_a": "IND_10_2",
+          "indicator_b": "IND_11_2"
+        }
+      ]
+    },
+    {
+      "dimension": "4",
+      "comparisons": [
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_19_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_20_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_21_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_22_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_23_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_24_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_18_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_20_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_21_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_22_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_23_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_24_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_19_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_21_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_22_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_23_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_24_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_20_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_22_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_23_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_24_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_21_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_22_4",
+          "indicator_b": "IND_23_4"
+        },
+        {
+          "indicator_a": "IND_22_4",
+          "indicator_b": "IND_24_4"
+        },
+        {
+          "indicator_a": "IND_22_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_22_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_22_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_22_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_23_4",
+          "indicator_b": "IND_24_4"
+        },
+        {
+          "indicator_a": "IND_23_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_23_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_23_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_23_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_24_4",
+          "indicator_b": "IND_25_4"
+        },
+        {
+          "indicator_a": "IND_24_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_24_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_24_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_25_4",
+          "indicator_b": "IND_26_4"
+        },
+        {
+          "indicator_a": "IND_25_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_25_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_26_4",
+          "indicator_b": "IND_27_4"
+        },
+        {
+          "indicator_a": "IND_26_4",
+          "indicator_b": "IND_28_4"
+        },
+        {
+          "indicator_a": "IND_27_4",
+          "indicator_b": "IND_28_4"
+        }
+      ]
+    },
+    {
+      "dimension": "3",
+      "comparisons": [
+        {
+          "indicator_a": "IND_12_3",
+          "indicator_b": "IND_13_3"
+        },
+        {
+          "indicator_a": "IND_12_3",
+          "indicator_b": "IND_14_3"
+        },
+        {
+          "indicator_a": "IND_12_3",
+          "indicator_b": "IND_15_3"
+        },
+        {
+          "indicator_a": "IND_12_3",
+          "indicator_b": "IND_16_3"
+        },
+        {
+          "indicator_a": "IND_12_3",
+          "indicator_b": "IND_17_3"
+        },
+        {
+          "indicator_a": "IND_13_3",
+          "indicator_b": "IND_14_3"
+        },
+        {
+          "indicator_a": "IND_13_3",
+          "indicator_b": "IND_15_3"
+        },
+        {
+          "indicator_a": "IND_13_3",
+          "indicator_b": "IND_16_3"
+        },
+        {
+          "indicator_a": "IND_13_3",
+          "indicator_b": "IND_17_3"
+        },
+        {
+          "indicator_a": "IND_14_3",
+          "indicator_b": "IND_15_3"
+        },
+        {
+          "indicator_a": "IND_14_3",
+          "indicator_b": "IND_16_3"
+        },
+        {
+          "indicator_a": "IND_14_3",
+          "indicator_b": "IND_17_3"
+        },
+        {
+          "indicator_a": "IND_15_3",
+          "indicator_b": "IND_16_3"
+        },
+        {
+          "indicator_a": "IND_15_3",
+          "indicator_b": "IND_17_3"
+        },
+        {
+          "indicator_a": "IND_16_3",
+          "indicator_b": "IND_17_3"
+        }
+      ]
+    },
+    {
+      "dimension": "5",
+      "comparisons": [
+        {
+          "indicator_a": "IND_29_5",
+          "indicator_b": "IND_30_5"
+        },
+        {
+          "indicator_a": "IND_29_5",
+          "indicator_b": "IND_31_5"
+        },
+        {
+          "indicator_a": "IND_30_5",
+          "indicator_b": "IND_31_5"
+        }
+      ]
+    },
+    {
+      "dimension": "6",
+      "comparisons": [
+        {
+          "indicator_a": "IND_32_6",
+          "indicator_b": "IND_33_6"
+        },
+        {
+          "indicator_a": "IND_32_6",
+          "indicator_b": "IND_34_6"
+        },
+        {
+          "indicator_a": "IND_32_6",
+          "indicator_b": "IND_35_6"
+        },
+        {
+          "indicator_a": "IND_32_6",
+          "indicator_b": "IND_36_6"
+        },
+        {
+          "indicator_a": "IND_33_6",
+          "indicator_b": "IND_34_6"
+        },
+        {
+          "indicator_a": "IND_33_6",
+          "indicator_b": "IND_35_6"
+        },
+        {
+          "indicator_a": "IND_33_6",
+          "indicator_b": "IND_36_6"
+        },
+        {
+          "indicator_a": "IND_34_6",
+          "indicator_b": "IND_35_6"
+        },
+        {
+          "indicator_a": "IND_34_6",
+          "indicator_b": "IND_36_6"
+        },
+        {
+          "indicator_a": "IND_35_6",
+          "indicator_b": "IND_36_6"
+        }
+      ]
+    }
+  ]
+}

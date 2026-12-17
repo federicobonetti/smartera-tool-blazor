@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Creador de ingredientes	Crea 50 instancias de ingredientes.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Visión de conjunto	Explora las 13 categorías de ingredientes.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Héroe	Completa todas las misiones.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Espectro completo	Crea al menos un ingrediente en cada categoría.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Superhéroe	Completa 10 misiones, predefinidas o personalizadas.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	Primer paso	Crea tu primera instancia de ingrediente.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	En marcha	Crea 10 instancias de ingredientes.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Inclusivo	Incluye 6 partes interesadas en el SIP.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

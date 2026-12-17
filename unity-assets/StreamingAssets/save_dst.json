@@ -1,0 +1,171 @@
+{
+  "currentUser": {
+    "username": "Guest",
+    "privilegeLevel": 0
+  },
+  "currentSIPName": "",
+  "language": "en",
+  "privacyTermsViewed": true,
+  "privacyTermsAccepted": true,
+  "completedTutorials": [],
+  "SIPs": [
+    {
+      "creationDate": "",
+      "name": "SIP di prova",
+      "health": "good_health",
+      "streak": "00:00:00",
+      "lastActivity": "2025-06-04T07:32:07.9792450Z",
+      "pause": "",
+      "phases": [
+        {
+          "name": "Stakeholder mapping",
+          "startDate": "06/04/2025 07:31:22",
+          "active": true,
+          "id": "",
+          "sessionIDs": []
+        },
+        {
+          "name": "Problem definition",
+          "startDate": "",
+          "active": false,
+          "id": "",
+          "sessionIDs": []
+        },
+        {
+          "name": "Problem solution",
+          "startDate": "",
+          "active": false,
+          "id": "",
+          "sessionIDs": []
+        }
+      ],
+      "ingredients": [
+        {
+          "name": "People",
+          "active": true,
+          "instances": [
+            {
+              "creationDate": "6/4/2025 7:32:07 AM",
+              "id": "e614o56ycaj2op5m",
+              "name": "Ingrediente1 - Forest specialist",
+              "description": "",
+              "linkedInstances": [],
+              "pos": {
+                "x": 0.0,
+                "y": -0.866025447845459,
+                "z": -3.0
+              },
+              "active": true,
+              "sessionNumber": 1,
+              "ingredientCategory": "People"
+            }
+          ]
+        },
+        {
+          "name": "Incentives",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Equipment and Physical Infrastructures",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Economic enablers",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Political enablers",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Data",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Communication and Training",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Legal aspects",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Knowledge",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Smartness assessment",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Hardware and Digital Infrastructures",
+          "active": true,
+          "instances": []
+        },
+        {
+          "name": "Digital Apps",
+          "active": true,
+          "instances": []
+        }
+      ],
+      "sessions": [
+        {
+          "id": "mlzs90nex6ehu59w",
+          "sessionNumber": 1,
+          "active": false,
+          "sessionTitle": "Sessione di prova",
+          "startDate": "06/04/2025 07:31:43",
+          "restartDate": "06/04/2025 07:31:43",
+          "endDate": "06/04/2025 07:45:54",
+          "duration": "00:14:11",
+          "cumulativeDuration": "00:28:22",
+          "description": "",
+          "stakeholders": [ { "type": "Stakeholder1" } ]
+        }
+      ],
+      "missions": [
+        {
+          "title": "Missione predefinita 1",
+          "description": "Descrizione missione predefinita",
+          "deadline": "01/07/2025",
+          "progressInfo": "",
+          "completed": false
+        }
+      ],
+      "customMissions": [
+        {
+          "title": "Missione custom 1",
+          "description": "Descrizione missione custom",
+          "deadline": "30/06/2025",
+          "progressInfo": "",
+          "completed": false
+        }
+      ],
+      "template": {
+        "title": "",
+        "description": "",
+        "challengesAddressed": "",
+        "country": "",
+        "region": "",
+        "place": "",
+        "populationAffected": "",
+        "enabling": false,
+        "mobility": false,
+        "government": false
+      },
+      "stakeholders": [
+        { "type": "Stakeholder1" },
+        { "type": "Stakeholder2" }
+      ]
+    }
+  ]
+}

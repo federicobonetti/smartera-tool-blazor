@@ -1,0 +1,301 @@
+{
+    "questionnaire_metadata": {
+        "title": "SESAM Kvalitativni upitnik",
+        "project": "SMART ERA",
+        "description": "Metoda procjene pameti Smart Era (SESAM) je referentni model dizajniran da pruži sveobuhvatnu kvalitativnu i kvantitativnu analizu faktora koji doprinose pametnom razvoju ruralnih zajednica i sela širom Evrope.",
+        "dimensions": [
+            "Faktori omogućavanja",
+            "Mobilnost",
+            "Ekonomija",
+            "Upravljanje i politike",
+            "Usluge od opšteg interesa",
+            "Okoliš i ciljevi održivog razvoja (SDG) povezani s klimom"
+        ],
+        "instructions": {
+            "participation": "Podstiče se zajedničko učešće članova zajednice kako bi se osigurala uravnotežena i sveobuhvatna perspektiva.",
+            "rating_scale": "Skala od pet nivoa u rasponu od najniže do najviše vrijednosti.",
+            "qualitative_input": "Učesnici se podstiču da daju pismene odgovore (objašnjenja) kako bi podijelili iskustva i lokalne perspektive."
+        }
+    },
+    "general_information": {
+        "village_details": {
+            "name": "",
+            "region": "",
+            "country": ""
+        },
+        "participant_details": {
+            "stakeholders_count": 0,
+            "institutions_involved": [],
+            "fields_of_work": "Zasnovano na ESCO klasifikaciji zanimanja"
+        }
+    },
+    "sections": [
+        {
+            "section_id": 1,
+            "title": "Faktori omogućavanja",
+            "description": "Onosi se na fizički hardver, softver i digitalnu pismenost potrebnu za korištenje tehnologija informacionog društva (IST).",
+            "questions": [
+                {
+                    "id": "EF_Q1",
+                    "text": "1. Kako biste ocijenili dostupnost i kvalitet mobilne internet konekcije u vašoj ruralnoj zajednici (besplatan Wi-Fi, mobilna pokrivenost, 'bijele mrlje')?",
+                    "options": [ "Veoma loše", "Loše", "Prihvatljivo", "Dobro", "Veoma dobro" ]
+                },
+                {
+                    "id": "EF_Q2",
+                    "text": "2. Kako biste ocijenili dostupnost i kvalitet fiksnog interneta (npr. širokopojasni pristup, optika) u vašoj ruralnoj zajednici (brzina, pouzdanost, pristupačnost)?",
+                    "options": [ "Veoma loše", "Loše", "Prihvatljivo", "Dobro", "Veoma dobro" ]
+                },
+                {
+                    "id": "EF_Q3",
+                    "text": "3. Kako biste ocijenili troškove komunikacijskih usluga u vašoj zajednici, uzimajući u obzir efektivnost i efikasnost?",
+                    "options": [ "Veoma niski", "Niski", "Umjereni", "Visoki", "Veoma visoki" ]
+                },
+                {
+                    "id": "EF_Q4",
+                    "text": "4. Kako biste opisali sposobnost vaše zajednice da pristupi, razumije i efikasno koristi digitalne informacije i sadržaj?",
+                    "options": [ "Veoma niska", "Niska", "Umjerena", "Visoka", "Veoma visoka" ]
+                },
+                {
+                    "id": "EF_Q5",
+                    "text": "5. Koliko često vaša zajednica učestvuje u političkim ili društvenim raspravama na mreži?",
+                    "options": [ "Nikada", "Rijetko", "Ponekad", "Često", "Skoro uvijek" ]
+                },
+                {
+                    "id": "EF_Q6",
+                    "text": "6. Koliko je vaša zajednica upoznata sa alatima za kreiranje digitalnog sadržaja (tekst, slike, video, audio) za svakodnevnu upotrebu?",
+                    "options": [ "Neupoznat/a", "Slabo upoznat/a", "Umjereno upoznat/a", "Veoma dobro upoznat/a", "Stručnjak" ]
+                }
+            ],
+            "monitor_question": "7. Koje metrike Faktora omogućavanja su vam najvažnije za praćenje? Ocijenite od 1 (mala važnost) do 5 (velika važnost).",
+            "metrics_to_monitor": [
+                "Pristup internetu velike brzine",
+                "Dostupnost javnih Wi-Fi pristupnih tačaka",
+                "Nivoi digitalne pismenosti među stanovništvom",
+                "Pristup programima digitalne obuke",
+                "Stope korištenja digitalnih usluga",
+                "Dostupnost digitalnih uređaja",
+                "Angažman zajednice u digitalnim inicijativama",
+                "Infrastruktura za digitalno preduzetništvo"
+            ]
+        },
+        {
+            "section_id": 2,
+            "title": "Mobilnost i transport",
+            "description": "Procjenjuje sposobnost kretanja ljudi i robe, kvalitet transportnih opcija i ulogu digitalizacije.",
+            "questions": [
+                {
+                    "id": "MT_Q1",
+                    "text": "1. Kako biste ocijenili trenutno stanje transportne infrastrukture (putevi, željeznice, autobuska stajališta, biciklističke staze)?",
+                    "options": [ "Veoma loše", "Loše", "Prihvatljivo", "Dobro", "Veoma dobro" ]
+                },
+                {
+                    "id": "MT_Q2",
+                    "text": "2. Smatrate li da su usluge javnog prevoza u vašem području efikasne i dobro organizovane?",
+                    "options": [ "Uopšte se ne slažem", "Ne slažem se", "Neodlučan/a", "Slažem se", "Potpuno se slažem" ]
+                },
+                {
+                    "id": "MT_Q3",
+                    "text": "3. Kako biste ocijenili stanje i održavanje sredstava javnog prevoza (vozovi, autobusi, dijeljenje automobila/bicikala)?",
+                    "options": [ "Veoma loše", "Loše", "Prihvatljivo", "Dobro", "Veoma dobro" ]
+                },
+                {
+                    "id": "MT_Q4",
+                    "text": "4. Koliko često, po vašem mišljenju, vaša zajednica zavisi od privatnih prijevoznih sredstava za svakodnevno putovanje ili obavljanje obaveza?",
+                    "options": [ "Nikada", "Rijetko", "Ponekad", "Veoma često", "Uvijek" ]
+                }
+            ],
+            "monitor_question": "5. Koje metrike Mobilnosti i transporta su vam najvažnije za praćenje? Ocijenite od 1 (mala važnost) do 5 (velika važnost).",
+            "metrics_to_monitor": [
+                "Korištenje javnog prevoza",
+                "Usvajanje električnih vozila",
+                "Nivoi saobraćajnih gužvi",
+                "Infrastruktura za biciklizam i pješačenje",
+                "Prosječno vrijeme putovanja na posao",
+                "Korištenje usluga dijeljenja automobila i prevoza na zahtjev",
+                "Prohodnost za pješake",
+                "Uticaj na okoliš",
+                "Isplativost za građane",
+                "Praktičnost i pristupačnost",
+                "Stope vlasništva automobila",
+                "Korištenje programa dijeljenja bicikala",
+                "Rast u korištenju električnih vozila",
+                "Gustina saobraćaja tokom turističkih sezona"
+            ]
+        },
+        {
+            "section_id": 3,
+            "title": "Ekonomija",
+            "description": "Osvrće se na primarni (poljoprivreda), sekundarni (energija) i tercijarni sektor (turizam, IKT, poslovanje).",
+            "questions": [
+                {
+                    "id": "EC_Q1",
+                    "text": "1. Koliko su aktivnosti poljoprivrede, šumarstva, ribolova, akvakulture, rudarstva i vađenja kamena važne u vašoj zajednici?",
+                    "options": [ "Nije važno", "Malo važno", "Umjereno važno", "Važno", "Veoma važno" ]
+                },
+                {
+                    "id": "EC_Q2",
+                    "text": "2. Koliko je u vašoj zajednici uobičajeno proizvoditi obnovljivu energiju putem sistema malog obima?",
+                    "options": [ "Veoma neuobičajeno", "Donekle neuobičajeno", "Umjereno uobičajeno", "Uobičajeno", "Veoma uobičajeno" ]
+                },
+                {
+                    "id": "EC_Q3",
+                    "text": "3. Da li vaša zajednica ili domaćinstvo koristi sisteme za skladištenje energije (poput baterija ili termalnog skladišta) za skladištenje viška energije?",
+                    "options": [ "Ne koristi se niti je potrebno", "Rijetko se koristi i neobavezno je", "Umjereno se koristi i korisno je", "Često se koristi i donosi prednosti", "Široko se koristi i neophodno je" ]
+                },
+                {
+                    "id": "EC_Q4",
+                    "text": "4. Razmislite o ekonomskom uticaju koji turizam ima na vašu zajednicu.",
+                    "options": [ "Neznatan ili nepostojeći", "Ograničen i dopunski", "Umjeren i koristan", "Važan i u porastu", "Značajan i transformativan" ]
+                },
+                {
+                    "id": "EC_Q5",
+                    "text": "5. Kako biste ocijenili rast IKT sektora (razvoj softvera, digitalne usluge, tehnološki startupi) tokom protekle decenije?",
+                    "options": [ "Veoma spor rast", "Spor rast", "Umjeren rast", "Značajan rast", "Brz rast" ]
+                },
+                {
+                    "id": "EC_Q6",
+                    "text": "6. Kako biste ocijenili težinu dobijanja finansijske podrške (grantovi, krediti) povezane s digitalnom transformacijom?",
+                    "options": [ "Veoma lako", "Lako", "Umjereno", "Teško", "Veoma teško" ]
+                }
+            ],
+            "monitor_question": "7. Koje metrike Ekonomije su vam najvažnije za praćenje? Ocijenite od 1 (mala važnost) do 5 (velika važnost).",
+            "metrics_to_monitor": [
+                "Podaci o prinosu usjeva",
+                "Nivoi kvaliteta i plodnosti zemljišta",
+                "Vremenski i klimatski uslovi",
+                "Izbijanje štetočina i bolesti",
+                "Tržišne cijene poljoprivrednih proizvoda",
+                "Dostupnost i korištenje vode",
+                "Obim proizvodnje lokalnih poljoprivredno-prehrambenih proizvoda",
+                "Broj posjetilaca i trendovi",
+                "Prihodi ostvareni od turizma",
+                "Inicijative za održivi turizam",
+                "Ankete o zadovoljstvu turista",
+                "Uticaj turizma na lokalne resurse",
+                "Korištenje obnovljive energije"
+            ]
+        },
+        {
+            "section_id": 4,
+            "title": "Upravljanje i politika",
+            "description": "Procjenjuje digitalnu zrelost upravljanja, koordinaciju politika i institucionalnu podršku.",
+            "questions": [
+                {
+                    "id": "GP_Q1",
+                    "text": "1. Kakvu vrstu podrške javne institucije (škole, biblioteke, itd.) pružaju kao pomoć digitalnim inicijativama u vašoj zajednici?",
+                    "options": [ "Veoma malo podrške", "Ograničena podrška", "Umjerena podrška", "Značajna podrška", "Potpuna podrška" ]
+                },
+                {
+                    "id": "GP_Q2",
+                    "text": "2. Kakvu ulogu igraju lideri lokalne samouprave u promovisanju digitalne transformacije (dodjela sredstava, zagovaranje)?",
+                    "options": [ "Nikakvu ulogu", "Minimalnu ulogu", "Umjerenu ulogu", "Aktivnu ulogu", "Vodeću ulogu" ]
+                },
+                {
+                    "id": "GP_Q3",
+                    "text": "3. Kakvu ulogu igraju organizacije civilnog društva (OCD) u podršci digitalnim inicijativama (digitalna pismenost, pristup tehnologiji)?",
+                    "options": [ "Nikakvu ulogu", "Minimalnu ulogu", "Umjerenu ulogu", "Aktivnu ulogu", "Vodeću ulogu" ]
+                },
+                {
+                    "id": "GP_Q4",
+                    "text": "4. Jesu li digitalne politike dosljedne i usklađene u različitim sektorima upravljanja (obrazovanje, zdravstvo, transport)?",
+                    "options": [ "Uopšte nisu integrisane", "Slabo integrisane", "Umjereno integrisane", "Dobro integrisane", "Potpuno integrisane" ]
+                }
+            ],
+            "monitor_question": "5. Koje metrike Upravljanja i politike su vam najvažnije za praćenje? Ocijenite od 1 (mala važnost) do 5 (velika važnost).",
+            "metrics_to_monitor": [
+                "Javna potrošnja i dodjela budžeta",
+                "Korištenje usluga e-uprave",
+                "Učešće građana u procesima donošenja odluka",
+                "Zadovoljstvo javnosti uslugama lokalne samouprave",
+                "Zakonodavne i političke promjene koje utiču na regiju"
+            ]
+        },
+        {
+            "section_id": 5,
+            "title": "Usluge od opšteg interesa",
+            "description": "Univerzalni pristup osnovnim uslugama kao što su zdravstvena zaštita, obrazovanje i komunalne usluge.",
+            "questions": [
+                {
+                    "id": "SGI_Q1",
+                    "text": "1. Kako, po vašem mišljenju, funkcioniše zdravstveni sistem u vašoj zajednici?",
+                    "options": [ "Veoma loše funkcioniše", "Loše funkcioniše", "Prihvatljivo funkcioniše", "Dobro funkcioniše", "Veoma dobro funkcioniše" ]
+                },
+                {
+                    "id": "SGI_Q2",
+                    "text": "2. Smatrate li da bi poboljšani pristup telemMedicini ili zdravstvenim uslugama na mreži mogao značajno koristiti vašoj zajednici?",
+                    "options": [ "Uopšte se ne slažem", "Ne slažem se", "Neodlučan/a", "Slažem se", "Potpuno se slažem" ]
+                },
+                {
+                    "id": "SGI_Q3",
+                    "text": "3. Kako, po vašem mišljenju, funkcioniše obrazovni sistem u vašoj zajednici?",
+                    "options": [ "Veoma loše funkcioniše", "Loše funkcioniše", "Prihvatljivo funkcioniše", "Dobro funkcioniše", "Veoma dobro funkcioniše" ]
+                },
+                {
+                    "id": "SGI_Q4",
+                    "text": "4. Smatrate li da bi poboljšani pristup platformama za online obrazovanje ili digitalnim resursima za učenje mogao značajno koristiti vašoj zajednici?",
+                    "options": [ "Uopšte se ne slažem", "Ne slažem se", "Neodlučan/a", "Slažem se", "Potpuno se slažem" ]
+                },
+                {
+                    "id": "SGI_Q5",
+                    "text": "5. Kako, po vašem mišljenju, funkcioniše opšti sistem usluga (pošta, bankarstvo, lokalna samouprava) u vašoj zajednici?",
+                    "options": [ "Veoma loše funkcioniše", "Loše funkcioniše", "Prihvatljivo funkcioniše", "Dobro funkcioniše", "Veoma dobro funkcioniše" ]
+                },
+                {
+                    "id": "SGI_Q6",
+                    "text": "6. Smatrate li da bi poboljšani pristup online resursima i digitalnim uslugama mogao značajno koristiti vašoj zajednici?",
+                    "options": [ "Uopšte se ne slažem", "Ne slažem se", "Neodlučan/a", "Slažem se", "Potpuno se slažem" ]
+                }
+            ],
+            "monitor_question": "7. Koje metrike Usluga od opšteg interesa su vam najvažnije za praćenje? Ocijenite od 1 (mala važnost) do 5 (velika važnost).",
+            "metrics_to_monitor": [
+                "Pristupačnost i dostupnost stanovanja",
+                "Pristup zdravstvenim uslugama",
+                "Kvalitet obrazovanja i škola",
+                "Stope kriminala i podaci o bezbjednosti",
+                "Kulturne i rekreativne mogućnosti",
+                "Troškovi života (stanarine, namirnice, komunalije)"
+            ]
+        },
+        {
+            "section_id": 6,
+            "title": "Okoliš i ciljevi održivog razvoja povezani s klimom",
+            "description": "Fokusira se na ekološku održivost, zaštitu prirodnih resursa i ublažavanje klimatskih rizika.",
+            "questions": [
+                {
+                    "id": "ENV_Q1",
+                    "text": "1. U kojoj mjeri vaša zajednica aktivno doprinosi zaštiti i održivom upravljanju lokalnim prirodnim resursima?",
+                    "options": [ "Nimalo", "Malo", "Umjereno", "Znatno", "Obimno" ]
+                },
+                {
+                    "id": "ENV_Q2",
+                    "text": "2. Smatrate li da vaša zajednica ulaže dovoljno napora u rješavanje rizika od klimatskih promjena (poplave, suša, toplotni stres)?",
+                    "options": [ "Nimalo", "Malo", "Umjereno", "Znatno", "Obimno" ]
+                },
+                {
+                    "id": "ENV_Q3",
+                    "text": "3. U kojoj mjeri vaša zajednica aktivno doprinosi održivom upravljanju otpadom (recikliranje, život bez otpada)?",
+                    "options": [ "Nimalo", "Malo", "Umjereno", "Znatno", "Obimno" ]
+                },
+                {
+                    "id": "ENV_Q4",
+                    "text": "4. Kako biste ocijenili napredak vaše zajednice u razvoju ekonomije koja efikasno koristi resurse i ima nisku emisiju ugljenika?",
+                    "options": [ "Veoma loš", "Loš", "Prihvatljiv", "Dobar", "Veoma dobar" ]
+                }
+            ],
+            "monitor_question": "5. Koje metrike Okoliša i ciljeva održivog razvoja povezanih s klimom su vam najvažnije za praćenje? Ocijenite od 1 (mala važnost) do 5 (velika važnost).",
+            "metrics_to_monitor": [
+                "Kvalitet vazduha",
+                "Kvalitet i dostupnost vode",
+                "Zelene površine i biodiverzitet",
+                "Proizvodnja obnovljive energije",
+                "Stope otpada i recikliranja",
+                "Emisije ugljenika",
+                "Praćenje mjera prilagođavanja klimatskim promjenama",
+                "Napori za očuvanje vode",
+                "Zaštita biodiverziteta i divljih životinja",
+                "Zeleni transport (električna vozila, biciklizam)",
+                "Održive poljoprivredne prakse"
+            ]
+        }
+    ]
+}

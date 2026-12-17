@@ -1,0 +1,148 @@
+{
+  "translations": [
+    {
+      "key": "IND_01_1",
+      "value": "Raven digitalne povezljivosti"
+    },
+    {
+      "key": "IND_02_1",
+      "value": "Potencial računske zmogljivosti"
+    },
+    {
+      "key": "IND_03_1",
+      "value": "Cenovna dostopnost spletnih storitev"
+    },
+    {
+      "key": "IND_04_1",
+      "value": "Tehnična usposobljenost podeželskega prebivalstva"
+    },
+    {
+      "key": "IND_05_1",
+      "value": "Raven analogne povezljivosti"
+    },
+    {
+      "key": "IND_06_2",
+      "value": "Dostopnost in razpoložljivost storitev javnega prevoza"
+    },
+    {
+      "key": "IND_07_2",
+      "value": "Raven digitalizacije v sistemih in infrastrukturi javnega prevoza"
+    },
+    {
+      "key": "IND_08_2",
+      "value": "Sprememba načina prevoza"
+    },
+    {
+      "key": "IND_09_2",
+      "value": "Vozila na goriva z nizkimi emisijami"
+    },
+    {
+      "key": "IND_10_2",
+      "value": "Integracija pametnih IKT-rešitev v vozila"
+    },
+    {
+      "key": "IND_11_2",
+      "value": "Sprejetje predpisov in načrtov za mobilnost"
+    },
+    {
+      "key": "IND_12_3",
+      "value": "Obstoj strategij, pravil in predpisov za spodbujanje IKT-pismenosti"
+    },
+    {
+      "key": "IND_13_3",
+      "value": "Raven razpoložljivosti in dostopnosti informacij ter podatkov"
+    },
+    {
+      "key": "IND_14_3",
+      "value": "Raven dostopnosti spletnih storitev"
+    },
+    {
+      "key": "IND_15_3",
+      "value": "Raven naložb v pobude za pametni prehod"
+    },
+    {
+      "key": "IND_16_3",
+      "value": "Raven vključenosti in sodelovanja civilne družbe v političnih procesih"
+    },
+    {
+      "key": "IND_17_3",
+      "value": "Raven intersektorskega povezovanja v praksah upravljanja podeželja"
+    },
+    {
+      "key": "IND_18_4",
+      "value": "Stanje tehnologij preciznega kmetijstva"
+    },
+    {
+      "key": "IND_19_4",
+      "value": "Raven digitalizacije in avtomatizacije v kmetijskih sistemih"
+    },
+    {
+      "key": "IND_20_4",
+      "value": "Prisotnost praks krožnega kmetijstva"
+    },
+    {
+      "key": "IND_21_4",
+      "value": "Raven naložb v inovativno kmetijstvo"
+    },
+    {
+      "key": "IND_22_4",
+      "value": "Raven decentralizacije pri proizvodnji električne energije"
+    },
+    {
+      "key": "IND_23_4",
+      "value": "Uvajanje krožnih energetskih rešitev"
+    },
+    {
+      "key": "IND_24_4",
+      "value": "Raven digitalizacije v energetskem sektorju"
+    },
+    {
+      "key": "IND_25_4",
+      "value": "Zmogljivost shranjevanja energije"
+    },
+    {
+      "key": "IND_26_4",
+      "value": "Raven tehničnih IKT-spretnosti delovne sile"
+    },
+    {
+      "key": "IND_27_4",
+      "value": "Dostopnost kulturnih in rekreativnih pobud"
+    },
+    {
+      "key": "IND_28_4",
+      "value": "Gospodarske naložbe v IKT-sektorje"
+    },
+    {
+      "key": "IND_29_5",
+      "value": "Raven digitalizacije zdravstvenih sistemov"
+    },
+    {
+      "key": "IND_30_5",
+      "value": "Raven digitalizacije v podeželskih šolah"
+    },
+    {
+      "key": "IND_31_5",
+      "value": "Raven digitalne dostopnosti storitev splošnega pomena"
+    },
+    {
+      "key": "IND_32_6",
+      "value": "Stopnja digitalizacije v sistemih spremljanja"
+    },
+    {
+      "key": "IND_33_6",
+      "value": "Stopnja izvajanja celovitega upravljanja vodnih virov"
+    },
+    {
+      "key": "IND_34_6",
+      "value": "Raven vzpostavljenih sistemov za zmanjševanje tveganj"
+    },
+    {
+      "key": "IND_35_6",
+      "value": "Stanje pametnega ravnanja z odpadki in recikliranja"
+    },
+    {
+      "key": "IND_36_6",
+      "value": "Stanje pametnega upravljanja vodnih virov"
+    }
+  ]
+}

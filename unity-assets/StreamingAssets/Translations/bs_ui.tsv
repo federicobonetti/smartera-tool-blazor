@@ -1,0 +1,238 @@
+Identifier	Translated text
+language_short	ba
+language_full	Bosanski
+ing_communication	Komunikacija i Obuka
+ing_data	Podaci
+ing_digital	Digitalne aplikacije
+ing_economic	Ekonomski pokretači
+ing_equipment	Oprema i Fizička infrastruktura
+ing_hardware	Hardver i Digitalna infrastruktura
+ing_incentives	Podsticaji
+ing_knowledge	Znanje
+ing_legal	Pravni aspekti
+ing_people	Ljudi
+ing_political	Politički pokretači
+ing_smartness	Procjena pametnosti
+ing_further	Daljnje procjene
+ing_sustainability	Ekološka održivost
+insert_name	unesite ime
+confirm	potvrdite
+session	sesija
+sessions	sesije
+work_sessions	radne sesije
+end-close_session	zatvori sesiju
+days_ago	prije dana
+enter_text	unesite tekst
+enter_text_48	unesite tekst (maksimalno 48 karaktera)
+pilot	pilot
+pilots	piloti
+project	projekat
+projects	projekti
+start_date	datum početka
+end_date	datum završetka
+duration	trajanje
+settings	postavke
+instance	sastojak
+instances	sastojci
+bad_health	loše stanje
+medium_health	srednje stanje
+good_health	dobro stanje
+warning_active_session	Otvorena je i aktivna sesija. Želite li je zatvoriti?
+warning	upozorenje
+error	greška
+yes	da
+no	ne
+active_session_not_found	Nije pronađena aktivna sesija. Morate kreirati i aktivirati jednu.
+ok	U redu
+reopen	Ponovo otvori
+title	Naslov
+description	Opis
+missing_login_data	Molimo unesite i korisničko ime i lozinku.
+incorrect_login_data	Neispravni podaci za prijavu.
+login	Prijava
+logout	Odjava
+download_data	Preuzmite podatke
+upload_data	Otpremi
+guest	gost
+instance_instructions	Ovo je prikaz instance. Kreirajte novu instancu klikom na dugme u donjem desnom uglu.
+project_instructions	Ovo je prikaz projekta. Kreirajte novi projekat klikom na dugme u donjem desnom uglu.
+session_instructions	Ovo je prikaz sesije. Kreirajte novu sesiju klikom na dugme u donjem desnom uglu.
+insert_project_name	Unesi naziv projekta
+insert_session_name	Unesi naziv sesije
+insert_instance_name	Unesi naziv sastojka
+add_sip	Dodaj projekat
+add_instance	Dodaj sastojak
+add_session	Dodaj sesiju
+recenter	Centriraj ponovo
+username	Korisničko ime
+password	Lozinka
+pilot_login	Prijava (Pilot projekti)
+generic_login	Opća prijava
+warning_delete	Da li zaista želite nastaviti s brisanjem? Svi povezani podaci će biti izgubljeni.
+delete	Obriši
+edit	Uredi
+insert_user_name	Unesite korisničko ime
+change_name	Promijenite korisničko ime
+accept	Prihvatam
+reject	Ne prihvatam
+quit	Izađi
+deactivate	Deaktiviraj
+activate	Aktiviraj
+sip	SIP
+sips	SIP-ovi
+sip_full	Smart Innovation Package
+sips_full	Smart Innovation Packages
+board	Odbor
+aggregated_view	sastojci
+sort_instances	Sortiraj
+select_sip	Prvo morate odabrati SIP.
+people_involved	Uključene osobe
+template	Šablon
+missions	Misije
+no_description	Nema opisa
+insert_session_details	Unesi detalje sesije
+stakeholders	Zainteresirane strane
+add_stakeholder	Dodaj zainteresiranu stranu
+no_stakeholders_defined	Nema pronađenih zainteresiranih strana
+edit_stakeholders	Uredi zainteresirane strane
+insert_stakeholder_type	Unesi vrstu zainteresirane strane
+next	Sljedeće
+tutorial	Tutorijal
+welcome	Dobrodošli
+challenges_addressed	Obrađeni izazovi
+ingredients	sastojci
+context	kontekst
+dimensions	dimenzije
+insert_mission_info	Unesite detalje misije
+add_mission	Dodaj misiju
+print	Štampaj
+create_sip	Kreiraj SIP
+click_to_create_sip	Kliknite ovdje da kreirate novi Smart Innovation Package.
+report	Izvještaj
+my_missions	Moje misije
+custom_missions	Prilagođene misije
+completed_missions	Završena
+to_do_missions	Za uraditi
+info	Info
+link_copied	Link kopiran
+generate_link	Generiši link
+share_project	Podijeli projekat
+save	Sačuvaj
+mission_progress_info	U toku
+current_sips	Trenutni SIP-ovi
+completed_sips	Završeni SIP-ovi
+people_with_access	Osobe s pristupom
+share	Podijeli
+block_access	Blokiraj
+add	Dodaj
+register	Registruj se
+see_invite_code	Pogledaj kod za poziv
+insert_instance_description	Unesi opis sastojka
+insert_title	Unesite naslov
+insert_description	Unesite opis
+warning_delete_codesigner	Da li ste sigurni da želite blokirati ovog učesnika? Ova radnja se ne može poništiti.
+add_image	Dodaj sliku
+enter_title	Unesi naslov
+enter_description	Unesi opis
+warning_sip_publication	Da li ste sigurni da želite objaviti SIP u trenutnom obliku?
+select_sip_image	Odaberite sliku za SIP.
+publish	Objavi
+insert_invite_code	Unesite kod za pozivnicu
+join	Pridruži se
+click_here_to_join	Kliknite ovdje da se pridružite postojećem Smart Innovation paketu.
+d_enabling_factors	Faktori podrške
+d_mobility_transport	Mobilnost i transport
+d_economy_factor	Ekonomija
+d_smart_governance	Pametno upravljanje i politike
+d_services_general	Usluge od općeg interesa
+d_environmental_climate	Okoliš i SDG ciljevi vezani uz okoliš i klimu
+previous	Prethodno
+section	Odjeljak
+out_of	od
+pairwise_instructions	Za svaki par indikatora odaberite koji je važniji koristeći skalu ispod.
+equal_importance	Jednaka važnost
+moderately_important	Umjereno važno
+significantly_more_important	Značajno važnije
+emotion_map	Mapa emocija
+emotion_map_instructions	Koristite ovaj odjeljak da zabilježite kako ljudi doživljavaju različita mjesta, usluge ili područja unutar vaše zajednice.
+sesam_dimension	SESAM dimenzija
+place/area	Mjesto/područje
+please_fill_all_fields	Molimo popunite sva polja.
+emotion	Emocija
+notes	Bilješke
+dimension	Dimenzija
+stakeholder_governmental	Vladina i upravna javna tijela
+stakeholder_local	Lokalne zajednice, nevladine organizacije (NVO) i lokalna udruženja
+stakeholder_academic	Akademske i istraživačke institucije
+stakeholder_private	Privatni sektor i poduzetnici
+stakeholder_innovation	Inovacioni posrednici i fasilitatori
+stakeholder_experts	Stručnjaci i profesionalci
+qual_quant_survey	Kvalitativna i kvantitativna anketa
+sesam_assessment_report	Konačni izvještaj o procjeni
+sesam_report_description	Ovdje su sažeti kvalitativni i kvantitativni rezultati.
+questions_average	Prosjek pitanja
+metrics_average	Prioritet praćenja (više = važnije za praćenje)
+overall_average	Ukupni prosjek
+dimension_avg_explanation	(Što je veći, to je intervencija manje hitna).
+unauthorized	Neovlašteno
+n_mission_completed	Misija završena!
+n_badge_earned	Nova značka: {0}!
+g_create_new_session	Nije pronađena aktivna sesija. Kreirajte ili aktivirajte sesiju.
+all_ingredients	Svi sastojci
+revoke	Opozovi
+warning_sip_revoke	Jeste li sigurni da želite opozvati javni pristup i ponovo otvoriti SIP?
+suggested_ingredient_categories	Predložene kategorije sastojaka
+note	Bilješka
+qualitative_assessment_scores	Rezultati kvalitativne procjene
+not_found	Nije pronađeno
+quantitative_assessment_scores	Rezultati kvantitativne procjene
+final_report	Konačni izvještaj
+emotion_mapping	Mapa emocija
+Completed	Završena
+active	Aktivna
+delete_session_check	Da li zaista želite izbrisati ovu sesiju?
+upload	Otpremi
+wrong_invite_code	Nevažeći kod za pozivnicu.
+partial_results_notice	Ovi rezultati su zasnovani na djelimičnim informacijama: na neka pitanja, metrike ili poređenja nije odgovoreno. Preporučuje se popunjavanje svih odjeljaka.
+not_answered	Bez odgovora
+must_have	Neophodno
+nice_to_have	Poželjno
+if_needed	Po potrebi
+not_suggested	Nije predloženo
+access	Pristup
+missions_view	Misije
+timeline_view	Vremenska linija
+timeline	Vremenska linija
+sesam	SESAM
+aggregated	Zbirno
+aggregated_instructions	Ovo je zbirni prikaz svih instanci sastojaka. Morate kreirati nove instance sastojaka prije nego što ih možete vidjeti grupisane ovdje.
+available_stakeholders	Dostupne zainteresirane strane
+join_sip	Pridruži se SIP-u
+click_to_join_sip	Kliknite ovdje da se pridružite postojećem Smart Innovation Package pomoću koda za pozivnicu.
+timer	Dana od posljednje aktivnosti
+sip_report	SIP izvještaj
+country	Država
+region	Regija
+place	Mjesto
+population_affected	Obuhvaćeno stanovništvo
+weights_note	U svakoj dimenziji težine zajedno čine 100%, pa dimenzije s više indikatora imaju kraće trake. Uporedite svaku traku s njenom linijom, koja označava prosjek dimenzije.
+dimension_average	{0} indikatora, prosjek {1}%
+warning_revoke_delete	Odbili ste uslove privatnosti. Želite li sa servera izbrisati SIP-ove čiji ste vlasnik? Učesnici će izgubiti pristup njima i ova radnja se ne može poništiti. Ako ih zadržite, ništa novo neće biti sačuvano na serveru.
+emotion_map_report_description	Kako učesnici doživljavaju mjesta u zajednici, grupisano po dimenziji.
+splash_1	Dobro došli u Smartera Co-design Tool, platformu za saradnju koja ruralnim zajednicama omogućava da zajednički kreiraju održiva i otporna rješenja u svijetu koji se brzo mijenja.
+splash_2	Ovaj alat olakšava razvoj Smart Innovation Packages (SIP) integrisanjem različitih uvida, lokalnog znanja i strategija usmjerenih ka budućnosti. Kao ključni učesnik, sarađivat ćete sa zainteresiranim stranama na osmišljavanju prilagodljivih rješenja koja odgovaraju na ruralne izazove i predviđaju globalne promjene, od klimatske otpornosti do digitalne transformacije.
+splash_3	Vaše učešće usmjeravaju pokazatelji napretka, personalizirane kontrolne ploče i ciljane misije, što osigurava strukturiran i djelotvoran doprinos. Kroz povratne informacije i priznanja u stvarnom vremenu vidjet ćete kako se vaše ideje pretvaraju u konkretne rezultate koji jačaju ruralna područja za dugoročnu održivost.
+ingdesc_people	Akteri koji učestvuju u inovaciji: javna tijela, lokalne zajednice, udruženja, istraživačke institucije, preduzeća, facilitatori i stručnjaci.
+ingdesc_incentives	Šta motiviše ljude da učestvuju: konkretne i društvene koristi, lično zadovoljstvo, buduće prilike i izazovi kroz igru.
+ingdesc_equipment	Fizička infrastruktura i oprema na koje se rješenje oslanja, kao što su mobilnost, voda i energija, poljoprivreda, upravljanje vanrednim situacijama i zajednički prostori.
+ingdesc_economic	Ekonomski uslovi koji rješenje čine izvodljivim: finansiranje, poznavanje ruralnih tržišta i održivi poslovni modeli.
+ingdesc_political	Politička podrška i upravljanje koji su rješenju potrebni: zagovaranje, upravljanje na više nivoa, izgradnja kapaciteta i pregled politika.
+ingdesc_data	Podaci koje rješenje prikuplja ili koristi, od socioekonomskih podataka i podataka o povezanosti do podataka o okolišu, poljoprivredi, divljim životinjama, zdravlju i zajednici.
+ingdesc_communication	Kako se rješenje dijeli i uči: kampanje za podizanje svijesti, susreti, novosti o rezultatima, obuke i promocija lokalnih proizvoda.
+ingdesc_digital	Digitalne aplikacije kroz koje se rješenje ostvaruje, kao što su kontrolne ploče, platforme za podatke, digitalni blizanci, participativni alati i alati građanske nauke, e-učenje i e-usluge.
+ingdesc_hardware	Digitalni hardver i mreže na kojima se rješenje zasniva, kao što su komunikacijska infrastruktura, IoT senzori, dronovi i satelitsko daljinsko istraživanje.
+ingdesc_legal	Pravni aspekti koje treba riješiti: usklađenost s propisima, zaštita podataka i pravila o vještačkoj inteligenciji, ugovori, intelektualno vlasništvo, javno-privatna partnerstva i osiguranje.
+ingdesc_knowledge	Znanje na kojem se rješenje temelji: perspektive i vrijednosti zajednice, tradicionalno i kulturno znanje te lokalna stručnost.
+ingdesc_further	Dodatne procjene koje idu dalje od standardne SESAM procjene.
+ingdesc_sustainability	Kako rješenje brine o okolišu: kružna upotreba resursa, briga o zemljištu, vodi i biodiverzitetu, otpornost na klimatske promjene, rješenja zasnovana na prirodi i održiva infrastruktura.
+inconsistent_comparisons_notice	Neka poređenja u ovoj dimenziji su međusobno protivrječna, pa ove težine tumačite s oprezom.

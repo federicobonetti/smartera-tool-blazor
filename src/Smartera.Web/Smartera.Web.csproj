@@ -33,30 +33,31 @@
     <None Remove="DesignCheck\**" />
   </ItemGroup>
 
-  <!-- Texts and images come straight from the Unity project (read only). The build also copies them into wwwroot/unity,
-       where "dotnet run" looks for them; that folder is generated, so never edit it. -->
+  <!-- Texts and images come from unity-assets/, a snapshot of the Unity project's files kept in this repo so it builds on
+       its own (refresh it with tools/sync-unity-assets.sh). The build also copies them into wwwroot/unity, where
+       "dotnet run" looks for them; that folder is generated, so never edit it. -->
   <ItemGroup>
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_ui.tsv" Folder="translations" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\Resources\Pictures\*.jpg" Folder="pictures" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\UI\Images\smartera_logo.png" Folder="images" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\Translations\*_ui.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\unity-assets\Resources\Pictures\*.jpg" Folder="pictures" />
+    <UnityAsset Include="..\..\unity-assets\UI\Images\smartera_logo.png" Folder="images" />
     <!-- M3-3: the earned-badge pictures on the board (Unity: Resources/badge_*.png, named by the badges TSV). -->
-    <UnityAsset Include="..\..\..\Hexagons\Assets\Resources\badge_*.png" Folder="badges" />
+    <UnityAsset Include="..\..\unity-assets\Resources\badge_*.png" Folder="badges" />
     <!-- M3-4: the instance view's decks (Unity: StreamingAssets/CardImages and RQ/<language>), loaded only when shown. -->
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\CardImages\*.png" Folder="cards" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\en\*.png" Folder="rq\en" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\it\*.png" Folder="rq\it" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\es\*.png" Folder="rq\es" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\fi\*.png" Folder="rq\fi" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\bg\*.png" Folder="rq\bg" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\bs\*.png" Folder="rq\bs" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\RQ\sl\*.png" Folder="rq\sl" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\CardImages\*.png" Folder="cards" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\en\*.png" Folder="rq\en" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\it\*.png" Folder="rq\it" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\es\*.png" Folder="rq\es" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\fi\*.png" Folder="rq\fi" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\bg\*.png" Folder="rq\bg" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\bs\*.png" Folder="rq\bs" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\sl\*.png" Folder="rq\sl" />
     <!-- M2-2: what Unity's LoadingManager reads besides the interface texts. -->
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_missions.tsv" Folder="translations" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_badges.tsv" Folder="translations" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_cards.tsv" Folder="translations" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_SESAMQualitative.json" Folder="translations" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\Translations\*_SESAMQuantitative.json" Folder="translations" />
-    <UnityAsset Include="..\..\..\Hexagons\Assets\StreamingAssets\SESAMPairwiseMap.json;..\..\..\Hexagons\Assets\StreamingAssets\sesamScoring.json;..\..\..\Hexagons\Assets\StreamingAssets\dimension-ingredient_mapping.json" Folder="data" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\Translations\*_missions.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\Translations\*_badges.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\Translations\*_cards.tsv" Folder="translations" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\Translations\*_SESAMQualitative.json" Folder="translations" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\Translations\*_SESAMQuantitative.json" Folder="translations" />
+    <UnityAsset Include="..\..\unity-assets\StreamingAssets\SESAMPairwiseMap.json;..\..\unity-assets\StreamingAssets\sesamScoring.json;..\..\unity-assets\StreamingAssets\dimension-ingredient_mapping.json" Folder="data" />
     <Content Remove="wwwroot\unity\**" />
     <Content Include="@(UnityAsset)" Link="wwwroot\unity\%(Folder)\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

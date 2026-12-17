@@ -1,0 +1,7 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold
+m0	Introduzione al processo SIP	Completa il tutorial introduttivo e consulta i materiali di presentazione che spiegano lo scopo del SIP.	View	Tutorial	0	None	0
+m1	Famigliarizza con i componenti dell'innovazione	Esamina almeno 5 diverse schede degli ingredienti per avere una panoramica dei vari elementi che guidano l'innovazione rurale.	View	IngredientCard	5	None	0
+m2	Rivedi le considerazioni critiche	Utilizza le schede di riflessione interattive prima di aggiungere una nuova istanza di ingrediente.	View	ReflectionCard	1	None	0
+m3	Completa le informazioni sui portatori di interesse	Fornisci informazioni sui portatori di interesse coinvolti.	Creation	Stakeholder	1	None	0
+m4	Mantieni e aggiorna il tuo progetto	Controlla e aggiorna regolarmente tutte le sezioni incomplete del SIP.	Interaction	None	3	None	0
+m5	Condividi il SIP con i co-progettisti	Invita co-progettisti e portatori di interesse a visualizzare e contribuire al tuo SIP. La collaborazione favorisce l'innovazione!	Interaction	Codesigner	1	None	0

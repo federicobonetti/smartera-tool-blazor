@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Създател на съставки	Създайте 50 екземпляра на съставки.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Цялостна картина	Разгледайте всичките 13 категории съставки.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Герой	Изпълнете всички мисии.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Пълен спектър	Създайте поне една съставка във всяка категория.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Супергерой	Изпълнете 10 мисии, предварително зададени или собствени.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	Първа стъпка	Създайте първия си екземпляр на съставка.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	Добро начало	Създайте 10 екземпляра на съставки.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Приобщаващ	Включете 6 заинтересовани страни в SIP.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

@@ -1,0 +1,301 @@
+{
+    "questionnaire_metadata": {
+        "title": "SESAM Questionario Qualitativo",
+        "project": "SMART ERA",
+        "description": "Il metodo di valutazione dell'intelligenza Smart Era (SESAM) è un modello di riferimento progettato per fornire un'analisi qualitativa e quantitativa completa dei fattori che contribuiscono allo sviluppo intelligente delle comunità rurali e dei villaggi in tutta Europa.",
+        "dimensions": [
+            "Fattori abilitanti",
+            "Mobilità",
+            "Economia",
+            "Governance e politiche",
+            "Servizi di interesse generale",
+            "Ambiente e obiettivi di sviluppo sostenibile (SDG) legati al clima"
+        ],
+        "instructions": {
+            "participation": "Si incoraggia la partecipazione collettiva dei membri della comunità al fine di garantire una prospettiva equilibrata e completa.",
+            "rating_scale": "Una scala a cinque livelli che va dal valore più basso a quello più alto.",
+            "qualitative_input": "I partecipanti sono incoraggiati a fornire risposte scritte (motivazioni) per condividere esperienze e prospettive locali."
+        }
+    },
+    "general_information": {
+        "village_details": {
+            "name": "",
+            "region": "",
+            "country": ""
+        },
+        "participant_details": {
+            "stakeholders_count": 0,
+            "institutions_involved": [],
+            "fields_of_work": "Basato sulla classificazione delle professioni ESCO"
+        }
+    },
+    "sections": [
+        {
+            "section_id": 1,
+            "title": "Fattori abilitanti",
+            "description": "Si riferisce all'hardware fisico, al software e all'alfabetizzazione digitale necessari per utilizzare le tecnologie della società dell'informazione (IST).",
+            "questions": [
+                {
+                    "id": "EF_Q1",
+                    "text": "1. Come valuteresti la disponibilità e la qualità della connessione internet mobile nella tua comunità rurale (Wi-Fi gratuito, copertura mobile, 'zone d'ombra')?",
+                    "options": [ "Molto scarsa", "Scarsa", "Accettabile", "Buona", "Molto buona" ]
+                },
+                {
+                    "id": "EF_Q2",
+                    "text": "2. Come valuteresti la disponibilità e la qualità di internet fisso (es. banda larga, fibra) nella tua comunità rurale (velocità, affidabilità, accessibilità)?",
+                    "options": [ "Molto scarsa", "Scarsa", "Accettabile", "Buona", "Molto buona" ]
+                },
+                {
+                    "id": "EF_Q3",
+                    "text": "3. Come valuteresti i costi dei servizi di comunicazione nella tua comunità, considerando la loro efficacia ed efficienza?",
+                    "options": [ "Molto bassi", "Bassi", "Moderati", "Alti", "Molto alti" ]
+                },
+                {
+                    "id": "EF_Q4",
+                    "text": "4. Come descriveresti la capacità della tua comunità di accedere, comprendere e utilizzare efficacemente le informazioni e i contenuti digitali?",
+                    "options": [ "Molto bassa", "Bassa", "Moderata", "Alta", "Molto alta" ]
+                },
+                {
+                    "id": "EF_Q5",
+                    "text": "5. Con quale frequenza la tua comunità partecipa a discussioni politiche o sociali online?",
+                    "options": [ "Mai", "Raramente", "A volte", "Spesso", "Quasi sempre" ]
+                },
+                {
+                    "id": "EF_Q6",
+                    "text": "6. Quanto è familiare la tua comunità con l'uso di strumenti per la creazione di contenuti digitali (testo, immagini, video, audio) nella vita quotidiana?",
+                    "options": [ "Per nulla familiare", "Poco familiare", "Moderatamente familiare", "Molto familiare", "Esperto" ]
+                }
+            ],
+            "monitor_question": "7. Quali metriche dei Fattori abilitanti ritieni più importanti da monitorare? Valuta da 1 (bassa importanza) a 5 (alta importanza).",
+            "metrics_to_monitor": [
+                "Accesso a internet ad alta velocità",
+                "Disponibilità di hotspot Wi-Fi pubblici",
+                "Livelli di alfabetizzazione digitale della popolazione",
+                "Accesso a programmi di formazione digitale",
+                "Tassi di utilizzo dei servizi digitali",
+                "Disponibilità di dispositivi digitali",
+                "Coinvolgimento della comunità nelle iniziative digitali",
+                "Infrastruttura per l'imprenditorialità digitale"
+            ]
+        },
+        {
+            "section_id": 2,
+            "title": "Mobilità e trasporti",
+            "description": "Valuta la capacità di spostamento di persone e merci, la qualità delle opzioni di trasporto e il ruolo della digitalizzazione.",
+            "questions": [
+                {
+                    "id": "MT_Q1",
+                    "text": "1. Come valuteresti lo stato attuale delle infrastrutture di trasporto (strade, ferrovie, fermate dell'autobus, piste ciclabili)?",
+                    "options": [ "Molto scarso", "Scarso", "Accettabile", "Buono", "Molto buono" ]
+                },
+                {
+                    "id": "MT_Q2",
+                    "text": "2. Ritieni che i servizi di trasporto pubblico nella tua zona siano efficienti e ben organizzati?",
+                    "options": [ "Fortemente in disaccordo", "In disaccordo", "Neutrale", "D'accordo", "Fortemente d'accordo" ]
+                },
+                {
+                    "id": "MT_Q3",
+                    "text": "3. Come valuteresti lo stato e la manutenzione dei mezzi di trasporto pubblico (treni, autobus, car/bike sharing)?",
+                    "options": [ "Molto scarso", "Scarso", "Accettabile", "Buono", "Molto buono" ]
+                },
+                {
+                    "id": "MT_Q4",
+                    "text": "4. Con quale frequenza ritieni che la tua comunità si affidi a mezzi di trasporto privati per i viaggi quotidiani o per le commissioni?",
+                    "options": [ "Mai", "Raramente", "A volte", "Molto spesso", "Sempre" ]
+                }
+            ],
+            "monitor_question": "5. Quali metriche di Mobilità e trasporti ritieni più importanti da monitorare? Valuta da 1 (bassa importanza) a 5 (alta importanza).",
+            "metrics_to_monitor": [
+                "Utilizzo del trasporto pubblico",
+                "Adozione di veicoli elettrici",
+                "Livelli di congestione del traffico",
+                "Infrastrutture per ciclismo e pedoni",
+                "Tempi medi di percorrenza casa-lavoro",
+                "Utilizzo di servizi di car sharing e trasporto su richiesta",
+                "Accessibilità pedonale",
+                "Impatto ambientale",
+                "Rapporto costi-efficacia per i cittadini",
+                "Comodità e accessibilità",
+                "Tassi di proprietà dell'auto",
+                "Utilizzo di programmi di bike sharing",
+                "Crescita nell'uso di veicoli elettrici",
+                "Densità del traffico durante le stagioni turistiche"
+            ]
+        },
+        {
+            "section_id": 3,
+            "title": "Economia",
+            "description": "Prende in esame il settore primario (agricoltura), secondario (energia) e terziario (turismo, TIC, imprese).",
+            "questions": [
+                {
+                    "id": "EC_Q1",
+                    "text": "1. Quanto sono importanti le attività di agricoltura, silvicoltura, pesca, acquacoltura ed estrazione di minerali nella tua comunità?",
+                    "options": [ "Non importante", "Poco importante", "Moderatamente importante", "Importante", "Molto importante" ]
+                },
+                {
+                    "id": "EC_Q2",
+                    "text": "2. Quanto è comune nella tua comunità la produzione di energia rinnovabile tramite impianti di piccole dimensioni?",
+                    "options": [ "Molto insolito", "Insolito", "Moderatamente comune", "Comune", "Molto comune" ]
+                },
+                {
+                    "id": "EC_Q3",
+                    "text": "3. La tua comunità o la tua famiglia utilizza sistemi di accumulo di energia (come batterie o accumuli termici) per immagazzinare l'energia in eccesso?",
+                    "options": [ "Non utilizzato o non necessario", "Raramente utilizzato e facoltativo", "Moderatamente utilizzato e utile", "Spesso utilizzato e vantaggioso", "Ampiamente utilizzato ed essenziale" ]
+                },
+                {
+                    "id": "EC_Q4",
+                    "text": "4. Rifletti sull'impatto economico che il turismo ha sulla tua comunità.",
+                    "options": [ "Insignificante o inesistente", "Limitato e complementare", "Moderato e utile", "Importante e in crescita", "Significativo e trasformativo" ]
+                },
+                {
+                    "id": "EC_Q5",
+                    "text": "5. Come valuteresti la crescita del settore TIC (sviluppo software, servizi digitali, startup tecnologiche) nell'ultimo decennio?",
+                    "options": [ "Crescita molto lenta", "Crescita lenta", "Crescita moderata", "Crescita significativa", "Crescita rapida" ]
+                },
+                {
+                    "id": "EC_Q6",
+                    "text": "6. Come valuteresti la difficoltà nell'ottenere sostegno finanziario (sovvenzioni, prestiti) legato alla trasformazione digitale?",
+                    "options": [ "Molto facile", "Facile", "Moderata", "Difficile", "Molto difficile" ]
+                }
+            ],
+            "monitor_question": "7. Quali metriche dell'Economia ritieni più importanti da monitorare? Valuta da 1 (bassa importanza) a 5 (alta importanza).",
+            "metrics_to_monitor": [
+                "Dati sulla resa dei raccolti",
+                "Livelli di qualità e fertilità del suolo",
+                "Condizioni meteorologiche e climatiche",
+                "Focolai di parassiti e malattie",
+                "Prezzi di mercato dei prodotti agricoli",
+                "Disponibilità e utilizzo dell'acqua",
+                "Volume di produzione dei prodotti agroalimentari locali",
+                "Numero di visitatori e tendenze",
+                "Entrate generate dal turismo",
+                "Iniziative di turismo sostenibile",
+                "Sondaggi sulla soddisfazione dei turisti",
+                "Impatto del turismo sulle risorse locali",
+                "Utilizzo di energia rinnovabile"
+            ]
+        },
+        {
+            "section_id": 4,
+            "title": "Governance e politiche",
+            "description": "Valuta la maturità digitale della governance, il coordinamento delle politiche e il supporto istituzionale.",
+            "questions": [
+                {
+                    "id": "GP_Q1",
+                    "text": "1. Che tipo di supporto offrono le istituzioni pubbliche (scuole, biblioteche, ecc.) per assistere le iniziative digitali nella tua comunità?",
+                    "options": [ "Pochissimo supporto", "Supporto limitato", "Supporto moderato", "Supporto significativo", "Supporto totale" ]
+                },
+                {
+                    "id": "GP_Q2",
+                    "text": "2. Quale ruolo svolgono i leader dell'amministrazione locale nel promuovere la trasformazione digitale (allocazione dei fondi, advocacy)?",
+                    "options": [ "Nessun ruolo", "Ruolo minimo", "Ruolo moderato", "Ruolo attivo", "Ruolo guida" ]
+                },
+                {
+                    "id": "GP_Q3",
+                    "text": "3. Quale ruolo svolgono le organizzazioni della società civile (OSC) nel sostenere le iniziative digitali (alfabetizzazione digitale, accesso alla tecnologia)?",
+                    "options": [ "Nessun ruolo", "Ruolo minimo", "Ruolo moderato", "Ruolo attivo", "Ruolo guida" ]
+                },
+                {
+                    "id": "GP_Q4",
+                    "text": "4. Le politiche digitali sono coerenti e allineate tra i diversi settori della governance (istruzione, sanità, trasporti)?",
+                    "options": [ "Per nulla integrate", "Poco integrate", "Moderatamente integrate", "Ben integrate", "Completamente integrate" ]
+                }
+            ],
+            "monitor_question": "5. Quali metriche di Governance e politiche ritieni più importanti da monitorare? Valuta da 1 (bassa importanza) a 5 (alta importanza).",
+            "metrics_to_monitor": [
+                "Spesa pubblica e allocazione del budget",
+                "Utilizzo dei servizi di e-governance",
+                "Partecipazione dei cittadini ai processi decisionali",
+                "Soddisfazione del pubblico verso i servizi dell'amministrazione locale",
+                "Cambiamenti legislativi e politici che interessano la regione"
+            ]
+        },
+        {
+            "section_id": 5,
+            "title": "Servizi di interesse generale",
+            "description": "Accesso universale a servizi essenziali come sanità, istruzione e servizi di pubblica utilità.",
+            "questions": [
+                {
+                    "id": "SGI_Q1",
+                    "text": "1. Secondo te, come funziona il sistema sanitario nella tua comunità?",
+                    "options": [ "Funziona molto male", "Funziona male", "Funziona in modo accettabile", "Funziona bene", "Funziona molto bene" ]
+                },
+                {
+                    "id": "SGI_Q2",
+                    "text": "2. Ritieni che un migliore accesso alla telemedicina o ai servizi sanitari online potrebbe giovare significativamente alla tua comunità?",
+                    "options": [ "Fortemente in disaccordo", "In disaccordo", "Neutrale", "D'accordo", "Fortemente d'accordo" ]
+                },
+                {
+                    "id": "SGI_Q3",
+                    "text": "3. Secondo te, come funziona il sistema educativo nella tua comunità?",
+                    "options": [ "Funziona molto male", "Funziona male", "Funziona in modo accettabile", "Funziona bene", "Funziona molto bene" ]
+                },
+                {
+                    "id": "SGI_Q4",
+                    "text": "4. Ritieni che un migliore accesso alle piattaforme di istruzione online o alle risorse didattiche digitali potrebbe giovare significativamente alla tua comunità?",
+                    "options": [ "Fortemente in disaccordo", "In disaccordo", "Neutrale", "D'accordo", "Fortemente d'accordo" ]
+                },
+                {
+                    "id": "SGI_Q5",
+                    "text": "5. Secondo te, come funziona il sistema dei servizi generali (ufficio postale, banche, amministrazione locale) nella tua comunità?",
+                    "options": [ "Funziona molto male", "Funziona male", "Funziona in modo accettabile", "Funziona bene", "Funziona molto bene" ]
+                },
+                {
+                    "id": "SGI_Q6",
+                    "text": "6. Ritieni che un migliore accesso alle risorse online e ai servizi digitali potrebbe giovare significativamente alla tua comunità?",
+                    "options": [ "Fortemente in disaccordo", "In disaccordo", "Neutrale", "D'accordo", "Fortemente d'accordo" ]
+                }
+            ],
+            "monitor_question": "7. Quali metriche dei Servizi di interesse generale ritieni più importanti da monitorare? Valuta da 1 (bassa importanza) a 5 (alta importanza).",
+            "metrics_to_monitor": [
+                "Accessibilità economica e disponibilità degli alloggi",
+                "Accesso ai servizi sanitari",
+                "Qualità dell'istruzione e delle scuole",
+                "Tassi di criminalità e dati sulla sicurezza",
+                "Opportunità culturali e ricreative",
+                "Costo della vita (affitti, spesa alimentare, utenze)"
+            ]
+        },
+        {
+            "section_id": 6,
+            "title": "Ambiente e obiettivi di sviluppo sostenibile legati al clima",
+            "description": "Si concentra sulla sostenibilità ambientale, la protezione delle risorse naturali e la mitigazione dei rischi climatici.",
+            "questions": [
+                {
+                    "id": "ENV_Q1",
+                    "text": "1. In quale misura la tua comunità contribuisce attivamente alla protezione e alla gestione sostenibile delle risorse naturali locali?",
+                    "options": [ "Per nulla", "Poco", "Moderatamente", "Notevolmente", "Ampiamente" ]
+                },
+                {
+                    "id": "ENV_Q2",
+                    "text": "2. Ritieni che la tua comunità si stia impegnando a sufficienza per affrontare i rischi dei cambiamenti climatici (alluvioni, siccità, stress termico)?",
+                    "options": [ "Per nulla", "Poco", "Moderatamente", "Notevolmente", "Ampiamente" ]
+                },
+                {
+                    "id": "ENV_Q3",
+                    "text": "3. In quale misura la tua comunità contribuisce attivamente alla gestione sostenibile dei rifiuti (riciclo, stile di vita zero rifiuti)?",
+                    "options": [ "Per nulla", "Poco", "Moderatamente", "Notevolmente", "Ampiamente" ]
+                },
+                {
+                    "id": "ENV_Q4",
+                    "text": "4. Come valuteresti i progressi della tua comunità nello sviluppo di un'economia a basse emissioni di carbonio ed efficiente nell'uso delle risorse?",
+                    "options": [ "Molto scarsi", "Scarsi", "Accettabili", "Buoni", "Molto buoni" ]
+                }
+            ],
+            "monitor_question": "5. Quali metriche dell'Ambiente e degli SDG legati al clima ritieni più importanti da monitorare? Valuta da 1 (bassa importanza) a 5 (alta importanza).",
+            "metrics_to_monitor": [
+                "Qualità dell'aria",
+                "Qualità e disponibilità dell'acqua",
+                "Spazi verdi e biodiversità",
+                "Produzione di energia rinnovabile",
+                "Tassi di produzione rifiuti e riciclo",
+                "Emissioni di carbonio",
+                "Monitoraggio delle misure di adattamento ai cambiamenti climatici",
+                "Sforzi per la conservazione dell'acqua",
+                "Protezione della biodiversità e della fauna selvatica",
+                "Trasporti verdi (veicoli elettrici, ciclismo)",
+                "Pratiche agricole sostenibili"
+            ]
+        }
+    ]
+}

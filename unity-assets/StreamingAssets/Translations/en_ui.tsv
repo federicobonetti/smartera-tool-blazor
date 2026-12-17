@@ -1,0 +1,238 @@
+Identifier	Translated text
+language_short	en
+language_full	English
+ing_communication	Communication and Training
+ing_data	Data
+ing_digital	Digital Apps
+ing_economic	Economic enablers
+ing_equipment	Equipment and Physical Infrastructures
+ing_hardware	Hardware and Digital Infrastructures
+ing_incentives	Incentives
+ing_knowledge	Knowledge
+ing_legal	Legal Aspects
+ing_people	People
+ing_political	Political Enablers
+ing_smartness	Smartness assessment
+ing_further	Further assessments
+ing_sustainability	Environmental sustainability
+insert_name	insert name
+confirm	confirm
+session	session
+sessions	sessions
+work_sessions	work sessions
+end-close_session	end session
+days_ago	days ago
+enter_text	enter text
+enter_text_48	enter text (max 48 characters)
+pilot	pilot
+pilots	pilots
+project	project
+projects	projects
+start_date	start date
+end_date	end date
+duration	duration
+settings	settings
+instance	ingredient
+instances	ingredients
+bad_health	bad health
+medium_health	medium health
+good_health	good health
+warning_active_session	A session is open and active. Do you wish to close it?
+warning	warning
+error	error
+yes	yes
+no	no
+active_session_not_found	No active session found. You need to create and activate one.
+ok	Ok
+reopen	Reopen
+title	Title
+description	Description
+missing_login_data	Please make sure to enter both username and password.
+incorrect_login_data	Incorrect login data.
+login	Login
+logout	Log out
+download_data	Download data
+upload_data	Upload
+guest	guest
+instance_instructions	This is the instance view. Create a new instance by clicking the button in the bottom right corner.
+project_instructions	This is the project view. Create a new project by clicking the button in the bottom right corner. 
+session_instructions	This is the session view. Create a new session by clicking the button in the bottom right corner.
+insert_project_name	Insert project name
+insert_session_name	Insert session name
+insert_instance_name	Insert ingredient name
+add_sip	Add project
+add_instance	Add ingredient
+add_session	Add session
+recenter	Recenter
+username	Username
+password	Password
+pilot_login	Login (Pilot projects)
+generic_login	Generic login
+warning_delete	Do you really want to proceed with the deletion? All associated data will be permanently lost.
+delete	Delete
+edit	Edit
+insert_user_name	Enter username
+change_name	Change username
+accept	I accept
+reject	I do not accept
+quit	Quit
+deactivate	Deactivate
+activate	Activate
+sip	SIP
+sips	SIPs
+sip_full	Smart Innovation Package
+sips_full	Smart Innovation Packages
+board	Board
+aggregated_view	Ingredients
+sort_instances	Sort
+select_sip	You need to select a SIP first.
+people_involved	People involved
+template	Template
+missions	Missions
+no_description	No description
+insert_session_details	Insert session details
+stakeholders	Stakeholders
+add_stakeholder	Add stakeholder
+no_stakeholders_defined	No stakeholders found
+edit_stakeholders	Edit stakeholders
+insert_stakeholder_type	Insert stakeholder type
+next	Next
+tutorial	Tutorial
+welcome	Welcome
+challenges_addressed	Challenges addressed
+ingredients	ingredients
+context	context
+dimensions	dimensions
+insert_mission_info	Insert mission details
+add_mission	Add mission
+print	Print
+create_sip	Create SIP
+click_to_create_sip	Click here to create a new Smart Innovation Package.
+report	Report
+my_missions	My missions
+custom_missions	Custom missions
+completed_missions	Completed
+to_do_missions	To do
+info	Info
+link_copied	Link copied
+generate_link	Generate link
+share_project	Share project
+save	Save
+mission_progress_info	In progress
+current_sips	Current SIPs
+completed_sips	Completed SIPs
+people_with_access	People with access
+share	Share
+block_access	Block
+add	Add
+register	Register
+see_invite_code	See invite code
+insert_instance_description	Insert ingredient description
+insert_title	Insert title
+insert_description	Insert description
+warning_delete_codesigner	Are you sure you want to block this participant? The action cannot be undone.
+add_image	Add image
+enter_title	Enter title
+enter_description	Enter description
+warning_sip_publication	Are you sure you want to publish the SIP in its current form?
+select_sip_image	Select a picture for the SIP.
+publish	Publish
+insert_invite_code	Insert invite code
+join	Join
+click_here_to_join	Click here to join an existing Smart Innovation Package.
+d_enabling_factors	Enabling factors
+d_mobility_transport	Mobility and transport
+d_economy_factor	Economy factors
+d_smart_governance	Governance and policies
+d_services_general	Services
+d_environmental_climate	Environment and SDGs
+previous	Previous
+section	Section
+out_of	out of
+pairwise_instructions	For each pair of indicators, select which is more important using the scale below.
+equal_importance	Equal importance
+moderately_important	Moderately important
+significantly_more_important	Significantly more important
+emotion_map	Emotion map
+emotion_map_instructions	Use this section to capture how people experience different places, services, or areas within your community.
+sesam_dimension	SESAM dimension
+place/area	Place/area
+please_fill_all_fields	Please fill in all fields.
+emotion	Emotion
+notes	Notes
+dimension	Dimension
+stakeholder_governmental	Governmental and administrative public bodies
+stakeholder_local	Local communities, non-governmental organisations (NGOs) and local associations
+stakeholder_academic	Academic and research institutions
+stakeholder_private	Private sector and entrepreneurs
+stakeholder_innovation	Innovation brokers and facilitators
+stakeholder_experts	Experts and professionals
+qual_quant_survey	Qualitative and quantitative survey
+sesam_assessment_report	Final assessment report
+sesam_report_description	The qualitative and quantitative scores are summarised here.
+questions_average	Questions average
+metrics_average	Monitoring priority (higher = more important to track)
+overall_average	Overall average
+dimension_avg_explanation	(The higher, the less urgent the intervention).
+unauthorized	Unauthorized
+n_mission_completed	Mission completed!
+n_badge_earned	New badge: {0}!
+g_create_new_session	No active session found. Create or activate a session.
+all_ingredients	All ingredients
+revoke	Revoke
+warning_sip_revoke	Are you sure you want to revoke public access and reopen the SIP?
+suggested_ingredient_categories	Suggested ingredient categories
+note	Note
+qualitative_assessment_scores	Qualitative Assessment Scores
+not_found	Not found
+quantitative_assessment_scores	Quantitative Assessment Scores
+final_report	Final report
+emotion_mapping	Emotion map
+Completed	Completed
+active	Active
+delete_session_check	Do you really want to delete this session?
+upload	Upload
+wrong_invite_code	Invalid invite code.
+partial_results_notice	These results are based on partial information: some questions, metrics or comparisons were not answered. Completing all sections is recommended.
+not_answered	Not answered
+must_have	Must have
+nice_to_have	Nice to have
+if_needed	If needed
+not_suggested	Not suggested
+access	Access
+missions_view	Missions
+timeline_view	Timeline
+timeline	Timeline
+sesam	SESAM
+aggregated	Aggregated
+aggregated_instructions	This is the aggregated view of all instances of ingredients. You need to create new ingredient instances before you can see them grouped here.
+available_stakeholders	Available stakeholders
+join_sip	Join SIP
+click_to_join_sip	Click here to join an existing Smart Innovation Package with an invite code.
+timer	Days since last activity
+sip_report	SIP report
+country	Country
+region	Region
+place	Place
+population_affected	Population affected
+weights_note	Each dimension's weights add up to 100%, so dimensions with more indicators have smaller bars. Compare each bar with its line, which marks the dimension's average.
+dimension_average	{0} indicators, average {1}%
+warning_revoke_delete	You declined the privacy terms. Do you want to delete the SIPs you own from the server? Participants will lose access to them and the action cannot be undone. If you keep them, nothing new will be saved to the server.
+emotion_map_report_description	How participants feel about places in the community, grouped by dimension.
+splash_1	Welcome to the Smartera Co-design Tool, a collaborative platform empowering rural communities to co-create sustainable, resilient solutions in a rapidly changing world.
+splash_2	This tool facilitates the development of Smart Innovation Packages (SIPs) by integrating diverse insights, local knowledge, and forward-thinking strategies. As a key contributor, you will collaborate with stakeholders to design adaptable solutions that address rural challenges while anticipating global shifts from climate resilience to digital transformation.
+splash_3	Your participation is guided by progress indicators, personalized dashboards, and targeted missions, ensuring structured, impactful contributions. Through real-time feedback and recognition, you will see how your ideas translate into tangible outcomes strengthening rural environments for long-term sustainability.
+ingdesc_people	The actors who take part in the innovation: public bodies, local communities, associations, research institutions, businesses, facilitators and experts.
+ingdesc_incentives	What motivates people to take part: concrete and social benefits, personal satisfaction, future opportunities and playful challenges.
+ingdesc_equipment	The physical infrastructures and equipment the solution relies on, such as mobility, water and energy, agriculture, emergency management and shared spaces.
+ingdesc_economic	The economic conditions that make the solution viable: funding, knowledge of rural markets and sustainable business models.
+ingdesc_political	The policy and governance support the solution needs: advocacy, governance across levels, capacity building and policy review.
+ingdesc_data	The data the solution collects or uses, from socio-economic and connectivity data to environmental, farming, wildlife, health and community data.
+ingdesc_communication	How the solution is shared and learned: awareness campaigns, meetups, updates on results, training and promotion of local products.
+ingdesc_digital	The digital applications that deliver the solution, such as dashboards, data platforms, digital twins, participatory and citizen-science tools, e-learning and e-services.
+ingdesc_hardware	The digital hardware and networks behind the solution, such as communication infrastructure, IoT sensors, drones and satellite sensing.
+ingdesc_legal	The legal aspects to address: regulatory compliance, data protection and AI rules, contracts, intellectual property, public-private partnerships and insurance.
+ingdesc_knowledge	The knowledge the solution builds on: community perspectives and values, traditional and cultural knowledge, and local expertise.
+ingdesc_further	Additional assessments that go beyond the default SESAM assessment.
+ingdesc_sustainability	How the solution cares for the environment: circular use of resources, stewardship of land, water and biodiversity, climate resilience, nature-based solutions and sustainable infrastructures.
+inconsistent_comparisons_notice	Some comparisons in this dimension contradict each other, so read these weights with caution.

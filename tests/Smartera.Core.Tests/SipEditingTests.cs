@@ -89,7 +89,7 @@ public class SipEditingTests
     [Test]
     public void PictureListMatchesUnitysFolder()
     {
-        string folder = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, "../../../../../../Hexagons/Assets/Resources/Pictures"));
+        string folder = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, "../../../../../unity-assets/Resources/Pictures"));
         string[] onDisk = Directory.GetFiles(folder, "*.jpg").Select(Path.GetFileNameWithoutExtension).OrderBy(n => n, StringComparer.Ordinal).ToArray()!;
         Assert.That(onDisk, Is.Not.Empty, folder);
         Assert.That(SipEditing.Pictures, Is.EqualTo(onDisk));

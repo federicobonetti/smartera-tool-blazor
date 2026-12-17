@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Kreator sastojaka	Kreirajte 50 instanci sastojaka.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Šira slika	Istražite svih 13 kategorija sastojaka.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Heroj	Završite sve misije.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Puni spektar	Kreirajte barem jedan sastojak u svakoj kategoriji.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Superheroj	Završite 10 misija, unaprijed definisanih ili vlastitih.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	Prvi korak	Kreirajte svoju prvu instancu sastojka.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	Dobar početak	Kreirajte 10 instanci sastojaka.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Inkluzivno	Uključite 6 dionika u SIP.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

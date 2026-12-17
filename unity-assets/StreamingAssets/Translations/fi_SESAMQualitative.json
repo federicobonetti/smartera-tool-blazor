@@ -1,0 +1,301 @@
+{
+    "questionnaire_metadata": {
+        "title": "SESAM laadullinen kyselylomake",
+        "project": "SMART ERA",
+        "description": "Smart Era -älykkyyden arviointimenetelmä (SESAM) on viitemalli, joka on suunniteltu tarjoamaan kattava laadullinen ja määrällinen analyysi tekijöistä, jotka edistävät maaseutuyhteisöjen ja -kylien älykästä kehitystä eri puolilla Eurooppaa.",
+        "dimensions": [
+            "Mahdollistavat tekijät",
+            "Liikkuvuus",
+            "Talous",
+            "Hallinto ja politiikka",
+            "Yleishyödylliset palvelut",
+            "Ympäristö ja ilmastoon liittyvät kestävän kehityksen tavoitteet (SDG)"
+        ],
+        "instructions": {
+            "participation": "Yhteisön jäsenten yhteistä osallistumista suositellaan monipuolisen ja kattavan näkökulman varmistamiseksi.",
+            "rating_scale": "Viisitasoinen asteikko alimmasta arvosta korkeimpaan arvoon.",
+            "qualitative_input": "Osallistujia kannustetaan antamaan kirjallisia vastauksia (perusteluja) kokemusten ja paikallisten näkökulmien jakamiseksi."
+        }
+    },
+    "general_information": {
+        "village_details": {
+            "name": "",
+            "region": "",
+            "country": ""
+        },
+        "participant_details": {
+            "stakeholders_count": 0,
+            "institutions_involved": [],
+            "fields_of_work": "Perustuu ESCO-ammattiluokitukseen"
+        }
+    },
+    "sections": [
+        {
+            "section_id": 1,
+            "title": "Mahdollistavat tekijät",
+            "description": "Viittaa fyysisiin laitteistoihin, ohjelmistoihin ja digitaaliseen lukutaitoon, joita tarvitaan tietoyhteiskunnan teknologioiden (IST) hyödyntämiseen.",
+            "questions": [
+                {
+                    "id": "EF_Q1",
+                    "text": "1. Miten arvioisit mobiili-internet-yhteyksien saatavuutta ja laatua maaseutuyhteisössäsi (ilmainen Wi-Fi, mobiilipeitto, katvealueet)?",
+                    "options": [ "Erittäin huono", "Huono", "Kohtalainen", "Hyvä", "Erittäin hyvä" ]
+                },
+                {
+                    "id": "EF_Q2",
+                    "text": "2. Miten arvioisit kiinteän internet-yhteyden (esim. laajakaista, valokuitu) saatavuutta ja laatua maaseutuyhteisössäsi (nopeus, luotettavuus, saavutettavuus)?",
+                    "options": [ "Erittäin huono", "Huono", "Kohtalainen", "Hyvä", "Erittäin hyvä" ]
+                },
+                {
+                    "id": "EF_Q3",
+                    "text": "3. Miten luonnehtisit viestintäpalvelujen kustannuksia yhteisössäsi ottaen huomioon niiden tehokkuuden ja vaikuttavuuden?",
+                    "options": [ "Erittäin alhaiset", "Alhaiset", "Kohtuulliset", "Korkeat", "Erittäin korkeat" ]
+                },
+                {
+                    "id": "EF_Q4",
+                    "text": "4. Miten kuvailisit yhteisösi kykyä käyttää, ymmärtää ja hyödyntää tehokkaasti digitaalista tietoa ja sisältöä?",
+                    "options": [ "Erittäin alhainen", "Alhainen", "Kohtalainen", "Korkea", "Erittäin korkea" ]
+                },
+                {
+                    "id": "EF_Q5",
+                    "text": "5. Kuinka usein yhteisösi osallistuu poliittiseen tai sosiaaliseen keskusteluun verkossa?",
+                    "options": [ "Ei koskaan", "Harvoin", "Joskus", "Usein", "Melkein aina" ]
+                },
+                {
+                    "id": "EF_Q6",
+                    "text": "6. Kuinka tuttua yhteisöllesi on digitaalisen sisällön (teksti, kuvat, video, ääni) luomiseen tarkoitettujen työkalujen käyttö päivittäisessä elämässä?",
+                    "options": [ "Vieras", "Hieman tuttu", "Melko tuttu", "Erittäin tuttu", "Asiantuntija" ]
+                }
+            ],
+            "monitor_question": "7. Mitkä mahdollistavien tekijöiden mittarit ovat sinulle tärkeimpiä seurattavia? Arvioi asteikolla 1 (vähäinen merkitys) – 5 (suuri merkitys).",
+            "metrics_to_monitor": [
+                "Nopean internetin saatavuus",
+                "Julkisten Wi-Fi-pisteiden saatavuus",
+                "Väestön digitaalisen lukutaidon taso",
+                "Digitaalisten koulutusohjelmien saatavuus",
+                "Digitaalisten palvelujen käyttöasteet",
+                "Digitaalisten laitteiden saatavuus",
+                "Yhteisön osallistuminen digitaalisiin aloitteisiin",
+                "Digitaalisen yrittäjyyden infrastruktuuri"
+            ]
+        },
+        {
+            "section_id": 2,
+            "title": "Liikkuvuus ja kuljetus",
+            "description": "Arvioi ihmisten ja tavaroiden liikkumismahdollisuuksia, kuljetusvaihtoehtojen laatua sekä digitalisaation roolia.",
+            "questions": [
+                {
+                    "id": "MT_Q1",
+                    "text": "1. Miten arvioisit liikenneinfrastruktuurin (tiet, rautatiet, bussipysäkit, pyörätiet) nykytilaa?",
+                    "options": [ "Erittäin huono", "Huono", "Kohtalainen", "Hyvä", "Erittäin hyvä" ]
+                },
+                {
+                    "id": "MT_Q2",
+                    "text": "2. Ovatko julkisen liikenteen palvelut alueellasi mielestäsi tehokkaita ja hyvin organisoituja?",
+                    "options": [ "Vahvasti eri mieltä", "Eri mieltä", "En osaa sanoa", "Samaa mieltä", "Vahvasti samaa mieltä" ]
+                },
+                {
+                    "id": "MT_Q3",
+                    "text": "3. Miten arvioisit julkisten kulkuvälineiden (junat, bussit, yhteiskäyttöautot/-pyörät) kuntoa ja ylläpitoa?",
+                    "options": [ "Erittäin huono", "Huono", "Kohtalainen", "Hyvä", "Erittäin hyvä" ]
+                },
+                {
+                    "id": "MT_Q4",
+                    "text": "4. Kuinka usein arvioit yhteisösi tukeutuvan yksityisiin kulkuneuvoihin päivittäisessä liikkumisessa tai asioinnissa?",
+                    "options": [ "Ei koskaan", "Harvoin", "Joskus", "Erittäin usein", "Aina" ]
+                }
+            ],
+            "monitor_question": "5. Mitkä liikkuvuuden ja kuljetuksen mittarit ovat sinulle tärkeimpiä seurattavia? Arvioi asteikolla 1 (vähäinen merkitys) – 5 (suuri merkitys).",
+            "metrics_to_monitor": [
+                "Julkisen liikenteen käyttö",
+                "Sähköajoneuvojen yleistyminen",
+                "Liikenneruuhkien taso",
+                "Pyöräily- ja kävelyinfrastruktuuri",
+                "Keskimääräiset työmatka-ajat",
+                "Yhteiskäyttöautojen ja kyytipalvelujen käyttö",
+                "Jalankulkuystävällisyys",
+                "Ympäristövaikutukset",
+                "Kustannustehokkuus kansalaisille",
+                "Mukavuus ja saavutettavuus",
+                "Auton omistusasteet",
+                "Yhteiskäyttöpyöräohjelmien käyttö",
+                "Sähköajoneuvojen käytön kasvu",
+                "Liikennetiheys matkailusesonkien aikana"
+            ]
+        },
+        {
+            "section_id": 3,
+            "title": "Talous",
+            "description": "Tarkastelee alkutuotantoa (maatalous), jalostusta (energia) ja palvelualoja (matkailu, ICT, liike-elämä).",
+            "questions": [
+                {
+                    "id": "EC_Q1",
+                    "text": "1. Kuinka tärkeitä maatalous, metsätalous, kalastus, vesiviljely sekä kaivos- ja louhintatoiminta ovat yhteisöllesi?",
+                    "options": [ "Ei tärkeä", "Hieman tärkeä", "Melko tärkeä", "Tärkeä", "Erittäin tärkeä" ]
+                },
+                {
+                    "id": "EC_Q2",
+                    "text": "2. Kuinka yleistä yhteisössäsi on uusiutuvan energian tuottaminen pienimuotoisilla järjestelmillä?",
+                    "options": [ "Erittäin epätavallista", "Melko epätavallista", "Melko tavallista", "Tavallista", "Erittäin tavallista" ]
+                },
+                {
+                    "id": "EC_Q3",
+                    "text": "3. Käyttääkö yhteisösi tai kotitaloutesi energianvarastointijärjestelmiä (kuten akkuja tai lämpövarastoja) ylijäämäenergian varastoimiseen?",
+                    "options": [ "Ei käytössä tai tarpeen", "Harvoin käytetty ja valinnainen", "Kohtalaisesti käytetty ja hyödyllinen", "Usein käytetty ja etua tuova", "Laajasti käytetty ja välttämätön" ]
+                },
+                {
+                    "id": "EC_Q4",
+                    "text": "4. Pohdi matkailun taloudellista vaikutusta yhteisöösi.",
+                    "options": [ "Merkityksetön tai olematon", "Rajoitettu ja täydentävä", "Kohtalainen ja hyödyllinen", "Tärkeä ja kasvava", "Merkittävä ja suunnan muuttava" ]
+                },
+                {
+                    "id": "EC_Q5",
+                    "text": "5. Miten arvioisit ICT-sektorin (ohjelmistokehitys, digitaaliset palvelut, teknologia-startupit) kasvua viimeisen vuosikymmenen aikana?",
+                    "options": [ "Erittäin hidas kasvu", "Hidas kasvu", "Kohtalainen kasvu", "Merkittävä kasvu", "Nopea kasvu" ]
+                },
+                {
+                    "id": "EC_Q6",
+                    "text": "6. Miten arvioisit digitaaliseen siirtymään liittyvän taloudellisen tuen (avustukset, lainat) saamisen vaikeutta?",
+                    "options": [ "Erittäin helppoa", "Helppoa", "Kohtalaista", "Vaikeaa", "Erittäin vaikeaa" ]
+                }
+            ],
+            "monitor_question": "7. Mitkä talouden mittarit ovat sinulle tärkeimpiä seurattavia? Arvioi asteikolla 1 (vähäinen merkitys) – 5 (suuri merkitys).",
+            "metrics_to_monitor": [
+                "Sadonkorjuutiedot",
+                "Maaperän laatu ja hedelmällisyystasot",
+                "Sää- ja ilmasto-olosuhteet",
+                "Tuhoeläin- ja tautiepidemiat",
+                "Maataloustuotteiden markkinahinnat",
+                "Veden saatavuus ja käyttö",
+                "Paikallisten elintarviketuotteiden tuotantomäärät",
+                "Vierailijoiden määrät ja trendit",
+                "Matkailusta saadut tulot",
+                "Kestävän matkailun aloitteet",
+                "Matkailijoiden tyytyväisyyskyselyt",
+                "Matkailun vaikutus paikallisiin resursseihin",
+                "Uusiutuvan energian käyttö"
+            ]
+        },
+        {
+            "section_id": 4,
+            "title": "Hallinto ja politiikka",
+            "description": "Arvioi hallinnon digitaalista kypsyyttä, politiikan koordinointia ja institutionaalista tukea.",
+            "questions": [
+                {
+                    "id": "GP_Q1",
+                    "text": "1. Millaista tukea julkiset instituutiot (koulut, kirjastot jne.) tarjoavat digitaalisten aloitteiden edistämiseksi yhteisössäsi?",
+                    "options": [ "Erittäin vähän tukea", "Rajoitetusti tukea", "Kohtalaisesti tukea", "Merkittävästi tukea", "Täysi tuki" ]
+                },
+                {
+                    "id": "GP_Q2",
+                    "text": "2. Mikä rooli paikallishallinnon johtajilla on digitaalisen siirtymän edistämisessä (rahoituksen kohdentaminen, puolestapuhuminen)?",
+                    "options": [ "Ei roolia", "Minimaalinen rooli", "Kohtalainen rooli", "Aktiivinen rooli", "Johtava rooli" ]
+                },
+                {
+                    "id": "GP_Q3",
+                    "text": "3. Mikä rooli kansalaisjärjestöillä (CSO) on digitaalisten aloitteiden tukemisessa (digitaalinen lukutaito, teknologian saatavuus)?",
+                    "options": [ "Ei roolia", "Minimaalinen rooli", "Kohtalainen rooli", "Aktiivinen rooli", "Johtava rooli" ]
+                },
+                {
+                    "id": "GP_Q4",
+                    "text": "4. Ovatko digitaaliset politiikat johdonmukaisia ja linjassa eri hallinnonalojen (koulutus, terveydenhuolto, liikenne) välillä?",
+                    "options": [ "Ei lainkaan yhtenäiset", "Hieman yhtenäiset", "Melko yhtenäiset", "Hyvin yhtenäiset", "Täysin yhtenäiset" ]
+                }
+            ],
+            "monitor_question": "5. Mitkä hallinnon ja politiikan mittarit ovat sinulle tärkeimpiä seurattavia? Arvioi asteikolla 1 (vähäinen merkitys) – 5 (suuri merkitys).",
+            "metrics_to_monitor": [
+                "Julkinen varojen käyttö ja budjetin kohdentaminen",
+                "Sähköisten hallintopalvelujen (e-governance) käyttö",
+                "Kansalaisten osallistuminen päätöksentekoprosesseihin",
+                "Kansalaisten tyytyväisyys paikallishallinnon palveluihin",
+                "Lainsäädäntö- ja politiikkamuutokset, jotka vaikuttavat alueeseen"
+            ]
+        },
+        {
+            "section_id": 5,
+            "title": "Yleishyödylliset palvelut",
+            "description": "Yleinen pääsy välttämättömiin palveluihin, kuten terveydenhuoltoon, koulutukseen ja peruspalveluihin.",
+            "questions": [
+                {
+                    "id": "SGI_Q1",
+                    "text": "1. Miten terveydenhuoltojärjestelmä mielestäsi toimii yhteisössäsi?",
+                    "options": [ "Erittäin huonosti", "Huonosti", "Kohtalaisesti", "Hyvin", "Erittäin hyvin" ]
+                },
+                {
+                    "id": "SGI_Q2",
+                    "text": "2. Uskotko, että etälääketieteen tai verkko-terveydenhuoltopalvelujen parantunut saatavuus voisi hyödyttää yhteisöäsi merkittävästi?",
+                    "options": [ "Vahvasti eri mieltä", "Eri mieltä", "En osaa sanoa", "Samaa mieltä", "Vahvasti samaa mieltä" ]
+                },
+                {
+                    "id": "SGI_Q3",
+                    "text": "3. Miten koulutusjärjestelmä mielestäsi toimii yhteisössäsi?",
+                    "options": [ "Erittäin huonosti", "Huonosti", "Kohtalaisesti", "Hyvin", "Erittäin hyvin" ]
+                },
+                {
+                    "id": "SGI_Q4",
+                    "text": "4. Uskotko, että verkko-oppimisalustojen tai digitaalisten oppimisresurssien parantunut saatavuus voisi hyödyttää yhteisöäsi merkittävästi?",
+                    "options": [ "Vahvasti eri mieltä", "Eri mieltä", "En osaa sanoa", "Samaa mieltä", "Vahvasti samaa mieltä" ]
+                },
+                {
+                    "id": "SGI_Q5",
+                    "text": "5. Miten yleinen palvelujärjestelmä (posti, pankki, paikallishallinto) mielestäsi toimii yhteisössäsi?",
+                    "options": [ "Erittäin huonosti", "Huonosti", "Kohtalaisesti", "Hyvin", "Erittäin hyvin" ]
+                },
+                {
+                    "id": "SGI_Q6",
+                    "text": "6. Uskotko, että verkko-resurssien ja digitaalisten palvelujen parantunut saatavuus voisi hyödyttää yhteisöäsi merkittävästi?",
+                    "options": [ "Vahvasti eri mieltä", "Eri mieltä", "En osaa sanoa", "Samaa mieltä", "Vahvasti samaa mieltä" ]
+                }
+            ],
+            "monitor_question": "7. Mitkä yleishyödyllisten palvelujen mittarit ovat sinulle tärkeimpiä seurattavia? Arvioi asteikolla 1 (vähäinen merkitys) – 5 (suuri merkitys).",
+            "metrics_to_monitor": [
+                "Asuntojen kohtuuhintaisuus ja saatavuus",
+                "Terveydenhuoltopalvelujen saatavuus",
+                "Koulutuksen ja koulujen laatu",
+                "Rikollisuusasteet ja turvallisuustiedot",
+                "Kulttuuri- ja virkistysmahdollisuudet",
+                "Elinkustannukset (vuokrat, ruokaostokset, peruspalvelut)"
+            ]
+        },
+        {
+            "section_id": 6,
+            "title": "Ympäristö ja ilmastoon liittyvät SDG:t",
+            "description": "Keskittyy ympäristön kestävyyteen, luonnonvarojen suojeluun ja ilmastoriskien lieventämiseen.",
+            "questions": [
+                {
+                    "id": "ENV_Q1",
+                    "text": "1. Missä määrin yhteisösi osallistuu aktiivisesti paikallisten luonnonvarojen suojeluun ja kestävään hoitoon?",
+                    "options": [ "Ei lainkaan", "Hieman", "Kohtalaisesti", "Huomattavasti", "Laajasti" ]
+                },
+                {
+                    "id": "ENV_Q2",
+                    "text": "2. Tehdäänkö yhteisössäsi mielestäsi riittävästi työtä ilmastonmuutoksen riskien (tulvat, kuivuus, lämpöreskontti) torjumiseksi?",
+                    "options": [ "Ei lainkaan", "Hieman", "Kohtalaisesti", "Huomattavasti", "Laajasti" ]
+                },
+                {
+                    "id": "ENV_Q3",
+                    "text": "3. Missä määrin yhteisösi osallistuu aktiivisesti jätteiden kestävään hallintaan (kierrätys, jätteetön elämäntapa)?",
+                    "options": [ "Ei lainkaan", "Hieman", "Kohtalaisesti", "Huomattavasti", "Laajasti" ]
+                },
+                {
+                    "id": "ENV_Q4",
+                    "text": "4. Miten arvioisit yhteisösi edistymistä resurssitehokkaan ja vähähiilisen talouden kehittämisessä?",
+                    "options": [ "Erittäin huono", "Huono", "Kohtalainen", "Hyvä", "Erittäin hyvä" ]
+                }
+            ],
+            "monitor_question": "5. Mitkä ympäristöön ja ilmastoon liittyvien SDG-tavoitteiden mittarit ovat sinulle tärkeimpiä seurattavia? Arvioi asteikolla 1 (vähäinen merkitys) – 5 (suuri merkitys).",
+            "metrics_to_monitor": [
+                "Ilman laatu",
+                "Veden laatu ja saatavuus",
+                "Viheralueet ja luonnon monimuotoisuus",
+                "Uusiutuvan energian tuotanto",
+                "Jäte- ja kierrätysasteet",
+                "Hiilidioksidipäästöt",
+                "Ilmastonmuutoksen sopeutumistoimenpiteiden seuranta",
+                "Veden säästötoimet",
+                "Luonnon monimuotoisuuden ja villieläinten suojelu",
+                "Vihreä liikenne (sähköajoneuvot, pyöräily)",
+                "Kestävät maatalouskäytännöt"
+            ]
+        }
+    ]
+}

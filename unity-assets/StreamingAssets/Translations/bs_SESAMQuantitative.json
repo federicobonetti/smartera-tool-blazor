@@ -1,0 +1,148 @@
+{
+  "translations": [
+    {
+      "key": "IND_01_1",
+      "value": "Nivo digitalne povezanosti"
+    },
+    {
+      "key": "IND_02_1",
+      "value": "Potencijal računarskog kapaciteta"
+    },
+    {
+      "key": "IND_03_1",
+      "value": "Cjenovna pristupačnost internet usluga"
+    },
+    {
+      "key": "IND_04_1",
+      "value": "Tehnička osposobljenost ruralnog stanovništva"
+    },
+    {
+      "key": "IND_05_1",
+      "value": "Nivo analogne povezanosti"
+    },
+    {
+      "key": "IND_06_2",
+      "value": "Pristupačnost i dostupnost usluga javnog prevoza"
+    },
+    {
+      "key": "IND_07_2",
+      "value": "Nivo digitalizacije u sistemima i infrastrukturi javnog prevoza"
+    },
+    {
+      "key": "IND_08_2",
+      "value": "Promjena načina prevoza (Modal Shift)"
+    },
+    {
+      "key": "IND_09_2",
+      "value": "Vozila na goriva s niskom emisijom"
+    },
+    {
+      "key": "IND_10_2",
+      "value": "Integracija pametnih IKT rješenja u vozila"
+    },
+    {
+      "key": "IND_11_2",
+      "value": "Uvajanje propisa i planova mobilnosti"
+    },
+    {
+      "key": "IND_12_3",
+      "value": "Postojanje strategija, pravila i propisa za promovisanje IKT pismenosti"
+    },
+    {
+      "key": "IND_13_3",
+      "value": "Nivo dostupnosti i pristupačnosti informacija i podataka"
+    },
+    {
+      "key": "IND_14_3",
+      "value": "Nivo pristupačnosti online usluga"
+    },
+    {
+      "key": "IND_15_3",
+      "value": "Nivo ulaganja u inicijative za pametnu tranziciju"
+    },
+    {
+      "key": "IND_16_3",
+      "value": "Nivo uključenosti i učešća civilnog društva u političkim procesima"
+    },
+    {
+      "key": "IND_17_3",
+      "value": "Nivo intersekcionalnosti u praksama upravljanja ruralnim područjima"
+    },
+    {
+      "key": "IND_18_4",
+      "value": "Stanje tehnologija precizne poljoprivrede"
+    },
+    {
+      "key": "IND_19_4",
+      "value": "Nivo digitalizacije i automatizacije u poljoprivrednim sistemima"
+    },
+    {
+      "key": "IND_20_4",
+      "value": "Prisutnost praksi cirkularne poljoprivrede"
+    },
+    {
+      "key": "IND_21_4",
+      "value": "Nivo ulaganja u inovativnu poljoprivredu"
+    },
+    {
+      "key": "IND_22_4",
+      "value": "Nivo decentralizacije u proizvodnji električne energije"
+    },
+    {
+      "key": "IND_23_4",
+      "value": "Uvajanje cirkularnih energetskih rješenja"
+    },
+    {
+      "key": "IND_24_4",
+      "value": "Nivo digitalizacije u energetskom sektoru"
+    },
+    {
+      "key": "IND_25_4",
+      "value": "Kapacitet skladištenja energije"
+    },
+    {
+      "key": "IND_26_4",
+      "value": "Nivo tehničkih IKT vještina radne snage"
+    },
+    {
+      "key": "IND_27_4",
+      "value": "Pristupačnost kulturnih i rekreativnih inicijativa"
+    },
+    {
+      "key": "IND_28_4",
+      "value": "Ekonomska ulaganja u IKT sektore"
+    },
+    {
+      "key": "IND_29_5",
+      "value": "Nivo digitalizacije zdravstvenih sistema"
+    },
+    {
+      "key": "IND_30_5",
+      "value": "Nivo digitalizacije u ruralnim školama"
+    },
+    {
+      "key": "IND_31_5",
+      "value": "Nivo digitalne pristupačnosti u uslugama od općeg interesa"
+    },
+    {
+      "key": "IND_32_6",
+      "value": "Stepen digitalizacije u sistemima praćenja"
+    },
+    {
+      "key": "IND_33_6",
+      "value": "Stepen provedbe integrisanog upravljanja vodnim resursima"
+    },
+    {
+      "key": "IND_34_6",
+      "value": "Nivo primijenjenih sistema za smanjenje rizika"
+    },
+    {
+      "key": "IND_35_6",
+      "value": "Stanje pametnog upravljanja otpadom i reciklažom"
+    },
+    {
+      "key": "IND_36_6",
+      "value": "Stanje pametnog upravljanja vodnim resursima"
+    }
+  ]
+}

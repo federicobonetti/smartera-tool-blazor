@@ -1,0 +1,301 @@
+{
+    "questionnaire_metadata": {
+        "title": "Cuestionario Cualitativo SESAM",
+        "project": "SMART ERA",
+        "description": "El Método de Evaluación de la Inteligencia de Smart Era (SESAM, por sus siglas en inglés) es un modelo de referencia diseñado para ofrecer un análisis cualitativo y cuantitativo exhaustivo de los factores que contribuyen al desarrollo inteligente de las comunidades rurales y los pueblos de Europa.",
+        "dimensions": [
+            "Factores habilitadores",
+            "Movilidad",
+            "Economía",
+            "Gobernanza y políticas",
+            "Servicios de interés general",
+            "Medio ambiente y ODS relacionados con el clima"
+        ],
+        "instructions": {
+            "participation": "Se fomenta la participación colectiva de los miembros de la comunidad para garantizar una perspectiva equilibrada e integral.",
+            "rating_scale": "Una escala de cinco niveles que va desde el valor más bajo hasta el valor más alto.",
+            "qualitative_input": "Se anima a los participantes a proporcionar respuestas escritas (explicaciones) para compartir experiencias y perspectivas locales."
+        }
+    },
+    "general_information": {
+        "village_details": {
+            "name": "",
+            "region": "",
+            "country": ""
+        },
+        "participant_details": {
+            "stakeholders_count": 0,
+            "institutions_involved": [],
+            "fields_of_work": "Basado en la Clasificación de Ocupaciones ESCO"
+        }
+    },
+    "sections": [
+        {
+            "section_id": 1,
+            "title": "Factores habilitadores",
+            "description": "Se refiere al hardware físico, el software y la alfabetización digital necesarios para utilizar las tecnologías de la sociedad de la información (TSI).",
+            "questions": [
+                {
+                    "id": "EF_Q1",
+                    "text": "1. ¿Cómo evaluaría la disponibilidad y calidad de la conectividad a internet móvil en su comunidad rural (Wi-Fi gratuito, cobertura móvil, 'zonas blancas')?",
+                    "options": [ "Muy deficiente", "Deficiente", "Aceptable", "Buena", "Muy buena" ]
+                },
+                {
+                    "id": "EF_Q2",
+                    "text": "2. ¿Cómo evaluaría la disponibilidad y calidad de internet fijo (por ejemplo, banda ancha, fibra) en su comunidad rural (velocidad, fiabilidad, accesibilidad)?",
+                    "options": [ "Muy deficiente", "Deficiente", "Aceptable", "Buena", "Muy buena" ]
+                },
+                {
+                    "id": "EF_Q3",
+                    "text": "3. ¿Cómo consideraría el coste de los servicios de comunicación en su comunidad, teniendo en cuenta la eficacia y la eficiencia?",
+                    "options": [ "Muy bajo", "Bajo", "Moderado", "Alto", "Muy alto" ]
+                },
+                {
+                    "id": "EF_Q4",
+                    "text": "4. ¿Cómo describiría la capacidad de su comunidad para acceder, comprender y utilizar eficazmente la información y los contenidos digitales?",
+                    "options": [ "Muy baja", "Baja", "Moderada", "Alta", "Muy alta" ]
+                },
+                {
+                    "id": "EF_Q5",
+                    "text": "5. ¿Con qué frecuencia participa su comunidad en debates políticos o sociales en línea?",
+                    "options": [ "Nunca", "Raras veces", "A veces", "A menudo", "Casi siempre" ]
+                },
+                {
+                    "id": "EF_Q6",
+                    "text": "6. ¿Qué tan familiarizada está su comunidad con las herramientas para la creación de contenidos digitales (texto, imágenes, vídeo, audio) para el uso diario?",
+                    "options": [ "Nada familiarizado", "Poco familiarizado", "Moderadamente familiarizado", "Muy familiarizado", "Experto" ]
+                }
+            ],
+            "monitor_question": "7. ¿Cuáles de las métricas de Factores Habilitadores son las más importantes para usted de monitorear? Califique de 1 (poca importancia) a 5 (gran importancia).",
+            "metrics_to_monitor": [
+                "Acceso a internet de alta velocidad",
+                "Disponibilidad de puntos de acceso Wi-Fi públicos",
+                "Niveles de alfabetización digital entre la población",
+                "Acceso a programas de formación digital",
+                "Tasas de uso de los servicios digitales",
+                "Disponibilidad de dispositivos digitales",
+                "Compromiso de la comunidad en iniciativas digitales",
+                "Infraestructura para el emprendimiento digital"
+            ]
+        },
+        {
+            "section_id": 2,
+            "title": "Movilidad y transporte",
+            "description": "Evalúa la capacidad de desplazamiento de personas y mercancías, la calidad de las opciones de transporte y el papel de la digitalización.",
+            "questions": [
+                {
+                    "id": "MT_Q1",
+                    "text": "1. ¿Cómo evaluaría el estado del arte de las infraestructuras de transporte (carreteras, vías ferroviarias, paradas de autobús, carriles bici)?",
+                    "options": [ "Muy deficiente", "Deficiente", "Aceptable", "Bueno", "Muy bueno" ]
+                },
+                {
+                    "id": "MT_Q2",
+                    "text": "2. ¿Cree que los servicios de transporte público en su zona son eficientes y están bien organizados?",
+                    "options": [ "En total desacuerdo", "En desacuerdo", "Indeciso", "De acuerdo", "Totalmente de acuerdo" ]
+                },
+                {
+                    "id": "MT_Q3",
+                    "text": "3. ¿Cómo evaluaría el estado y el mantenimiento de los medios de transporte público (trenes, autobuses, coche/bicicleta compartida)?",
+                    "options": [ "Muy deficiente", "Deficiente", "Aceptable", "Bueno", "Muy bueno" ]
+                },
+                {
+                    "id": "MT_Q4",
+                    "text": "4. ¿Con qué frecuencia cree que su comunidad depende de medios de transporte privados para los desplazamientos diarios o los recados?",
+                    "options": [ "Nunca", "Raras veces", "A veces", "Muy a menudo", "Siempre" ]
+                }
+            ],
+            "monitor_question": "5. ¿Cuáles de las métricas de Movilidad y Transporte son las más importantes para usted de monitorear? Califique de 1 (poca importancia) a 5 (gran importancia).",
+            "metrics_to_monitor": [
+                "Uso del transporte público",
+                "Adopción de vehículos eléctricos",
+                "Niveles de congestión de tráfico",
+                "Infraestructura para ciclistas y peatones",
+                "Tiempos medios de desplazamiento",
+                "Uso de servicios de coche compartido y transporte bajo demanda",
+                "Transitabilidad peatonal",
+                "Impacto ambiental",
+                "Eficiencia de costes para los ciudadanos",
+                "Comodidad y accesibilidad",
+                "Tasas de propiedad de automóviles",
+                "Uso de programas de bicicletas compartidas",
+                "Crecimiento en el uso de vehículos eléctricos",
+                "Densidad de tráfico a lo largo de las temporadas turísticas"
+            ]
+        },
+        {
+            "section_id": 3,
+            "title": "Economía",
+            "description": "Reflexiona sobre los sectores primario (agricultura), secundario (energía) y terciario (turismo, TIC, negocios).",
+            "questions": [
+                {
+                    "id": "EC_Q1",
+                    "text": "1. ¿Qué importancia tienen las actividades de agricultura, silvicultura, pesca, acuicultura, minería y canteras en su comunidad?",
+                    "options": [ "Nada importante", "Poco importante", "Moderadamente importante", "Importante", "Muy importante" ]
+                },
+                {
+                    "id": "EC_Q2",
+                    "text": "2. ¿Qué tan común es en su comunidad producir energía renovable a través de sistemas a pequeña escala?",
+                    "options": [ "Muy poco común", "Algo poco común", "Moderadamente común", "Común", "Muy común" ]
+                },
+                {
+                    "id": "EC_Q3",
+                    "text": "3. ¿Utiliza su comunidad u hogar sistemas de almacenamiento de energía (como baterías o almacenamiento térmico) para almacenar el exceso de energía?",
+                    "options": [ "No se utiliza ni se necesita", "Raras veces se utiliza y es opcional", "Moderadamente utilizado y útil", "A menudo utilizado y beneficioso", "Ampliamente utilizado y esencial" ]
+                },
+                {
+                    "id": "EC_Q4",
+                    "text": "4. Reflexione sobre el impacto económico que el turismo tiene en su comunidad.",
+                    "options": [ "Insignificante o inexistente", "Limitado y complementario", "Moderado y beneficioso", "Importante y en crecimiento", "Significativo y transformador" ]
+                },
+                {
+                    "id": "EC_Q5",
+                    "text": "5. ¿Cómo evaluaría el crecimiento del sector de las TIC (desarrollo de software, servicios digitales, empresas tecnológicas emergentes) durante la última década?",
+                    "options": [ "Crecimiento muy lento", "Crecimiento lento", "Crecimiento moderado", "Crecimiento significativo", "Crecimiento rápido" ]
+                },
+                {
+                    "id": "EC_Q6",
+                    "text": "6. ¿Cómo evaluaría la dificultad para obtener apoyo financiero (subvenciones, préstamos) vinculado a la transformación digital?",
+                    "options": [ "Muy fácil", "Fácil", "Moderada", "Difícil", "Muy difícil" ]
+                }
+            ],
+            "monitor_question": "7. ¿Cuáles de las métricas de Economía son las más importantes para usted de monitorear? Califique de 1 (poca importancia) a 5 (gran importancia).",
+            "metrics_to_monitor": [
+                "Datos de rendimiento de los cultivos",
+                "Niveles de calidad y fertilidad del suelo",
+                "Condiciones meteorológicas y climáticas",
+                "Brotes de plagas y enfermedades",
+                "Precios de mercado de los productos agrícolas",
+                "Disponibilidad y uso del agua",
+                "Volúmenes de producción de productos agroalimentarios locales",
+                "Número de visitantes y tendencias",
+                "Ingresos generados por el turismo",
+                "Iniciativas de turismo sostenible",
+                "Encuestas de satisfacción de los turistas",
+                "Impacto del turismo en los recursos locales",
+                "Uso de energía renovable"
+            ]
+        },
+        {
+            "section_id": 4,
+            "title": "Gobernanza y política",
+            "description": "Evalúa la madurez digital de la gobernanza, la coordinación de políticas y el apoyo institucional.",
+            "questions": [
+                {
+                    "id": "GP_Q1",
+                    "text": "1. ¿Qué tipo de apoyo brindan las instituciones públicas (escuelas, bibliotecas, etc.) para ayudar a las iniciativas digitales en su comunidad?",
+                    "options": [ "Muy poco apoyo", "Apoyo limitado", "Apoyo moderado", "Apoyo significativo", "Apoyo total" ]
+                },
+                {
+                    "id": "GP_Q2",
+                    "text": "2. ¿Qué papel desempeñan los líderes del gobierno local en la promoción de la transformación digital (asignación de fondos, defensa de iniciativas)?",
+                    "options": [ "Ningún papel", "Papel mínimo", "Papel moderado", "Papel activo", "Papel de liderazgo" ]
+                },
+                {
+                    "id": "GP_Q3",
+                    "text": "3. ¿Qué papel desempeñan las organizaciones de la sociedad civil (OSC) en el apoyo a las iniciativas digitales (alfabetización digital, acceso a la tecnología)?",
+                    "options": [ "Ningún papel", "Papel mínimo", "Papel moderado", "Papel activo", "Papel de liderazgo" ]
+                },
+                {
+                    "id": "GP_Q4",
+                    "text": "4. ¿Son las políticas digitales consistentes y están alineadas entre los diversos silos de gobernanza (educación, salud, transporte)?",
+                    "options": [ "Nada integradas", "Poco integradas", "Moderadamente integradas", "Bien integradas", "Totalmente integradas" ]
+                }
+            ],
+            "monitor_question": "5. ¿Cuáles de las métricas de Gobernanza y Política son las más importantes para usted de monitorear? Califique de 1 (poca importancia) a 5 (gran importancia).",
+            "metrics_to_monitor": [
+                "Gasto público y asignación presupuestaria",
+                "Uso de los servicios de administración electrónica (e-governance)",
+                "Participación ciudadana en los procesos de toma de decisiones",
+                "Satisfacción pública con los servicios del gobierno local",
+                "Cambios legislativos y políticos que afectan a la región"
+            ]
+        },
+        {
+            "section_id": 5,
+            "title": "Servicios de interés general",
+            "description": "Acceso universal a servicios esenciales como la sanidad, la educación y los servicios públicos.",
+            "questions": [
+                {
+                    "id": "SGI_Q1",
+                    "text": "1. ¿Cómo cree que está funcionando el sistema sanitario en su comunidad?",
+                    "options": [ "Funcionamiento muy deficiente", "Funcionamiento deficiente", "Funcionamiento aceptable", "Funcionamiento bueno", "Funcionamiento muy bueno" ]
+                },
+                {
+                    "id": "SGI_Q2",
+                    "text": "2. ¿Cree que un mejor acceso a la telemedicina o a los servicios sanitarios en línea podría beneficiar significativamente a su comunidad?",
+                    "options": [ "En total desacuerdo", "En desacuerdo", "Indeciso", "De acuerdo", "Totalmente de acuerdo" ]
+                },
+                {
+                    "id": "SGI_Q3",
+                    "text": "3. ¿Cómo cree que está funcionando el sistema educativo en su comunidad?",
+                    "options": [ "Funcionamiento muy deficiente", "Funcionamiento deficiente", "Funcionamiento aceptable", "Funcionamiento bueno", "Funcionamiento muy bueno" ]
+                },
+                {
+                    "id": "SGI_Q4",
+                    "text": "4. ¿Cree que un mejor acceso a las plataformas de educación en línea o a los recursos de aprendizaje digital podría beneficiar significativamente a su comunidad?",
+                    "options": [ "En total desacuerdo", "En desacuerdo", "Indeciso", "De acuerdo", "Totalmente de acuerdo" ]
+                },
+                {
+                    "id": "SGI_Q5",
+                    "text": "5. ¿Cómo cree que está funcionando el sistema de servicios generales (postal, bancario, administración local) en su comunidad?",
+                    "options": [ "Funcionamiento muy deficiente", "Funcionamiento deficiente", "Funcionamiento aceptable", "Funcionamiento bueno", "Funcionamiento muy bueno" ]
+                },
+                {
+                    "id": "SGI_Q6",
+                    "text": "6. ¿Cree que un mejor acceso a los recursos en línea y a los servicios digitales podría beneficiar significativamente a su comunidad?",
+                    "options": [ "En total desacuerdo", "En desacuerdo", "Indeciso", "De acuerdo", "Totalmente de acuerdo" ]
+                }
+            ],
+            "monitor_question": "7. ¿Cuáles de las métricas de Servicios de Interés General son las más importantes para usted de monitorear? Califique de 1 (poca importancia) a 5 (gran importancia).",
+            "metrics_to_monitor": [
+                "Asequibilidad y disponibilidad de la vivienda",
+                "Acceso a los servicios sanitarios",
+                "Calidad de la educación y de las escuelas",
+                "Tasas de delincuencia y datos de seguridad",
+                "Oportunidades culturales y recreativas",
+                "Coste de la vida (alquileres, alimentación, servicios públicos)"
+            ]
+        },
+        {
+            "section_id": 6,
+            "title": "Medio ambiente y ODS relacionados con el clima",
+            "description": "Se centra en la sostenibilidad ambiental, la protección de los recursos naturales y la mitigación de los riesgos climáticos.",
+            "questions": [
+                {
+                    "id": "ENV_Q1",
+                    "text": "1. ¿Hasta qué punto contribuye su comunidad activamente a la protección y gestión sostenible de los recursos naturales locales?",
+                    "options": [ "En absoluto", "Un poco", "Moderadamente", "Considerablemente", "Extensamente" ]
+                },
+                {
+                    "id": "ENV_Q2",
+                    "text": "2. ¿Cree que su comunidad está realizando los esfuerzos suficientes para hacer frente a los riesgos del cambio climático (inundaciones, sequías, estrés térmico)?",
+                    "options": [ "En absoluto", "Un poco", "Moderadamente", "Considerablemente", "Extensamente" ]
+                },
+                {
+                    "id": "ENV_Q3",
+                    "text": "3. ¿Hasta qué punto contribuye su comunidad activamente a la gestión sostenible de los residuos (reciclaje, residuo cero)?",
+                    "options": [ "En absoluto", "Un poco", "Moderadamente", "Considerablemente", "Extensamente" ]
+                },
+                {
+                    "id": "ENV_Q4",
+                    "text": "4. ¿Cómo evaluaría el progreso de su comunidad en el desarrollo de una economía baja en carbono y eficiente en el uso de los recursos?",
+                    "options": [ "Muy deficiente", "Deficiente", "Aceptable", "Bueno", "Muy bueno" ]
+                }
+            ],
+            "monitor_question": "5. ¿Cuáles de las métricas de Medio Ambiente y ODS Relacionados con el Clima son las más importantes para usted de monitorear? Califique de 1 (poca importancia) a 5 (gran importancia).",
+            "metrics_to_monitor": [
+                "Calidad del aire",
+                "Calidad y disponibilidad del agua",
+                "Espacios verdes y biodiversidad",
+                "Producción de energía renovable",
+                "Tasas de residuos y reciclaje",
+                "Emisiones de carbono",
+                "Seguimiento de las medidas de adaptación al cambio climático",
+                "Esfuerzos de conservación del agua",
+                "Protección de la biodiversidad y de la vida silvestre",
+                "Transporte ecológico (vehículos eléctricos, ciclismo)",
+                "Prácticas agrícolas sostenibles"
+            ]
+        }
+    ]
+}

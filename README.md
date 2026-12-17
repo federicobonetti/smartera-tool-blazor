@@ -39,3 +39,12 @@ dotnet run --project src/Smartera.Web      # then open the URL it prints
 - The save JSON format does not change: old saves must load, new saves must stay readable by Unity.
 - Backend, API and login provider are unchanged.
 - No new third-party packages without approval.
+
+## Building on its own
+
+The repo does not need the Unity project. `unity-assets/` is a snapshot of the Unity files the app and the tests
+read (texts, pictures, cards, saves, SESAM data, theme colours), in Unity's folder layout. While Unity stays live
+(until M6), refresh it with `tools/sync-unity-assets.sh` when those files change in `../Hexagons`.
+
+Netlify builds from `netlify.toml`: it installs the .NET SDK named in `global.json`, publishes `src/Smartera.Web`
+and serves `out/wwwroot`, sending page addresses to `index.html`.

@@ -145,7 +145,7 @@ public class InstanceRulesTests
     [TestCase("sl")]
     public void EveryIngredientHasItsCardsAndQuestionsWithPictures(string language)
     {
-        string unity = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, "../../../../../../Hexagons/Assets/StreamingAssets"));
+        string unity = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, "../../../../../unity-assets/StreamingAssets"));
         List<Card> previous = LoadingManager.cards;
         try
         {

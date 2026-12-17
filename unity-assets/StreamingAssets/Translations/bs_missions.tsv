@@ -1,0 +1,7 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold
+m0	Uvod u SIP proces	Kompletirajte uvodni tutorijal i pregledajte prezentacijske materijale koji objašnjavaju svrhu SIP-a.	View	Tutorial	0	None	0
+m1	Upoznajte komponente inovacija	Pregledajte najmanje 5 različitih kartica sastojaka kako biste dobili pregled različitih elemenata koji pokreću ruralne inovacije.	View	IngredientCard	5	None	0
+m2	Pregledajte ključna razmatranja	Upotrijebite interaktivne kartice za refleksiju prije dodavanja nove instance sastojka.	View	ReflectionCard	1	None	0
+m3	Dovršite informacije o dionicima	Pružite informacije o uključenim dionicima.	Creation	Stakeholder	1	None	0
+m4	Održavajte i ažurirajte svoj projekt	Redovno pregledajte i ažurirajte sve nepotpune dijelove SIP-a.	Interaction	None	3	None	0
+m5	Podijelite SIP s ko-dizajnerima	Pozovite ko-dizajnere i dionike da pregledaju i doprinesu vašem SIP-u. Suradnja potiče inovacije!	Interaction	Codesigner	1	None	0

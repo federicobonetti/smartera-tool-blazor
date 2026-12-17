@@ -38,7 +38,7 @@ public class StakeholderRulesTests
     public void LabelsMatchUnitysTranslations(string language)
     {
         string file = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory,
-            "../../../../../../Hexagons/Assets/StreamingAssets/Translations", $"{language}_ui.tsv"));
+            "../../../../../unity-assets/StreamingAssets/Translations", $"{language}_ui.tsv"));
         var unity = File.ReadAllLines(file).Select(l => l.Split('\t')).Where(f => f.Length > 1 && f[0].StartsWith("stakeholder_"))
             .ToDictionary(f => f[0].Substring("stakeholder_".Length), f => f[1].Trim());
         int index = new[] { "en", "it", "es", "fi", "bg", "bs", "sl" }.ToList().IndexOf(language);

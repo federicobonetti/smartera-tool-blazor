@@ -1,0 +1,7 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold
+m0	Johdanto SIP-prosessiin	Suorita johdantokurssi ja tutustu esitysmateriaaleihin, joissa esitellään SIP:n tarkoitus.	View	Tutorial	0	None	0
+m1	Tutustu innovaatioiden osatekijöihin	Tarkastele vähintään viittä erilaista ainesosakorttia saadaksesi yleiskuvan maaseutuinnovaatioita edistävistä tekijöistä.	View	IngredientCard	5	None	0
+m2	Tarkastele keskeisiä huomioita	Käytä vuorovaikutteisia pohdintakortteja ennen uuden ainesosan lisäämistä.	View	ReflectionCard	1	None	0
+m3	Täydennä sidosryhmien tiedot	Anna tiedot mukana olevista sidosryhmistä.	Creation	Stakeholder	1	None	0
+m4	Ylläpidä ja päivitä projektiasi	Tarkista ja päivitä säännöllisesti kaikki keskeneräiset SIP:n osiot.	Interaction	None	3	None	0
+m5	Jaa SIP yhteissuunnittelijoiden kanssa	Kutsu yhteissuunnittelijoita ja sidosryhmiä tarkastelemaan ja kehittämään SIP:iäsi. Yhteistyö ruokkii innovaatioita!	Interaction	Codesigner	1	None	0

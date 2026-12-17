@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 public class ThemeTests
 {
     private static string Folder([CallerFilePath] string file = "") => Path.GetDirectoryName(file)!;
-    private static readonly string AssetPath = Path.GetFullPath(Path.Combine(Folder(), "../../../Hexagons/Assets/Plugins/ColorManagerScriptableObject.asset"));
+    private static readonly string AssetPath = Path.GetFullPath(Path.Combine(Folder(), "../../unity-assets/Plugins/ColorManagerScriptableObject.asset"));
     private static readonly string WebFolder = Path.GetFullPath(Path.Combine(Folder(), "../../src/Smartera.Web"));
     private static readonly string ThemePath = Path.Combine(WebFolder, "wwwroot/css/theme.css");
 

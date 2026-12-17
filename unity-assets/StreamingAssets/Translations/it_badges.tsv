@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Creatore di ingredienti	Crea 50 istanze di ingredienti.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Visione d'insieme	Esplora tutte le 13 categorie di ingredienti.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Eroe	Completa tutte le missioni.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Spettro completo	Crea almeno un ingrediente in ogni categoria.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Supereroe	Completa 10 missioni, predefinite o personalizzate.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	Primo passo	Crea la tua prima istanza di ingrediente.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	Si parte	Crea 10 istanze di ingredienti.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Inclusivo	Includi 6 stakeholder nel SIP.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

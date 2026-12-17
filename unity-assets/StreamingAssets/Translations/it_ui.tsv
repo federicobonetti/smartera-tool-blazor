@@ -1,0 +1,238 @@
+Identifier	Translated text
+language_short	it
+language_full	Italiano
+ing_communication	Comunicazione e Formazione
+ing_data	Dati
+ing_digital	App Digitali
+ing_economic	Abilitatori economici
+ing_equipment	Attrezzatura e Infrastrutture Fisiche
+ing_hardware	Hardware e Infrastrutture Digitali
+ing_incentives	Incentivi
+ing_knowledge	Conoscenza
+ing_legal	Aspetti legali
+ing_people	Persone
+ing_political	Abilitatori politici
+ing_smartness	Valutazioni aggiuntive
+ing_further	Valutazioni aggiuntive
+ing_sustainability	Sostenibilità ambientale
+insert_name	inserisci nome
+confirm	conferma
+session	sessione
+sessions	sessioni
+work_sessions	sessioni di lavoro
+end-close_session	termina sessione
+days_ago	giorni fa
+enter_text	inserisci testo
+enter_text_48	inserisci testo (massimo 48 caratteri)
+pilot	pilota
+pilots	piloti
+project	progetto
+projects	progetti
+start_date	inizio
+end_date	fine
+duration	durata
+settings	impostazioni
+instance	ingrediente
+instances	ingredienti
+bad_health	salute bassa
+medium_health	salute media
+good_health	salute buona
+warning_active_session	Una sessione è aperta e attiva. Vuoi chiuderla?
+warning	attenzione
+error	errore
+yes	sì
+no	no
+active_session_not_found	Non è stata trovata una sessione attiva. È necessario crearne e attivarne una.
+ok	Ok
+reopen	Riapri
+title	Titolo
+description	Descrizione
+missing_login_data	Assicurati di inserire sia username che password.
+incorrect_login_data	Dati di login errati.
+login	Login
+logout	Esci
+download_data	Scarica dati
+upload_data	Carica
+guest	ospite
+instance_instructions	Questa è la vista dell'istanza. Crea una nuova istanza cliccando il pulsante in basso a destra.
+project_instructions	Questa è la vista del progetto. Crea un nuovo progetto cliccando il pulsante in basso a destra.
+session_instructions	Questa è la vista della sessione. Crea una nuova sessione cliccando il pulsante in basso a destra.
+insert_project_name	Inserisci nome progetto
+insert_session_name	Inserisci nome sessione
+insert_instance_name	Inserisci nome ingrediente
+add_sip	Aggiungi progetto
+add_instance	Aggiungi ingrediente
+add_session	Aggiungi sessione
+recenter	Riposiziona
+username	Nome utente
+password	Password
+pilot_login	Login (Piloti)
+generic_login	Login generico
+warning_delete	Vuoi davvero procedere con l'eliminazione? Tutti i dati associati saranno persi permanentemente.
+delete	Elimina
+edit	Modifica
+insert_user_name	Inserisci nome utente
+change_name	Cambia nome utente
+accept	Accetto
+reject	Non accetto
+quit	Esci
+deactivate	Disattiva
+activate	Attiva
+sip	SIP
+sips	SIPs
+sip_full	Smart Innovation Package
+sips_full	Smart Innovation Packages
+board	Board
+aggregated_view	Ingredienti
+sort_instances	Ordina
+select_sip	Devi prima selezionare un SIP.
+people_involved	Persone coinvolte
+template	Template
+missions	Missioni
+no_description	Nessuna descrizione
+insert_session_details	Inserisci dettagli sessione
+stakeholders	Stakeholder
+add_stakeholder	Aggiungi stakeholder
+no_stakeholders_defined	Nessuno stakeholder trovato
+edit_stakeholders	Modifica stakeholder
+insert_stakeholder_type	Inserisci il tipo di stakeholder
+next	Avanti
+tutorial	Tutorial
+welcome	Benvenuti
+challenges_addressed	Sfide affrontate
+ingredients	Ingredienti
+context	Contesto
+dimensions	Dimensioni
+insert_mission_info	Inserisci dettagli missione
+add_mission	Aggiungi missione
+print	Stampa
+create_sip	Crea SIP
+click_to_create_sip	Clicca qui per creare un nuovo Smart Innovation Package.
+report	Rapporto
+my_missions	Le mie missioni
+custom_missions	Missioni personalizzate
+completed_missions	Completate
+to_do_missions	Da fare
+info	Info
+link_copied	Link copiato
+generate_link	Genera link
+share_project	Condividi progetto
+save	Salva
+mission_progress_info	In corso
+current_sips	SIP correnti
+completed_sips	SIP completati
+people_with_access	Persone con accesso
+share	Condividi
+block_access	Blocca
+add	Aggiungi
+register	Registrati
+see_invite_code	Vedi codice di invito
+insert_instance_description	Inserisci descrizione ingrediente
+insert_title	Inserisci titolo
+insert_description	Inserisci descrizione
+warning_delete_codesigner	Cancellare il partecipante? Questa azione non può essere annullata.
+add_image	Aggiungi immagine
+enter_title	Inserisci titolo
+enter_description	Inserisci descrizione
+warning_sip_publication	Sei sicuro di voler pubblicare il SIP nella forma attuale?
+select_sip_image	Seleziona un’immagine per il SIP.
+publish	Pubblica
+insert_invite_code	Inserisci il codice di invito
+join	Unisciti
+click_here_to_join	Clicca qui per unirti a un pacchetto Smart Innovation esistente.
+d_enabling_factors	Fattori abilitanti
+d_mobility_transport	Mobilità e trasporti
+d_economy_factor	Economia
+d_smart_governance	Governance intelligente e politiche
+d_services_general	Servizi di interesse generale
+d_environmental_climate	Ambiente e SDG legati all'ambiente e al clima
+previous	Precedente
+section	Sezione
+out_of	di
+pairwise_instructions	Per ogni coppia di indicatori, seleziona quale sia più importante utilizzando la scala sottostante.
+equal_importance	Uguale importanza
+moderately_important	Moderatamente importante
+significantly_more_important	Significativamente più importante
+emotion_map	Mappa delle emozioni
+emotion_map_instructions	Usa questa sezione per rilevare come le persone vivono i diversi luoghi, servizi o aree all'interno della tua comunità.
+sesam_dimension	Dimensione SESAM
+place/area	Luogo/area
+please_fill_all_fields	Si prega di compilare tutti i campi.
+emotion	Emozione
+notes	Note
+dimension	Dimensione
+stakeholder_governmental	Enti pubblici governativi e amministrativi
+stakeholder_local	Comunità locali, organizzazioni non governative (ONG) e associazioni locali
+stakeholder_academic	Istituti accademici e di ricerca
+stakeholder_private	Settore privato e imprenditori
+stakeholder_innovation	Intermediari e facilitatori dell'innovazione
+stakeholder_experts	Esperti e professionisti
+qual_quant_survey	Indagine qualitativa e quantitativa
+sesam_assessment_report	Rapporto di valutazione finale
+sesam_report_description	I punteggi qualitativi e quantitativi sono riassunti qui.
+questions_average	Media delle domande
+metrics_average	Priorità di monitoraggio (più alto = più importante da monitorare)
+overall_average	Media complessiva
+dimension_avg_explanation	(Più è alto, meno è urgente l'intervento).
+unauthorized	Non autorizzato
+n_mission_completed	Missione completata!
+n_badge_earned	Nuovo badge: {0}!
+g_create_new_session	Nessuna sessione attiva trovata. Crea o attiva una sessione.
+all_ingredients	Tutti gli ingredienti
+revoke	Revoca
+warning_sip_revoke	Sei sicuro di voler revocare l'accesso pubblico e riaprire il SIP?
+suggested_ingredient_categories	Categorie di ingredienti suggerite
+note	Nota
+qualitative_assessment_scores	Punteggi della valutazione qualitativa
+not_found	Non trovato
+quantitative_assessment_scores	Punteggi della valutazione quantitativa
+final_report	Rapporto finale
+emotion_mapping	Mappa delle emozioni
+Completed	Completata
+active	Attiva
+delete_session_check	Vuoi davvero eliminare questa sessione?
+upload	Carica
+wrong_invite_code	Codice di invito non valido.
+partial_results_notice	Questi risultati si basano su informazioni parziali: alcune domande, metriche o confronti non hanno risposta. Si consiglia di completare tutte le sezioni.
+not_answered	Senza risposta
+must_have	Indispensabile
+nice_to_have	Consigliato
+if_needed	Se necessario
+not_suggested	Non suggerito
+access	Accesso
+missions_view	Missioni
+timeline_view	Cronologia
+timeline	Cronologia
+sesam	SESAM
+aggregated	Aggregato
+aggregated_instructions	Questa è la vista aggregata di tutte le istanze degli ingredienti. Devi creare nuove istanze di ingredienti prima di poterle vedere raggruppate qui.
+available_stakeholders	Stakeholder disponibili
+join_sip	Unisciti a un SIP
+click_to_join_sip	Clicca qui per unirti a uno Smart Innovation Package esistente con un codice di invito.
+timer	Giorni dall'ultima attività
+sip_report	Rapporto SIP
+country	Paese
+region	Regione
+place	Luogo
+population_affected	Popolazione interessata
+weights_note	In ogni dimensione i pesi sommano al 100%, quindi le dimensioni con più indicatori hanno barre più corte. Confronta ogni barra con la sua linea, che indica la media della dimensione.
+dimension_average	{0} indicatori, media {1}%
+warning_revoke_delete	Hai rifiutato i termini sulla privacy. Vuoi eliminare dal server i SIP di cui sei proprietario? I partecipanti perderanno l'accesso e questa azione non può essere annullata. Se li mantieni, nulla di nuovo verrà salvato sul server.
+emotion_map_report_description	Come i partecipanti vivono i luoghi della comunità, raggruppati per dimensione.
+splash_1	Benvenuto nello Smartera Co-design Tool, una piattaforma collaborativa che permette alle comunità rurali di co-creare soluzioni sostenibili e resilienti in un mondo in rapido cambiamento.
+splash_2	Questo strumento facilita lo sviluppo degli Smart Innovation Packages (SIP) integrando prospettive diverse, conoscenze locali e strategie lungimiranti. Come contributore chiave, collaborerai con gli stakeholder per progettare soluzioni adattabili che affrontino le sfide rurali anticipando i cambiamenti globali, dalla resilienza climatica alla trasformazione digitale.
+splash_3	La tua partecipazione è guidata da indicatori di avanzamento, dashboard personalizzate e missioni mirate, per contributi strutturati e di impatto. Grazie a feedback e riconoscimenti in tempo reale, vedrai come le tue idee si traducono in risultati concreti che rafforzano i territori rurali per una sostenibilità a lungo termine.
+ingdesc_people	Gli attori che partecipano all'innovazione: enti pubblici, comunità locali, associazioni, istituti di ricerca, imprese, facilitatori ed esperti.
+ingdesc_incentives	Ciò che motiva le persone a partecipare: benefici concreti e sociali, soddisfazione personale, opportunità future e sfide ludiche.
+ingdesc_equipment	Le infrastrutture fisiche e le attrezzature su cui si basa la soluzione, come mobilità, acqua ed energia, agricoltura, gestione delle emergenze e spazi condivisi.
+ingdesc_economic	Le condizioni economiche che rendono la soluzione realizzabile: finanziamenti, conoscenza dei mercati rurali e modelli di business sostenibili.
+ingdesc_political	Il sostegno politico e di governance di cui la soluzione ha bisogno: advocacy, governance multilivello, sviluppo delle competenze e revisione delle politiche.
+ingdesc_data	I dati che la soluzione raccoglie o utilizza, dai dati socio-economici e di connettività a quelli ambientali, agricoli, sulla fauna selvatica, sulla salute e sulla comunità.
+ingdesc_communication	Come la soluzione viene condivisa e appresa: campagne di sensibilizzazione, incontri, aggiornamenti sui risultati, formazione e promozione dei prodotti locali.
+ingdesc_digital	Le applicazioni digitali che realizzano la soluzione, come dashboard, piattaforme di dati, gemelli digitali, strumenti partecipativi e di citizen science, e-learning e servizi online.
+ingdesc_hardware	L'hardware digitale e le reti alla base della soluzione, come infrastrutture di comunicazione, sensori IoT, droni e rilevamento satellitare.
+ingdesc_legal	Gli aspetti legali da considerare: conformità normativa, protezione dei dati e regole sull'IA, contratti, proprietà intellettuale, partenariati pubblico-privati e assicurazioni.
+ingdesc_knowledge	La conoscenza su cui si basa la soluzione: prospettive e valori della comunità, conoscenze tradizionali e culturali e competenze locali.
+ingdesc_further	Valutazioni aggiuntive che vanno oltre la valutazione SESAM predefinita.
+ingdesc_sustainability	Come la soluzione si prende cura dell'ambiente: uso circolare delle risorse, tutela di suolo, acqua e biodiversità, resilienza climatica, soluzioni basate sulla natura e infrastrutture sostenibili.
+inconsistent_comparisons_notice	Alcuni confronti in questa dimensione si contraddicono, quindi interpreta questi pesi con cautela.

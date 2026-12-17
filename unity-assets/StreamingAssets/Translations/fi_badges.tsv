@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Ainesosien luoja	Luo 50 ainesosainstanssia.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Kokonaiskuva	Tutustu kaikkiin 13 ainesosaluokkaan.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Sankari	Suorita kaikki tehtävät.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Koko kirjo	Luo vähintään yksi ainesosa jokaiseen luokkaan.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Supersankari	Suorita 10 tehtävää, valmiita tai omia.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	Ensimmäinen askel	Luo ensimmäinen ainesosainstanssisi.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	Alkuun päästy	Luo 10 ainesosainstanssia.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Osallistava	Ota mukaan 6 sidosryhmää SIP:iin.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

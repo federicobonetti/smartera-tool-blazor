@@ -1,0 +1,238 @@
+Identifier	Translated text
+language_short	es
+language_full	Español
+ing_communication	Comunicación y Formación
+ing_data	Data
+ing_digital	Aplicaciones Digitales
+ing_economic	Facilitadores Económicos
+ing_equipment	Equipamiento e Infraestructuras Físicas
+ing_hardware	Hardware e Infraestructuras Digitales
+ing_incentives	Incentivos
+ing_knowledge	Conocimiento
+ing_legal	Aspectos Legales
+ing_people	Personas
+ing_political	Facilitadores de Políticas
+ing_smartness	Evaluación de la inteligencia
+ing_further	Evaluaciones adicionales
+ing_sustainability	Sostenibilidad ambiental
+insert_name	insertar nombre
+confirm	confirmar
+session	sesión
+sessions	sesiones
+work_sessions	sesiones de trabajo
+end-close_session	finalizar sesión
+days_ago	hace días
+enter_text	ingresar texto
+enter_text_48	ingresar texto (máx. 48 caracteres)
+pilot	piloto
+pilots	pilotos
+project	proyecto
+projects	proyectos
+start_date	fecha de inicio
+end_date	fecha de finalización
+duration	duración
+settings	configuraciones
+instance	ingrediente
+instances	ingredientes
+bad_health	Salud baja
+medium_health	Salud media
+good_health	Salud buena
+warning_active_session	Una sesión está abierta y activa. ¿Deseas cerrarla?
+warning	atención
+error	error
+yes	sí
+no	no
+active_session_not_found	No se encontró una sesión activa. Necesitas crear y activar una.
+ok	Ok
+reopen	Reabrir
+title	Título
+description	Descripción
+missing_login_data	Asegúrate de ingresar tanto el nombre de usuario como la contraseña.
+incorrect_login_data	Datos de inicio de sesión incorrectos.
+login	Iniciar sesión
+logout	Cerrar sesión
+download_data	Descargar datos
+upload_data	Cargar
+guest	invitado
+instance_instructions	Esta es la vista de la instancia. Crea una nueva instancia haciendo clic en el botón en la esquina inferior derecha.
+project_instructions	Esta es la vista del proyecto. Crea un nuevo proyecto haciendo clic en el botón en la esquina inferior derecha.
+session_instructions	Esta es la vista de la sesión. Crea una nueva sesión haciendo clic en el botón en la esquina inferior derecha.
+insert_project_name	Inserta el nombre del proyecto
+insert_session_name	Inserta el nombre de la sesión
+insert_instance_name	Inserta el nombre del ingrediente
+add_sip	Agregar proyecto
+add_instance	Agregar ingrediente
+add_session	Agregar sesión
+recenter	Recentrar
+username	Nombre de usuario
+password	Contraseña
+pilot_login	Iniciar sesión (Proyectos piloto)
+generic_login	Inicio de sesión genérico
+warning_delete	¿De verdad quieres proceder con la eliminación? Todos los datos asociados se perderán permanentemente.
+delete	Eliminar
+edit	Editar
+insert_user_name	Ingrese nombre de usuario
+change_name	Cambiar nombre de usuario
+accept	Acepto
+reject	No acepto
+quit	Salir
+deactivate	Desactivar
+activate	Activar
+sip	SIP
+sips	SIPs
+sip_full	Smart Innovation Package
+sips_full	Smart Innovation Packages
+board	Tablero
+aggregated_view	ingredientes
+sort_instances	Ordenar
+select_sip	Primero debes seleccionar un SIP.
+people_involved	Personas involucradas
+template	Plantilla
+missions	Misiones
+no_description	Sin descripción
+insert_session_details	Insertar detalles de la sesión
+stakeholders	Partes interesadas
+add_stakeholder	Agregar parte interesada
+no_stakeholders_defined	No se encontraron partes interesadas
+edit_stakeholders	Editar partes interesadas
+insert_stakeholder_type	Insertar tipo de parte interesada
+next	Siguiente
+tutorial	Tutorial
+welcome	Bienvenido
+challenges_addressed	Desafíos abordados
+ingredients	ingredientes
+context	contexto
+dimensions	dimensiones
+insert_mission_info	Insertar detalles de la misión
+add_mission	Añadir misión
+print	Imprimir
+create_sip	Crear SIP
+click_to_create_sip	Haz clic aquí para crear un nuevo Smart Innovation Package.
+report	Informe
+my_missions	Mis misiones
+custom_missions	Misiones personalizadas
+completed_missions	Completada
+to_do_missions	Pendiente
+info	Información
+link_copied	Enlace copiado
+generate_link	Generar enlace
+share_project	Compartir proyecto
+save	Guardar
+mission_progress_info	En progreso
+current_sips	SIP actuales
+completed_sips	SIP completados
+people_with_access	Personas con acceso
+share	Compartir
+block_access	Bloquear
+add	Añadir
+register	Registrarse
+see_invite_code	Ver código de invitación
+insert_instance_description	Insertar descripción del ingrediente
+insert_title	Insertar título
+insert_description	Insertar descripción
+warning_delete_codesigner	¿Está segurx de que desea bloquear a esta persona participante? La acción no se puede deshacer.
+add_image	Añadir imagen
+enter_title	Introduzca título
+enter_description	Introduzca descripción
+warning_sip_publication	¿Está seguro de que desea publicar el SIP en su forma actual?
+select_sip_image	Seleccione una imagen para el SIP.
+publish	Publicar
+insert_invite_code	Introducir código de invitación
+join	Unirse
+click_here_to_join	Haz clic aquí para unirte a un Smart Innovation Package existente
+d_enabling_factors	Factores habilitadores
+d_mobility_transport	Movilidad y transporte
+d_economy_factor	Economía
+d_smart_governance	Gobernanza inteligente y políticas
+d_services_general	Servicios de interés general
+d_environmental_climate	Medio ambiente y ODS relacionados con el medio ambiente y el clima
+previous	Anterior
+section	Sección
+out_of	de
+pairwise_instructions	Para cada par de indicadores, seleccione cuál es más importante utilizando la siguiente escala.
+equal_importance	Igual importancia
+moderately_important	Moderadamente importante
+significantly_more_important	Significativamente más importante
+emotion_map	Mapa de emociones
+emotion_map_instructions	Use esta sección para capturar cómo las personas experimentan diferentes lugares, servicios o áreas dentro de su comunidad.
+sesam_dimension	Dimensión SESAM
+place/area	Lugar/área
+please_fill_all_fields	Por favor, rellene todos los campos.
+emotion	Emoción
+notes	Notas
+dimension	Dimensión
+stakeholder_governmental	Organismos públicos gubernamentales y administrativos
+stakeholder_local	Comunidades locales, organizaciones no gubernamentales (ONG) y asociaciones locales
+stakeholder_academic	Instituciones académicas y de investigación
+stakeholder_private	Sector privado y emprendedores
+stakeholder_innovation	Agentes y facilitadores de innovación
+stakeholder_experts	Expertos y profesionales
+qual_quant_survey	Encuesta cualitativa y cuantitativa
+sesam_assessment_report	Informe de evaluación final
+sesam_report_description	Aquí se resumen las puntuaciones cualitativas y cuantitativas.
+questions_average	Promedio de preguntas
+metrics_average	Prioridad de seguimiento (más alto = más importante de seguir)
+overall_average	Promedio general
+dimension_avg_explanation	(Cuanto más alto, menos urgente es la intervención).
+unauthorized	No autorizado
+n_mission_completed	¡Misión completada!
+n_badge_earned	¡Nueva insignia: {0}!
+g_create_new_session	No se encontró ninguna sesión activa. Crea o activa una sesión.
+all_ingredients	Todos los ingredientes
+revoke	Revocar
+warning_sip_revoke	¿Estás seguro de que quieres revocar el acceso público y reabrir el SIP?
+suggested_ingredient_categories	Categorías de ingredientes sugeridas
+note	Nota
+qualitative_assessment_scores	Puntuaciones de la evaluación cualitativa
+not_found	No encontrado
+quantitative_assessment_scores	Puntuaciones de la evaluación cuantitativa
+final_report	Informe final
+emotion_mapping	Mapa de emociones
+Completed	Completada
+active	Activa
+delete_session_check	¿De verdad quieres eliminar esta sesión?
+upload	Cargar
+wrong_invite_code	Código de invitación no válido.
+partial_results_notice	Estos resultados se basan en información parcial: algunas preguntas, métricas o comparaciones no tienen respuesta. Se recomienda completar todas las secciones.
+not_answered	Sin respuesta
+must_have	Imprescindible
+nice_to_have	Recomendable
+if_needed	Si es necesario
+not_suggested	No sugerido
+access	Acceso
+missions_view	Misiones
+timeline_view	Cronología
+timeline	Cronología
+sesam	SESAM
+aggregated	Agregado
+aggregated_instructions	Esta es la vista agregada de todas las instancias de ingredientes. Debes crear nuevas instancias de ingredientes antes de poder verlas agrupadas aquí.
+available_stakeholders	Partes interesadas disponibles
+join_sip	Unirse a un SIP
+click_to_join_sip	Haz clic aquí para unirte a un Smart Innovation Package existente con un código de invitación.
+timer	Días desde la última actividad
+sip_report	Informe SIP
+country	País
+region	Región
+place	Lugar
+population_affected	Población afectada
+weights_note	En cada dimensión los pesos suman el 100%, por lo que las dimensiones con más indicadores tienen barras más cortas. Compara cada barra con su línea, que marca la media de la dimensión.
+dimension_average	{0} indicadores, media {1}%
+warning_revoke_delete	Has rechazado los términos de privacidad. ¿Quieres eliminar del servidor los SIP de tu propiedad? Las personas participantes perderán el acceso y la acción no se puede deshacer. Si los conservas, no se guardará nada nuevo en el servidor.
+emotion_map_report_description	Cómo perciben los participantes los lugares de la comunidad, agrupados por dimensión.
+splash_1	Te damos la bienvenida a Smartera Co-design Tool, una plataforma colaborativa que capacita a las comunidades rurales para co-crear soluciones sostenibles y resilientes en un mundo que cambia rápidamente.
+splash_2	Esta herramienta facilita el desarrollo de Smart Innovation Packages (SIP) integrando perspectivas diversas, conocimiento local y estrategias con visión de futuro. Como colaborador clave, trabajarás con las partes interesadas para diseñar soluciones adaptables que respondan a los retos rurales y anticipen los cambios globales, desde la resiliencia climática hasta la transformación digital.
+splash_3	Tu participación se guía mediante indicadores de progreso, paneles personalizados y misiones específicas, lo que garantiza contribuciones estructuradas y de impacto. Gracias a la retroalimentación y el reconocimiento en tiempo real, verás cómo tus ideas se convierten en resultados tangibles que fortalecen los entornos rurales para una sostenibilidad a largo plazo.
+ingdesc_people	Los actores que participan en la innovación: organismos públicos, comunidades locales, asociaciones, instituciones de investigación, empresas, facilitadores y expertos.
+ingdesc_incentives	Lo que motiva a las personas a participar: beneficios concretos y sociales, satisfacción personal, oportunidades futuras y retos lúdicos.
+ingdesc_equipment	Las infraestructuras físicas y el equipamiento en los que se apoya la solución, como movilidad, agua y energía, agricultura, gestión de emergencias y espacios compartidos.
+ingdesc_economic	Las condiciones económicas que hacen viable la solución: financiación, conocimiento de los mercados rurales y modelos de negocio sostenibles.
+ingdesc_political	El apoyo político y de gobernanza que necesita la solución: incidencia política, gobernanza multinivel, desarrollo de capacidades y revisión de políticas.
+ingdesc_data	Los datos que la solución recoge o utiliza, desde datos socioeconómicos y de conectividad hasta datos ambientales, agrícolas, de fauna silvestre, de salud y de la comunidad.
+ingdesc_communication	Cómo se comparte y se aprende la solución: campañas de sensibilización, encuentros, novedades sobre los resultados, formación y promoción de productos locales.
+ingdesc_digital	Las aplicaciones digitales que hacen posible la solución, como paneles de control, plataformas de datos, gemelos digitales, herramientas participativas y de ciencia ciudadana, aprendizaje en línea y servicios electrónicos.
+ingdesc_hardware	El hardware digital y las redes que sustentan la solución, como infraestructuras de comunicación, sensores IoT, drones y teledetección por satélite.
+ingdesc_legal	Los aspectos legales que hay que abordar: cumplimiento normativo, protección de datos y normas sobre IA, contratos, propiedad intelectual, colaboraciones público-privadas y seguros.
+ingdesc_knowledge	El conocimiento en el que se basa la solución: perspectivas y valores de la comunidad, conocimiento tradicional y cultural, y experiencia local.
+ingdesc_further	Evaluaciones adicionales que van más allá de la evaluación SESAM predeterminada.
+ingdesc_sustainability	Cómo cuida la solución el medio ambiente: uso circular de los recursos, custodia del suelo, el agua y la biodiversidad, resiliencia climática, soluciones basadas en la naturaleza e infraestructuras sostenibles.
+inconsistent_comparisons_notice	Algunas comparaciones de esta dimensión se contradicen entre sí, así que interpreta estos pesos con cautela.

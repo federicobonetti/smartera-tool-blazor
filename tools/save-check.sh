@@ -3,7 +3,7 @@
 # Usage: tools/save-check.sh [output folder]. The saves are only read; copies go to the output folder.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-assets="$root/../Hexagons/Assets/StreamingAssets"
+assets="$root/unity-assets/StreamingAssets"
 out="${1:-$(mktemp -d)}"
 chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 port="${PORT:-5198}"

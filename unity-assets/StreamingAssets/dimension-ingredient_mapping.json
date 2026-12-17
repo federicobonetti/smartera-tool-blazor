@@ -1,0 +1,128 @@
+{
+  "mobilityAndTransport": {
+    "mustHave": [
+      "legal",
+      "data",
+      "people",
+      "equipment",
+      "knowledge"
+    ],
+    "niceToHave": [
+      "further",
+      "communication",
+      "digital",
+      "political",
+      "economic",
+      "sustainability"
+    ],
+    "ifNeeded": [
+      "hardware",
+      "incentives"
+    ]
+  },
+  "governanceAndPolicies": {
+    "mustHave": [
+      "legal",
+      "data",
+      "people",
+      "political",
+      "knowledge"
+    ],
+    "niceToHave": [
+      "communication",
+      "economic"
+    ],
+    "ifNeeded": [
+      "further",
+      "hardware",
+      "equipment",
+      "digital",
+      "incentives",
+      "sustainability"
+    ]
+  },
+  "enablingFactors": {
+    "mustHave": [
+      "legal",
+      "data",
+      "people",
+      "equipment",
+      "political",
+      "knowledge"
+    ],
+    "niceToHave": [
+      "further",
+      "communication",
+      "hardware",
+      "digital",
+      "incentives"
+    ],
+    "ifNeeded": [
+      "economic",
+      "sustainability"
+    ]
+  },
+  "economy": {
+    "mustHave": [
+      "legal",
+      "data",
+      "people",
+      "knowledge"
+    ],
+    "niceToHave": [
+      "further",
+      "communication",
+      "hardware",
+      "equipment",
+      "political",
+      "incentives",
+      "economic",
+      "sustainability"
+    ],
+    "ifNeeded": [
+      "digital"
+    ]
+  },
+  "environmentAndSdg": {
+    "mustHave": [
+      "legal",
+      "data",
+      "people",
+      "knowledge",
+      "sustainability"
+    ],
+    "niceToHave": [
+      "communication",
+      "digital",
+      "political",
+      "economic"
+    ],
+    "ifNeeded": [
+      "further",
+      "hardware",
+      "equipment",
+      "incentives"
+    ]
+  },
+  "services": {
+    "mustHave": [
+      "legal",
+      "data",
+      "people",
+      "knowledge"
+    ],
+    "niceToHave": [
+      "further",
+      "communication",
+      "hardware",
+      "equipment",
+      "digital",
+      "political",
+      "incentives"
+    ],
+    "ifNeeded": [
+      "economic",
+      "sustainability"
+    ]
+  }
+}

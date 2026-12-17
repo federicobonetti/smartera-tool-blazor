@@ -1,0 +1,238 @@
+Identifier	Translated text
+language_short	fi
+language_full	Suomi
+ing_communication	Viestintä ja Koulutus
+ing_data	Data
+ing_digital	Digitaaliset sovellukset
+ing_economic	Taloudelliset mahdollistajat
+ing_equipment	Laitteet ja Fyysinen infrastruktuuri
+ing_hardware	Laitteisto ja Digitaalinen infrastruktuuri
+ing_incentives	Tehosteet
+ing_knowledge	Tieto
+ing_legal	Oikeudelliset näkökohdat
+ing_people	Ihmiset
+ing_political	Poliittiset mahdollistajat
+ing_smartness	Älykkyyden arviointi
+ing_further	Lisäarvioinnit
+ing_sustainability	Ympäristön kestävyys
+insert_name	syötä nimi
+confirm	vahvista
+session	istunto
+sessions	istunnot
+work_sessions	työistunnot
+end-close_session	päätä istunto
+days_ago	päivää sitten
+enter_text	syötä teksti
+enter_text_48	syötä teksti (enintään 48 merkkiä)
+pilot	pilotti
+pilots	pilotit
+project	projekti
+projects	projektit
+start_date	aloituspäivä
+end_date	päättymispäivä
+duration	kesto
+settings	asetukset
+instance	ainesosa
+instances	ainesosat
+bad_health	huono tila
+medium_health	kohtalainen tila
+good_health	hyvä tila
+warning_active_session	Aktiivinen istunto on avoinna. Haluatko sulkea sen?
+warning	varoitus
+error	virhe
+yes	kyllä
+no	ei
+active_session_not_found	Aktiivista istuntoa ei löytynyt. Sinun täytyy luoda ja aktivoida sellainen.
+ok	Ok
+reopen	Avaa uudelleen
+title	Otsikko
+description	Kuvaus
+missing_login_data	Anna sekä käyttäjänimi että salasana.
+incorrect_login_data	Väärät kirjautumistiedot.
+login	Kirjaudu
+logout	Kirjaudu ulos
+download_data	Lataa alas
+upload_data	Lataa ylös
+guest	vieras
+instance_instructions	Tämä on instanssinäkymä. Luo uusi instanssi napsauttamalla oikean alakulman painiketta.
+project_instructions	Tämä on projektinäkymä. Luo uusi projekti napsauttamalla oikean alakulman painiketta.
+session_instructions	Tämä on istunnonäkymä. Luo uusi istunto napsauttamalla oikean alakulman painiketta.
+insert_project_name	Lisää projektin nimi
+insert_session_name	Lisää istunnon nimi
+insert_instance_name	Lisää ainesosan nimi
+add_sip	Lisää projekti
+add_instance	Lisää ainesosa
+add_session	Lisää istunto
+recenter	Keskitä uudelleen
+username	Käyttäjänimi
+password	Salasana
+pilot_login	Kirjautuminen (Pilottihankkeet)
+generic_login	Yleinen kirjautuminen
+warning_delete	Haluatko todella jatkaa poistamista? Kaikki siihen liittyvät tiedot menetetään.
+delete	Poista
+edit	Muokkaa
+insert_user_name	Syötä käyttäjänimi
+change_name	Vaihda käyttäjänimi
+accept	Hyväksyn
+reject	En hyväksy
+quit	Poistu
+deactivate	Poista käytöstä
+activate	Aktivoi
+sip	SIP
+sips	SIP:t
+sip_full	Smart Innovation Package
+sips_full	Smart Innovation Packages
+board	Hallitus
+aggregated_view	ainesosat
+sort_instances	Järjestä
+select_sip	Sinun täytyy ensin valita SIP.
+people_involved	Osallistuneet henkilöt
+template	Malli
+missions	Tehtävät
+no_description	Ei kuvausta
+insert_session_details	Lisää istunnon tiedot
+stakeholders	Sidosryhmät
+add_stakeholder	Lisää sidosryhmä
+no_stakeholders_defined	Sidosryhmiä ei löytynyt
+edit_stakeholders	Muokkaa sidosryhmiä
+insert_stakeholder_type	Lisää sidosryhmän tyyppi
+next	Seuraava
+tutorial	Opastus
+welcome	Tervetuloa
+challenges_addressed	Haasteet käsitelty
+ingredients	ainesosat
+context	konteksti
+dimensions	mittaulottuvuudet
+insert_mission_info	Syötä tehtävän tiedot
+add_mission	Lisää tehtävä
+print	Tulosta
+create_sip	Luo SIP
+click_to_create_sip	Napsauta tästä luodaksesi uuden Smart Innovation Package.
+report	Raportti
+my_missions	Omat tehtävät
+custom_missions	Räätälöidyt tehtävät
+completed_missions	Suoritettu
+to_do_missions	Tehtävä
+info	Tiedot
+link_copied	Linkki kopioitu
+generate_link	Luo linkki
+share_project	Jaa projekti
+save	Tallenna
+mission_progress_info	Kesken
+current_sips	Nykyiset SIP:t
+completed_sips	Valmiit SIP:t
+people_with_access	Henkilöt, joilla on pääsy
+share	Jaa
+block_access	Estä
+add	Lisää
+register	Rekisteröidy
+see_invite_code	Näytä kutsukoodi
+insert_instance_description	Syötä ainesosan kuvaus
+insert_title	Syötä otsikko
+insert_description	Syötä kuvaus
+warning_delete_codesigner	Oletko varma, että haluat estää tämän osallistujan? Toimintoa ei voi perua.
+add_image	Lisää kuva
+enter_title	Syötä otsikko
+enter_description	Syötä kuvaus
+warning_sip_publication	Haluatko varmasti julkaista SIP:n nykyisessä muodossaan?
+select_sip_image	Valitse kuva SIP:lle.
+publish	Julkaise
+insert_invite_code	Syötä kutsukoodi
+join	Liity
+click_here_to_join	Napsauta tästä liittyäksesi olemassa olevaan Smart Innovation Package -pakettiin
+d_enabling_factors	Mahdollistavat tekijät
+d_mobility_transport	Liikkuvuus ja liikenne
+d_economy_factor	Talous
+d_smart_governance	Älykäs hallinto ja politiikka
+d_services_general	Yleishyödylliset palvelut
+d_environmental_climate	Ympäristö ja ympäristöön sekä ilmastoon liittyvät SDG-tavoitteet
+previous	Edellinen
+section	Osio
+out_of	/
+pairwise_instructions	Valitse kunkin indikaattoriparin kohdalla alla olevan asteikon avulla, kumpi on tärkeämpi.
+equal_importance	Yhtä tärkeä
+moderately_important	Kohtalaisen tärkeä
+significantly_more_important	Merkittävästi tärkeämpi
+emotion_map	Tunnekartta
+emotion_map_instructions	Käytä tätä osiota tallentaaksesi, miten ihmiset kokevat eri paikat, palvelut tai alueet yhteisössäsi.
+sesam_dimension	SESAM-ulottuvuus
+place/area	Paikka/alue
+please_fill_all_fields	Ole hyvä ja täytä kaikki kentät.
+emotion	Tunne
+notes	Muistiinpanot
+dimension	Ulottuvuus
+stakeholder_governmental	Valtion ja hallinnon julkiset elimet
+stakeholder_local	Paikallisyhteisöt, kansalaisjärjestöt (NGOt) ja paikallisyhdistykset
+stakeholder_academic	Akateemiset ja tutkimuslaitokset
+stakeholder_private	Yksityinen sektori ja yrittäjät
+stakeholder_innovation	Innovaatiovälittäjät ja -fasilitaattorit
+stakeholder_experts	Asiantuntijat ja ammattilaiset
+qual_quant_survey	Laadullinen ja määrällinen kysely
+sesam_assessment_report	Lopullinen arviointiraportti
+sesam_report_description	Laadulliset ja määrälliset tulokset on tiivistetty tähän.
+questions_average	Kysymysten keskiarvo
+metrics_average	Seurannan prioriteetti (korkeampi = tärkeämpi seurata)
+overall_average	Kokonaiskeskiarvo
+dimension_avg_explanation	(Mitä korkeampi, sitä vähemmän kiireellinen toimenpide on).
+unauthorized	Luvaton
+n_mission_completed	Tehtävä suoritettu!
+n_badge_earned	Uusi merkki: {0}!
+g_create_new_session	Aktiivista istuntoa ei löytynyt. Luo tai aktivoi istunto.
+all_ingredients	Kaikki ainesosat
+revoke	Kumoa
+warning_sip_revoke	Oletko varma, että haluat kumota julkisen pääsyn ja avata SIP:n uudelleen?
+suggested_ingredient_categories	Ehdotetut ainesosaluokat
+note	Muistiinpano
+qualitative_assessment_scores	Laadullisen arvioinnin pisteet
+not_found	Ei löytynyt
+quantitative_assessment_scores	Määrällisen arvioinnin pisteet
+final_report	Loppuraportti
+emotion_mapping	Tunnekartta
+Completed	Suoritettu
+active	Aktiivinen
+delete_session_check	Haluatko todella poistaa tämän istunnon?
+upload	Lataa ylös
+wrong_invite_code	Virheellinen kutsukoodi.
+partial_results_notice	Nämä tulokset perustuvat osittaisiin tietoihin: joihinkin kysymyksiin, mittareihin tai vertailuihin ei vastattu. Kaikkien osioiden täyttämistä suositellaan.
+not_answered	Ei vastattu
+must_have	Välttämätön
+nice_to_have	Suositeltava
+if_needed	Tarvittaessa
+not_suggested	Ei ehdotettu
+access	Pääsy
+missions_view	Tehtävät
+timeline_view	Aikajana
+timeline	Aikajana
+sesam	SESAM
+aggregated	Kooste
+aggregated_instructions	Tämä on koostenäkymä kaikista ainesosien instansseista. Sinun täytyy luoda uusia ainesosainstansseja, ennen kuin näet ne ryhmiteltyinä täällä.
+available_stakeholders	Käytettävissä olevat sidosryhmät
+join_sip	Liity SIP:iin
+click_to_join_sip	Napsauta tästä liittyäksesi olemassa olevaan Smart Innovation Packageen kutsukoodilla.
+timer	Päivää viimeisestä toiminnasta
+sip_report	SIP-raportti
+country	Maa
+region	Alue
+place	Paikka
+population_affected	Kohdeväestö
+weights_note	Kunkin ulottuvuuden painot ovat yhteensä 100%, joten ulottuvuuksilla, joissa on enemmän indikaattoreita, on lyhyemmät palkit. Vertaa kutakin palkkia sen viivaan, joka merkitsee ulottuvuuden keskiarvoa.
+dimension_average	{0} indikaattoria, keskiarvo {1}%
+warning_revoke_delete	Hylkäsit tietosuojaehdot. Haluatko poistaa omistamasi SIP:t palvelimelta? Osallistujat menettävät pääsyn niihin, eikä toimintoa voi perua. Jos säilytät ne, palvelimelle ei tallenneta mitään uutta.
+emotion_map_report_description	Miten osallistujat kokevat yhteisön paikat, ulottuvuuksittain ryhmiteltynä.
+splash_1	Tervetuloa Smartera Co-design Tooliin – yhteistyöalustalle, joka auttaa maaseutuyhteisöjä luomaan yhdessä kestäviä ja kriisinkestäviä ratkaisuja nopeasti muuttuvassa maailmassa.
+splash_2	Työkalu tukee Smart Innovation Packagesien (SIP) kehittämistä yhdistämällä erilaisia näkemyksiä, paikallista tietoa ja tulevaisuuteen suuntautuvia strategioita. Keskeisenä osallistujana teet yhteistyötä sidosryhmien kanssa suunnitellaksesi mukautuvia ratkaisuja, jotka vastaavat maaseudun haasteisiin ja ennakoivat globaaleja muutoksia ilmastonkestävyydestä digitaaliseen murrokseen.
+splash_3	Osallistumistasi ohjaavat edistymisen mittarit, henkilökohtaiset koontinäkymät ja kohdennetut tehtävät, jotka varmistavat jäsennellyt ja vaikuttavat panokset. Reaaliaikaisen palautteen ja tunnustuksen avulla näet, miten ideasi muuttuvat konkreettisiksi tuloksiksi, jotka vahvistavat maaseutuympäristöjä pitkäjänteisen kestävyyden hyväksi.
+ingdesc_people	Innovaatioon osallistuvat toimijat: julkiset toimijat, paikallisyhteisöt, yhdistykset, tutkimuslaitokset, yritykset, fasilitaattorit ja asiantuntijat.
+ingdesc_incentives	Mikä motivoi ihmisiä osallistumaan: konkreettiset ja sosiaaliset hyödyt, henkilökohtainen tyytyväisyys, tulevat mahdollisuudet ja pelilliset haasteet.
+ingdesc_equipment	Fyysiset infrastruktuurit ja laitteet, joihin ratkaisu perustuu, kuten liikkuminen, vesi ja energia, maatalous, hätätilanteiden hallinta ja yhteiset tilat.
+ingdesc_economic	Taloudelliset edellytykset, jotka tekevät ratkaisusta toteuttamiskelpoisen: rahoitus, maaseudun markkinoiden tuntemus ja kestävät liiketoimintamallit.
+ingdesc_political	Ratkaisun tarvitsema poliittinen tuki ja hallinta: vaikuttamistyö, monitasoinen hallinta, valmiuksien kehittäminen ja politiikan arviointi.
+ingdesc_data	Data, jota ratkaisu kerää tai käyttää: sosioekonomisesta ja yhteyksiä koskevasta datasta ympäristö-, maatalous-, luonnonvaraiseen eläimistöön liittyvään, terveys- ja yhteisödataan.
+ingdesc_communication	Miten ratkaisusta viestitään ja miten sitä opitaan: tiedotuskampanjat, tapaamiset, tuloksista tiedottaminen, koulutus ja paikallisten tuotteiden markkinointi.
+ingdesc_digital	Digitaaliset sovellukset, joilla ratkaisu toteutetaan, kuten koontinäkymät, data-alustat, digitaaliset kaksoset, osallistavat ja kansalaistieteen työkalut, verkko-oppiminen ja sähköiset palvelut.
+ingdesc_hardware	Ratkaisun taustalla olevat digitaaliset laitteet ja verkot, kuten viestintäinfrastruktuuri, IoT-anturit, droonit ja satelliittikaukokartoitus.
+ingdesc_legal	Huomioon otettavat oikeudelliset näkökohdat: sääntelyn noudattaminen, tietosuoja ja tekoälyä koskevat säännöt, sopimukset, immateriaalioikeudet, julkisen ja yksityisen sektorin kumppanuudet sekä vakuutukset.
+ingdesc_knowledge	Tieto, jolle ratkaisu rakentuu: yhteisön näkökulmat ja arvot, perinteinen ja kulttuurinen tieto sekä paikallinen asiantuntemus.
+ingdesc_further	Lisäarvioinnit, jotka menevät SESAM-perusarviointia pidemmälle.
+ingdesc_sustainability	Miten ratkaisu huolehtii ympäristöstä: luonnonvarojen kiertävä käyttö, maan, veden ja luonnon monimuotoisuuden vaaliminen, ilmastonkestävyys, luontopohjaiset ratkaisut ja kestävät infrastruktuurit.
+inconsistent_comparisons_notice	Jotkin tämän ulottuvuuden vertailut ovat ristiriidassa keskenään, joten tulkitse näitä painoja varoen.

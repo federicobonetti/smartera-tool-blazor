@@ -1,0 +1,148 @@
+{
+  "translations": [
+    {
+      "key": "IND_01_1",
+      "value": "Nivel de conectividad digital"
+    },
+    {
+      "key": "IND_02_1",
+      "value": "Potencial de capacidad computacional"
+    },
+    {
+      "key": "IND_03_1",
+      "value": "Accesibilidad económica de los servicios de Internet"
+    },
+    {
+      "key": "IND_04_1",
+      "value": "Competencia técnica de la población rural"
+    },
+    {
+      "key": "IND_05_1",
+      "value": "Nivel de conectividad analógica"
+    },
+    {
+      "key": "IND_06_2",
+      "value": "Accesibilidad y disponibilidad de los servicios de transporte público"
+    },
+    {
+      "key": "IND_07_2",
+      "value": "Nivel de digitalización en los sistemas e infraestructuras de transporte público"
+    },
+    {
+      "key": "IND_08_2",
+      "value": "Cambio modal de transporte"
+    },
+    {
+      "key": "IND_09_2",
+      "value": "Vehículos propulsados por combustibles de bajas emisiones"
+    },
+    {
+      "key": "IND_10_2",
+      "value": "Integración de soluciones TIC inteligentes en los vehículos"
+    },
+    {
+      "key": "IND_11_2",
+      "value": "Adopción de normativas y planes de movilidad"
+    },
+    {
+      "key": "IND_12_3",
+      "value": "Existencia de estrategias, reglas y normativas para promover las competencias digitales (TIC)"
+    },
+    {
+      "key": "IND_13_3",
+      "value": "Nivel de disponibilidad y accesibilidad de la información y los datos"
+    },
+    {
+      "key": "IND_14_3",
+      "value": "Nivel de accesibilidad a los servicios en línea"
+    },
+    {
+      "key": "IND_15_3",
+      "value": "Nivel de inversión en iniciativas de transición inteligente"
+    },
+    {
+      "key": "IND_16_3",
+      "value": "Nivel de implicación y participación de la sociedad civil en los procesos políticos"
+    },
+    {
+      "key": "IND_17_3",
+      "value": "Nivel de interseccionalidad en las prácticas de gobernanza rural"
+    },
+    {
+      "key": "IND_18_4",
+      "value": "Estado de las tecnologías de agricultura de precisión"
+    },
+    {
+      "key": "IND_19_4",
+      "value": "Nivel de digitalización y automatización en los sistemas agrícolas"
+    },
+    {
+      "key": "IND_20_4",
+      "value": "Presencia de prácticas agrícolas circulares"
+    },
+    {
+      "key": "IND_21_4",
+      "value": "Nivel de inversión en agricultura innovadora"
+    },
+    {
+      "key": "IND_22_4",
+      "value": "Nivel de descentralización en la producción de electricidad"
+    },
+    {
+      "key": "IND_23_4",
+      "value": "Adopción de soluciones energéticas circulares"
+    },
+    {
+      "key": "IND_24_4",
+      "value": "Nivel de digitalización en el sector energético"
+    },
+    {
+      "key": "IND_25_4",
+      "value": "Capacidad de almacenamiento de energía"
+    },
+    {
+      "key": "IND_26_4",
+      "value": "Nivel de competencias técnicas TIC en la fuerza laboral"
+    },
+    {
+      "key": "IND_27_4",
+      "value": "Accesibilidad de las iniciativas culturales y recreativas"
+    },
+    {
+      "key": "IND_28_4",
+      "value": "Inversión económica en los sectores TIC"
+    },
+    {
+      "key": "IND_29_5",
+      "value": "Nivel de digitalización de los sistemas sanitarios"
+    },
+    {
+      "key": "IND_30_5",
+      "value": "Nivel de digitalización en las escuelas rurales"
+    },
+    {
+      "key": "IND_31_5",
+      "value": "Nivel de accesibilidad digital en los servicios de interés general"
+    },
+    {
+      "key": "IND_32_6",
+      "value": "Grado de digitalización en los sistemas de monitoreo"
+    },
+    {
+      "key": "IND_33_6",
+      "value": "Grado de implementación de la gestión integrada de recursos hídricos"
+    },
+    {
+      "key": "IND_34_6",
+      "value": "Nivel de sistemas de reducción de riesgos implementados"
+    },
+    {
+      "key": "IND_35_6",
+      "value": "Estado de la gestión inteligente de residuos y reciclaje"
+    },
+    {
+      "key": "IND_36_6",
+      "value": "Estado de la gestión inteligente de recursos hídricos"
+    }
+  ]
+}

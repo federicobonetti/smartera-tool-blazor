@@ -1,0 +1,9 @@
+Identifier	Translated title	Translated description	Completion mode	Completion type	Completion threshold	Activation type	Activation threshold	Image key
+b_ingredients_created	Ingredient creator	Create 50 ingredient instances.	Creation	Instance	50	None	0	badge_ingredients.png
+b_categories_explored	Bigger picture	Explore all 13 ingredient categories.	View	Ingredient	13	None	0	badge_categories.png
+b_all_missions_completed	Hero	Complete all missions.	Any	Mission	6	None	0	badge_hero.png
+b_all_categories_created	Full spectrum	Create at least one ingredient in every category.	Creation	Category	13	None	0	badge_all_categories.png
+b_ten_missions_completed	Superhero	Complete 10 missions, predefined or custom.	Any	AnyMission	10	None	0	badge_superhero.png
+b_first_ingredient	First step	Create your first ingredient instance.	Creation	Instance	1	None	0	badge_first.png
+b_ten_ingredients	Getting started	Create 10 ingredient instances.	Creation	Instance	10	None	0	badge_ten.png
+b_stakeholders_included	Inclusive	Include 6 stakeholders in the SIP.	Creation	StakeholderCount	6	None	0	badge_stakeholder.png

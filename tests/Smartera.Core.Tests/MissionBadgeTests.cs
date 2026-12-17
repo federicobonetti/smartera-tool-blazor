@@ -283,10 +283,10 @@ public class MissionBadgeTests
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder != null; folder = folder.Parent)
         {
-            string path = Path.Combine(folder.FullName, "Hexagons", "Assets", "StreamingAssets");
+            string path = Path.Combine(folder.FullName, "unity-assets", "StreamingAssets");
             if (Directory.Exists(path)) return path;
         }
-        throw new DirectoryNotFoundException("The Unity project was not found next to SmarteraBlazor.");
+        throw new DirectoryNotFoundException("unity-assets was not found (run tools/sync-unity-assets.sh).");
     }
 
     // FIX-19: custom missions can be ticked and deleted by co-designers and above; adding needs the same.

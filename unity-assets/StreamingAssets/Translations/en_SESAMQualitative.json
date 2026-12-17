@@ -1,0 +1,301 @@
+{
+  "questionnaire_metadata": {
+    "title": "SESAM Qualitative Questionnaire",
+    "project": "SMART ERA",
+    "description": "The Smart Era Smartness Assessment Method (SESAM) is a reference model designed to offer a comprehensive qualitative and quantitative analysis of the factors contributing to the smart development of rural communities and villages across Europe.",
+    "dimensions": [
+      "Enabling Factors",
+      "Mobility",
+      "Economy",
+      "Governance and Policies",
+      "Services of general interest",
+      "Environment and climate-related SDGs"
+    ],
+    "instructions": {
+      "participation": "Collective participation by community members is encouraged to ensure a well-rounded and comprehensive perspective.",
+      "rating_scale": "A five-level scale ranging from the lowest value to the highest value.",
+      "qualitative_input": "Participants are encouraged to provide written responses (explanations) to share experiences and local perspectives."
+    }
+  },
+  "general_information": {
+    "village_details": {
+      "name": "",
+      "region": "",
+      "country": ""
+    },
+    "participant_details": {
+      "stakeholders_count": 0,
+      "institutions_involved": [],
+      "fields_of_work": "Based on ESCO Classification of Occupations"
+    }
+  },
+  "sections": [
+    {
+      "section_id": 1,
+      "title": "Enabling Factors",
+      "description": "Refers to physical hardware, software, and the digital literacy needed to use information society technologies (IST).",
+        "questions": [
+            {
+                "id": "EF_Q1",
+                "text": "1. How would you assess the availability and quality of mobile internet connectivity in your rural community (free Wi-Fi, mobile coverage, 'blank spots')?",
+                "options": [ "Very poor", "Poor", "Acceptable", "Good", "Very good" ]
+            },
+            {
+                "id": "EF_Q2",
+                "text": "2. How would you assess the availability and quality of fixed internet (e.g., broadband, fiber) in your rural community (speed, reliability, accessibility)?",
+                "options": [ "Very poor", "Poor", "Acceptable", "Good", "Very good" ]
+            },
+            {
+                "id": "EF_Q3",
+                "text": "3. How would you consider the cost of communication services in your community, considering effectiveness and efficiency?",
+                "options": [ "Very low", "Low", "Moderate", "High", "Very high" ]
+            },
+            {
+                "id": "EF_Q4",
+                "text": "4. How would you describe your community's ability to access, understand, and effectively use digital information and content?",
+                "options": [ "Very low", "Low", "Moderate", "High", "Very high" ]
+            },
+            {
+                "id": "EF_Q5",
+                "text": "5. How frequently does your community participate in political or social discussions online?",
+                "options": [ "Never", "Seldom", "Sometimes", "Often", "Almost always" ]
+            },
+            {
+                "id": "EF_Q6",
+                "text": "6. How familiar is your community with tools for creating digital content (text, images, video, audio) for daily use?",
+                "options": [ "Unfamiliar", "Slightly familiar", "Moderately familiar", "Very familiar", "Expert" ]
+            }
+        ],
+      "monitor_question": "7. Which Enabling Factors metrics are the most important for you to monitor? Rate from 1 (low importance) to 5 (high importance).",
+      "metrics_to_monitor": [
+        "Access to high-speed internet",
+        "Availability of public Wi-Fi hotspots",
+        "Digital literacy levels among the population",
+        "Access to digital training programs",
+        "Usage rates of digital services",
+        "Availability of digital devices",
+        "Community engagement in digital initiatives",
+        "Infrastructure for digital entrepreneurship"
+      ]
+    },
+    {
+        "section_id": 2,
+        "title": "Mobility and Transport",
+        "description": "Evaluates the ability of people and goods to move, the quality of transport options, and the role of digitalization.",
+        "questions": [
+            {
+                "id": "MT_Q1",
+                "text": "1. How would you assess the current state of transport infrastructure (roads, railways, bus stops, cycle lanes)?",
+                "options": [ "Very poor", "Poor", "Acceptable", "Good", "Very good" ]
+            },
+            {
+                "id": "MT_Q2",
+                "text": "2. Do you believe public transport services in your area are efficient and well-organized?",
+                "options": [ "Strongly Disagree", "Disagree", "Undecided", "Agree", "Strongly Agree" ]
+            },
+            {
+                "id": "MT_Q3",
+                "text": "3. How would you assess the condition and upkeep of public transportation means (trains, buses, car/bike-sharing)?",
+                "options": [ "Very poor", "Poor", "Acceptable", "Good", "Very good" ]
+            },
+            {
+                "id": "MT_Q4",
+                "text": "4. How frequently do you think your community relies on private means of transportation for daily commute or errands?",
+                "options": [ "Never", "Rarely", "Sometimes", "Very Often", "Always" ]
+            }
+        ],
+        "monitor_question": "5. Which Mobility and Transport metrics are the most important for you to monitor? Rate from 1 (low importance) to 5 (high importance).",
+        "metrics_to_monitor": [
+            "Public transport usage",
+            "Electric vehicle adoption",
+            "Traffic congestion levels",
+            "Cycling and walking infrastructure",
+            "Average commute times",
+            "Car-sharing and ride-hailing service usage",
+            "Pedestrian walkability",
+            "Environmental impact",
+            "Cost-efficiency for citizens",
+            "Convenience and accessibility",
+            "Car ownership rates",
+            "Bike-sharing program usage",
+            "Growth in electric vehicle use",
+            "Traffic density across tourist seasons"
+        ]
+    },
+    {
+        "section_id": 3,
+        "title": "Economy",
+        "description": "Reflects on primary (agriculture), secondary (energy), and tertiary (tourism, ICT, business) sectors.",
+        "questions": [
+            {
+                "id": "EC_Q1",
+                "text": "1. How important are agriculture, forestry, fishing, aquaculture, mining, and quarrying activities in your community?",
+                "options": [ "Not Important", "Slightly Important", "Moderately Important", "Important", "Very important" ]
+            },
+            {
+                "id": "EC_Q2",
+                "text": "2. How common is it in your community to produce renewable energy through small-scale systems?",
+                "options": [ "Very uncommon", "Somewhat uncommon", "Moderately common", "Common", "Very common" ]
+            },
+            {
+                "id": "EC_Q3",
+                "text": "3. Does your community or household use energy storage systems (like batteries or thermal storage) to store excess energy?",
+                "options": [ "Not used or needed", "Rarely used and optional", "Moderately used and helpful", "Often used and beneficial", "Widely used and essential" ]
+            },
+            {
+                "id": "EC_Q4",
+                "text": "4. Reflect on the economic impact tourism has on your community.",
+                "options": [ "Insignificant or non-existent", "Limited and supplementary", "Moderate and beneficial", "Important and growing", "Significant and transformative" ]
+            },
+            {
+                "id": "EC_Q5",
+                "text": "5. How would you assess the growth of the ICT sector (software development, digital services, tech startups) over the past decade?",
+                "options": [ "Very slow growth", "Slow growth", "Moderate growth", "Significant growth", "Rapid growth" ]
+            },
+            {
+                "id": "EC_Q6",
+                "text": "6. How would you assess the difficulty in obtaining financial support (grants, loans) linked to digital transformation?",
+                "options": [ "Very easy", "Easy", "Moderate", "Difficult", "Very difficult" ]
+            }
+        ],
+        "monitor_question": "7. Which Economy metrics are the most important for you to monitor? Rate from 1 (low importance) to 5 (high importance).",
+        "metrics_to_monitor": [
+            "Crop yield data",
+            "Soil quality and fertility levels",
+            "Weather and climate conditions",
+            "Pest and disease outbreaks",
+            "Market prices for agricultural products",
+            "Water availability and usage",
+            "Production volumes of local agri-food products",
+            "Visitor numbers and trends",
+            "Revenue generated from tourism",
+            "Sustainable tourism initiatives",
+            "Tourist satisfaction surveys",
+            "Impact of tourism on local resources",
+            "Renewable energy usage"
+        ]
+    },
+    {
+        "section_id": 4,
+        "title": "Governance and Policy",
+        "description": "Assesses the digital maturity of governance, policy coordination, and institutional support.",
+        "questions": [
+            {
+                "id": "GP_Q1",
+                "text": "1. Which kind of support do public institutions (schools, libraries, etc.) provide to aid digital initiatives in your community?",
+                "options": [ "Very little support", "Limited support", "Moderate support", "Significant support", "Full support" ]
+            },
+            {
+                "id": "GP_Q2",
+                "text": "2. What role do local government leaders play in promoting digital transformation (allocating funding, advocacy)?",
+                "options": [ "No role", "Minimal role", "Moderate role", "Active role", "Leading role" ]
+            },
+            {
+                "id": "GP_Q3",
+                "text": "3. What role do civil society organizations (CSOs) play in supporting digital initiatives (digital literacy, technology access)?",
+                "options": [ "No role", "Minimal role", "Moderate role", "Active role", "Leading role" ]
+            },
+            {
+                "id": "GP_Q4",
+                "text": "4. Are digital policies consistent and aligned across various governance siloes (education, health, transport)?",
+                "options": [ "Not integrated at all", "Slightly integrated", "Moderately integrated", "Well integrated", "Fully integrated" ]
+            }
+        ],
+        "monitor_question": "5. Which Governance and Policy metrics are the most important for you to monitor? Rate from 1 (low importance) to 5 (high importance).",
+        "metrics_to_monitor": [
+            "Public spending and budget allocation",
+            "E-governance services usage",
+            "Citizen participation in decision-making processes",
+            "Public satisfaction with local government services",
+            "Legislation and policy changes that impact the region"
+        ]
+    },
+    {
+        "section_id": 5,
+        "title": "Services of General Interest",
+        "description": "Universal access to essential services like healthcare, education, and utilities.",
+        "questions": [
+            {
+                "id": "SGI_Q1",
+                "text": "1. How do you believe the healthcare system is functioning in your community?",
+                "options": [ "Very poor functions", "Poor functions", "Acceptable functions", "Good functions", "Very good functions" ]
+            },
+            {
+                "id": "SGI_Q2",
+                "text": "2. Do you believe that improved access to telemedicine or online healthcare services could significantly benefit your community?",
+                "options": [ "Strongly Disagree", "Disagree", "Undecided", "Agree", "Strongly Agree" ]
+            },
+            {
+                "id": "SGI_Q3",
+                "text": "3. How do you believe the education system is functioning in your community?",
+                "options": [ "Very poor functions", "Poor functions", "Acceptable functions", "Good functions", "Very good functions" ]
+            },
+            {
+                "id": "SGI_Q4",
+                "text": "4. Do you believe that improved access to online education platforms or digital learning resources could significantly benefit your community?",
+                "options": [ "Strongly Disagree", "Disagree", "Undecided", "Agree", "Strongly Agree" ]
+            },
+            {
+                "id": "SGI_Q5",
+                "text": "5. How do you believe the general service system (postal, banking, local gov) is functioning in your community?",
+                "options": [ "Very poor functions", "Poor functions", "Acceptable functions", "Good functions", "Very good functions" ]
+            },
+            {
+                "id": "SGI_Q6",
+                "text": "6. Do you believe that improved access to online resources and digital services could significantly benefit your community?",
+                "options": [ "Strongly Disagree", "Disagree", "Undecided", "Agree", "Strongly Agree" ]
+            }
+        ],
+        "monitor_question": "7. Which Services of General Interest metrics are the most important for you to monitor? Rate from 1 (low importance) to 5 (high importance).",
+        "metrics_to_monitor": [
+            "Housing affordability and availability",
+            "Access to healthcare services",
+            "Quality of education and schools",
+            "Crime rates and safety data",
+            "Cultural and recreational opportunities",
+            "Cost of living (rents, groceries, utilities)"
+        ]
+    },
+    {
+        "section_id": 6,
+        "title": "Environment and climate-related SDGs",
+        "description": "Focuses on environmental sustainability, natural resource protection, and climate risk mitigation.",
+        "questions": [
+            {
+                "id": "ENV_Q1",
+                "text": "1. To what extent does your community actively contribute to the protection and sustainable management of local natural resources?",
+                "options": [ "Not at all", "A little", "Moderately", "Considerably", "Extensively" ]
+            },
+            {
+                "id": "ENV_Q2",
+                "text": "2. Do you believe your community is making sufficient efforts to tackle climate change risks (flooding, drought, heat stress)?",
+                "options": [ "Not at all", "A little", "Moderately", "Considerably", "Extensively" ]
+            },
+            {
+                "id": "ENV_Q3",
+                "text": "3. To what extent does your community actively contribute to the sustainable management of waste (recycling, zero-waste)?",
+                "options": [ "Not at all", "A little", "Moderately", "Considerably", "Extensively" ]
+            },
+            {
+                "id": "ENV_Q4",
+                "text": "4. How would you assess your community's progress in developing a resource-efficient, low-carbon economy?",
+                "options": [ "Very poor", "Poor", "Acceptable", "Good", "Very good" ]
+            }
+        ],
+        "monitor_question": "5. Which Environment and Climate-related SDGs metrics are the most important for you to monitor? Rate from 1 (low importance) to 5 (high importance).",
+        "metrics_to_monitor": [
+            "Air quality",
+            "Water quality and availability",
+            "Green spaces and biodiversity",
+            "Renewable energy production",
+            "Waste and recycling rates",
+            "Carbon emissions",
+            "Tracking climate change adaptation measures",
+            "Water conservation efforts",
+            "Biodiversity and wildlife protection",
+            "Green transportation (EVs, cycling)",
+            "Sustainable agricultural practices"
+        ]
+    }
+  ]
+}
