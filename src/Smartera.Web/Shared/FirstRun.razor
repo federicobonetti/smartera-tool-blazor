@@ -1,0 +1,215 @@
+@* Unity's first run (LoadingManager.Splash, SaveManager.AcceptCookies, TutorialManager.OpenTest): the privacy notice
+   until it has been answered, then the welcome pages once. The account menu opens the notice again with OpenPrivacy. *@
+@inject AuthState Auth
+@inject ApiClient Api
+@inject Dialogs Dialogs
+@inject AppState State
+@inject NavigationManager Navigation
+
+@if (step == Step.Privacy)
+{
+    <Dialog Title="@Localization.Get("web_privacy")" OnCancel="CancelPrivacy">
+        <ChildContent>
+            <div class="notice" tabindex="0" data-autofocus>@((MarkupString)Notice)</div>
+        </ChildContent>
+        <Actions>
+            <AppButton Class="reject" Style="AppButton.ButtonStyle.Light" OnClick="() => ChooseAsync(false)">@Localization.CapGet("reject")</AppButton>
+            <AppButton Class="accept" Style="AppButton.ButtonStyle.Theme" OnClick="() => ChooseAsync(true)">@Localization.CapGet("accept")</AppButton>
+        </Actions>
+    </Dialog>
+}
+else if (step == Step.Welcome)
+{
+    <Dialog @key="page" Title="@Localization.CapGet("welcome")" OnCancel="Finish">
+        <ChildContent><p class="welcome">@Localization.Get($"splash_{page + 1}")</p></ChildContent>
+        <Actions>
+            <AppButton Class="next" Style="AppButton.ButtonStyle.Theme" OnClick="Next" data-autofocus>@Localization.CapGet("next")</AppButton>
+        </Actions>
+    </Dialog>
+}
+
+@code {
+    private enum Step { None, Privacy, Welcome }
+
+    // Unity: the "splash" tutorial, three paragraphs.
+    private const string Splash = "splash";
+    private const int Pages = 3;
+
+    private Step step;
+    private int page;
+    // Opened from the menu, so it may be closed without an answer.
+    private bool reopened;
+
+    private static UserPreferences? Prefs => SaveManager.currentSession?.userPreferences;
+
+    protected override void OnInitialized()
+    {
+        if (Prefs is { privacyTermsViewed: false }) step = Step.Privacy;
+    }
+
+    public void OpenPrivacy()
+    {
+        reopened = true;
+        step = Step.Privacy;
+        StateHasChanged();
+    }
+
+    private void CancelPrivacy()
+    {
+        if (reopened) step = Step.None;
+    }
+
+    // Unity: the Yes/No buttons call SaveManager.AcceptCookies, then TutorialManager.OpenTest.
+    private async Task ChooseAsync(bool accepted)
+    {
+        UserPreferences? prefs = Prefs;
+        if (prefs == null) return;
+        prefs.privacyTermsAccepted = accepted;
+        prefs.privacyTermsViewed = true;
+        reopened = false;
+        OpenWelcome();
+
+        if (accepted || Auth.IsGuest)
+        {
+            SaveManager.Save();
+            return;
+        }
+        // Declined or revoked: the usual saving stops, so the server is told once that the terms are no longer accepted.
+        try
+        {
+            await Api.PostUserPrefs(prefs);
+            await OfferServerDataDeletionAsync();
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"Privacy choice not sent: {e.Message}");
+        }
+    }
+
+    private void OpenWelcome()
+    {
+        List<string> done = Prefs!.completedTutorials ??= [];
+        if (done.Contains(Splash))
+        {
+            step = Step.None;
+            return;
+        }
+        done.Add(Splash);
+        page = 0;
+        step = Step.Welcome;
+    }
+
+    // Unity: MultiDialog.Next; after the last page it closes and saves.
+    private void Next()
+    {
+        if (page < Pages - 1) page++;
+        else Finish();
+    }
+
+    private void Finish()
+    {
+        step = Step.None;
+        SaveManager.Save();
+    }
+
+    // Unity: SaveManager.OfferServerDataDeletion, if the user owns SIPs on the server.
+    private async Task OfferServerDataDeletionAsync()
+    {
+        List<SIP> owned = await Api.GetMySIPs() ?? [];
+        if (owned.Count == 0) return;
+        if (!await Dialogs.ConfirmAsync(Localization.Get("warning_revoke_delete"), Localization.CapGet("warning"))) return;
+
+        Save? session = SaveManager.currentSession;
+        bool openDeleted = false;
+        foreach (SIP serverSip in owned)
+        {
+            if (string.IsNullOrEmpty(serverSip?.id)) continue;
+            await Api.DeleteSIP(serverSip);
+            SIP? local = session?.GetSIP(serverSip.id);
+            if (local != null)
+            {
+                session!.RemoveSIP(local);
+                openDeleted |= local == State.Sip;
+                if (SaveManager.currentSIP == local) SaveManager.currentSIP = null;
+            }
+            session?.publishedSIPs?.RemoveAll(p => p != null && p.id == serverSip.id);
+        }
+        // Unity: SIPView.RefreshSIPs.
+        if (openDeleted) State.Show(null, null);
+        Navigation.NavigateTo("");
+    }
+
+    // Unity: the privacy frame's text, copied unchanged (English only in Unity too).
+    private const string Notice = """
+        <b>Privacy Policy & Data Processing Notice</b><br>
+        <b>SmartEra Digital Tool – Co-design Platform</b><br>
+        <i>(Last Updated: [Insert Date])</i><br>
+        <br>
+        <b>1. Introduction and Data Controller</b><br>
+        This notice describes how the <b>SmartEra Digital Tool</b> ("the Tool") handles personal data and uses storage technologies (such as Local Storage/Cookies) to enable co-design activities. The Tool is developed in Unity/WebGL within the scope of the European Project <b>SmartEra</b> (https://smartera-project.eu/).<br>
+        <br>
+        We are committed to respecting your privacy and protecting your personal data in accordance with the <b>General Data Protection Regulation (EU) 2016/679 (GDPR)</b>.<br>
+        <br>
+        <b>Data Controller:</b><br>
+        The entity responsible for the processing of your data is:<br>
+        • <b>[Insert Name of University/Organization leading the tech part]</b><br>
+        • Address: [Insert Address]<br>
+        • Contact email: [Insert Contact Email]<br>
+        • <i>(Optional)</i> Data Protection Officer (DPO): [Insert DPO Email]<br>
+        <br>
+        <b>2. What Data We Collect and Why</b><br>
+        We process data based on your <b>Consent</b> and our <b>Legitimate Interest</b> in conducting scientific research.<br>
+        <br>
+        <b>2.1. Login and Identification Data</b><br>
+        • <b>Data Collected:</b> We collect your email address via <b>Google OAuth 2.0</b>.<br>
+        • <b>Purpose:</b> To authenticate the user, manage unique sessions, and ensure authorized access to the Tool.<br>
+        • <b>Security:</b> We do not store your Google password. The OAuth process uses a secure token system; we only receive confirmation of your identity and your email address.<br>
+        <br>
+        <b>2.2. Interaction and Research Data (JSON Files)</b><br>
+        • <b>Data Collected:</b> Actions performed within the tool (e.g., creation of work sessions, selection of "ingredients," design choices).<br>
+        • <b>Purpose:</b> This data is essential for the <b>S/E Project's research goals</b>. It allows us to evaluate the efficacy of the co-design tool and analyze user interaction patterns.<br>
+        • <b>Processing:</b> Data is initially generated locally. <b>With your explicit consent</b>, this data (in JSON format) is transmitted to our secure servers for storage and analysis. If you do not grant consent, the data will not be sent.<br>
+        • <b>Result:</b> Results will be published in <b>aggregated and anonymized form</b> for project deliverables and scientific publications.<br>
+        <br>
+        <b>2.3. Preference Data (Local Storage)</b><br>
+        • <b>Data Collected:</b> Interface language, non-essential input configurations, and UI settings.<br>
+        • <b>Purpose:</b> To enhance user experience and remember your settings between sessions.<br>
+        <br>
+        <b>2.4. User-Uploaded Content</b><br>
+        • <b>Data Collected:</b> Images or text translations uploaded by you to enrich co-design materials.<br>
+        • <b>Warning:</b> Please <b>do not upload</b> images containing sensitive personal data (e.g., faces of identifiable people) or images with embedded location metadata (EXIF GPS) unless strictly necessary.<br>
+        <br>
+        <b>3. Cookies and Local Storage Technologies</b><br>
+        The Tool uses Unity <b>PlayerPrefs</b> and browser <b>Local Storage</b>, which legally function similarly to cookies.<br>
+        <br>
+        • <b>Technical / Strictly Necessary:</b> Used to maintain your login session (OAuth tokens) and ensure the app loads correctly. <b>Mandatory</b> for the app to function.<br>
+        • <b>Preference / Functional:</b> Used to save language settings and local configurations via PlayerPrefs. <b>Optional</b>.<br>
+        <br>
+        <i>We do not use third-party tracking cookies for advertising or commercial profiling.</i><br>
+        <br>
+        <b>4. Data Storage and Transfer</b><br>
+        • <b>Location:</b> Data is stored on secure servers located within the <b>European Union</b> (or in compliance with GDPR adequacy decisions).<br>
+        • <b>Retention Period:</b> Personal data (email) and interaction data are retained only for the duration of the S/E Project and its subsequent scientific auditing period (max <b>[Insert Years]</b> years after project end), after which they will be deleted or permanently anonymized.<br>
+        • <b>Third Parties:</b> We use Google solely as an authentication provider. We do not share your research data with Google or other third parties for their own use.<br>
+        <br>
+        <b>5. Security Measures</b><br>
+        We implement technical and organizational measures to protect your data, including:<br>
+        • Encryption of data in transit (HTTPS/SSL).<br>
+        • Access control restricted to authorized S/E Project research personnel only.<br>
+        • Pseudonymization of research data where possible.<br>
+        <br>
+        <b>6. User Rights (GDPR)</b><br>
+        Under the GDPR, you have the right to:<br>
+        • <b>Access:</b> Request a copy of the personal data we hold about you.<br>
+        • <b>Rectification:</b> Correct inaccurate data.<br>
+        • <b>Erasure ("Right to be Forgotten"):</b> Request deletion of your data (e.g., your account and associated JSON logs).<br>
+        • <b>Restriction/Objection:</b> Object to the processing of your data for research purposes.<br>
+        • <b>Portability:</b> Receive your generated data (JSON) in a structured format.<br>
+        • <b>Withdraw Consent:</b> You may withdraw your consent at any time without affecting the lawfulness of processing based on consent before its withdrawal.<br>
+        <br>
+        To exercise these rights, please contact us at: <b>[Insert Reference Email]</b><br>
+        <br>
+        <b>7. Changes to This Notice</b><br>
+        This notice may be updated to reflect changes to the tool or legal requirements. Users will be informed of any relevant changes through notifications within the tool.
+        """;
+}

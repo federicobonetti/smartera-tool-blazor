@@ -117,7 +117,7 @@
         State.Show(sip, null);
     }
 
-    // Unity: MissionCard.TakeMeThere. The report (TemplateView) arrives in M3-7; until then no arrow for it.
+    // Unity: MissionCard.TakeMeThere.
     private string? LinkOf(Mission mission) => MissionRules.DestinationOf(mission) switch
     {
         MissionDestination.Board => Links.Board(sip!),
@@ -125,6 +125,7 @@
         MissionDestination.CoDesigners => Links.Access(sip!),
         MissionDestination.Sessions => Links.Sessions(sip!),
         MissionDestination.Ingredient => IngredientLink(),
+        MissionDestination.Report => Links.Report(sip!),
         _ => null
     };
 

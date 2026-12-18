@@ -1,0 +1,21 @@
+/* Unity: LikertItem and MetricsBlock (video 114 s): options in equal columns, label above its radio; a grey note. */
+.likert { margin: 0 0 1.4rem; padding: 0; border: 0; min-width: 0; }
+.likert legend { padding: 0; margin-bottom: 0.4rem; font-size: 0.88rem; }
+.options { display: grid; grid-template-columns: repeat(var(--options), minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.6rem; }
+.options label { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.9rem; color: #444; font-size: 0.82rem; text-align: center; cursor: pointer; }
+.likert textarea { min-height: 2.2rem; }
+
+.metrics { margin-top: 1.6rem; }
+.metrics h3 { margin: 0 0 0.6rem; }
+.metric-head, .metric { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 2.6rem); align-items: center; gap: 0.2rem; }
+.metric-head { color: #444; font-size: 0.8rem; text-align: center; }
+.metric { margin: 0; padding: 0.35rem 0; border: 0; border-bottom: 1px solid #eee; min-width: 0; justify-items: center; }
+/* The legend is the row's first column. */
+.metric legend { float: left; justify-self: start; padding: 0; font-size: 0.85rem; }
+.metrics textarea { margin-top: 0.8rem; }
+
+@media (max-width: 640px) {
+    .options { grid-template-columns: 1fr; }
+    .options label { flex-direction: row-reverse; justify-content: flex-end; gap: 0.6rem; text-align: left; }
+    .metric-head, .metric { grid-template-columns: minmax(0, 1fr) repeat(5, 1.9rem); }
+}

@@ -1,0 +1,60 @@
+/* Unity: final page (video 138-144 s): tinted boxes (qualitative orange, emotions lilac, weights blue), score pills
+   by band, weight bars with the average line, ingredient pills in their colours, Print. Colours as SesamReportHtml. */
+.description { margin: 0 0 0.6rem; color: #444; font-size: 0.9rem; }
+.notice { margin: 0 0 1rem; padding: 0.5rem 0.75rem; border-left: 4px solid #c62828; background: #fdecea; color: #8e1b1b; font-size: 0.88rem; }
+.box { margin: 1rem 0; padding: 0.9rem 1rem; border-radius: 0.6rem; }
+.box h3, .part { margin: 0 0 0.6rem; }
+.part { margin-top: 1.6rem; }
+.box h4 { margin: 0.6rem 0 0.4rem; font-size: 0.95rem; }
+.qual { background: #fff1e0; }
+.emotions { background: #f3eaf7; }
+.quant { background: #e6f0fa; }
+.suggested { background: #f4f4f4; }
+
+.scores { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.scores th, .scores td { padding: 0.45rem; text-align: left; vertical-align: middle; }
+.scores thead th { color: #555; font-size: 0.78rem; font-weight: 600; }
+.scores tbody th { font-weight: 600; }
+.pill { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 1rem; color: #fff; white-space: nowrap; }
+.band-low { background: #c62828; }
+.band-medium { background: #b26a00; }
+.band-high { background: #2e7d32; }
+.band-none { background: #8a8a8a; }
+
+.emotion-rows { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.emotion-rows td { padding: 0.4rem 0.5rem; border-bottom: 1px solid rgb(0 0 0 / 0.07); overflow-wrap: anywhere; }
+.emoji-cell { width: 3rem; font-size: 1.15rem; text-align: center; }
+
+.average { margin: 0 0 0.5rem; color: #555; font-size: 0.82rem; font-weight: 600; }
+.bars { margin: 0; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: minmax(0, 16rem) minmax(4rem, 1fr) 3.5rem; align-items: center; gap: 0.75rem; padding: 0.2rem 0; font-size: 0.82rem; }
+.track { position: relative; height: 0.85rem; border-radius: 0.3rem; background: rgb(255 255 255 / 0.8); }
+.track::after { content: ""; position: absolute; top: -0.2rem; bottom: -0.2rem; left: var(--average); border-left: 2px dashed #333; }
+.bar { display: block; height: 100%; border-radius: 0.3rem; }
+.bar.band-high { background: #2e7d32; }
+.bar.band-medium { background: #f9a825; }
+.bar.band-low { background: #c62828; }
+.value { text-align: right; font-variant-numeric: tabular-nums; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 0.75rem; color: #333; font-size: 0.82rem; }
+.sample { display: inline-block; width: 1.4rem; height: 0.8rem; border-radius: 0.4rem; background: rgb(120 120 120 / 0.55); vertical-align: middle; }
+.prio-3 { color: #d4a017; }
+.prio-2 { color: #1e88e5; }
+.prio-1 { color: #757575; }
+.ingredients { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin: 0; padding: 0; list-style: none; }
+.ingredients li { display: flex; align-items: center; gap: 0.35rem; }
+.ingredients b { width: 1rem; text-align: center; }
+.ing { padding: 0.2rem 0.75rem; border-radius: 1rem; background: var(--ingredient); color: #fff; font-size: 0.88rem; }
+.off .ing { opacity: 0.55; }
+
+.print { display: block; margin: 1.5rem 0 0 auto; padding: 0.6rem 1.6rem; border: 0; border-radius: 0.4rem; background: var(--color-active); color: #fff; font: inherit; cursor: pointer; }
+.print:hover { filter: brightness(1.15); }
+.print:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+    .bars li { grid-template-columns: 1fr 3.5rem; }
+    .track { grid-column: 1 / -1; grid-row: 2; }
+    .scores thead { display: none; }
+    .scores tr { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 0.4rem 0; border-bottom: 1px solid rgb(0 0 0 / 0.07); }
+    .scores tbody th { grid-column: 1 / -1; }
+}

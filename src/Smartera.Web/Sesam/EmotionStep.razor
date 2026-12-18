@@ -1,0 +1,97 @@
+@* Unity: SESAMView's emotion map. Dimension, place (required), one of 10 emoji and a note, then Add; a missing
+   dimension or place shows please_fill_all_fields (SESAM-D26). Entries are listed with a delete button. Saved at once. *@
+
+<h2 tabindex="-1" @ref="heading">@Localization.CapGet("emotion_map")</h2>
+<p class="instructions">@Localization.CapGet("emotion_map_instructions")</p>
+
+@if (!Assessment.ReadOnly)
+{
+    <form class="emotion-form" @onsubmit="Add">
+        <label>
+            <span>@Localization.CapGet("sesam_dimension")</span>
+            <select @bind="dimension">
+                <option value=""></option>
+                @foreach (var (dimensionCode, name) in Assessment.EmotionDimensions())
+                {
+                    <option value="@dimensionCode">@name</option>
+                }
+            </select>
+        </label>
+        <label>
+            <span>@Localization.CapGet("place/area")</span>
+            <input @bind="place" @bind:event="oninput" autocomplete="off" />
+        </label>
+        <label class="emoji">
+            <span>@Localization.CapGet("emotion")</span>
+            <select @bind="emotion">
+                @foreach (string e in SesamAssessment.Emotions) { <option value="@e">@e</option> }
+            </select>
+        </label>
+        <label class="grow">
+            <span>@Localization.CapGet("note")</span>
+            <input @bind="note" @bind:event="oninput" autocomplete="off" />
+        </label>
+        <button type="submit" class="add">@Localization.CapGet("add")</button>
+    </form>
+    <p class="error" role="alert">@(missing ? Localization.CapGet("please_fill_all_fields") : "")</p>
+}
+
+@if (Assessment.Data.emotionEntries.Count > 0)
+{
+    <table class="emotions">
+        <thead>
+            <tr>
+                <th scope="col">@Localization.CapGet("sesam_dimension")</th>
+                <th scope="col">@Localization.CapGet("place/area")</th>
+                <th scope="col">@Localization.CapGet("emotion")</th>
+                <th scope="col">@Localization.CapGet("notes")</th>
+                @if (!Assessment.ReadOnly) { <th scope="col"><span class="visually-hidden">@Localization.CapGet("delete")</span></th> }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (EmotionMapEntry entry in Assessment.Data.emotionEntries.Where(x => x != null).ToList())
+            {
+                <tr @key="entry">
+                    <td>@Dimensions.GetEmotionEntryLabel(entry)</td>
+                    <td>@entry.place</td>
+                    <td class="emoji-cell">@entry.emotion</td>
+                    <td>@entry.note</td>
+                    @if (!Assessment.ReadOnly)
+                    {
+                        <td>
+                            <button type="button" class="delete" aria-label="@($"{Localization.CapGet("delete")}: {entry.place}")" @onclick="() => Remove(entry)">✕</button>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    [Parameter, EditorRequired] public SesamAssessment Assessment { get; set; } = null!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private ElementReference heading;
+    private string dimension = "", place = "", emotion = SesamAssessment.Emotions[0], note = "";
+    private bool missing;
+
+    public async Task FocusHeadingAsync()
+    {
+        try { await heading.FocusAsync(); } catch (Microsoft.JSInterop.JSException) { }
+    }
+
+    private Task Add()
+    {
+        missing = !Assessment.AddEmotion(dimension, place.Trim(), emotion, note.Trim());
+        if (!missing) (place, note) = ("", "");
+        return OnChanged.InvokeAsync();
+    }
+
+    private async Task Remove(EmotionMapEntry entry)
+    {
+        Assessment.RemoveEmotion(entry);
+        await OnChanged.InvokeAsync();
+        await FocusHeadingAsync();
+    }
+}

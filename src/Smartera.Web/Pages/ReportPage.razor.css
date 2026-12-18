@@ -1,0 +1,74 @@
+/* Unity (video 250-290 s): small-caps headings, "SIP report" over the purple line with a teal Print that stays in
+   view, grey fields, context in four columns, the board picture, ingredient groups with coloured hexagons. */
+.report { max-width: 54rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 4rem; color: #444; }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0 1rem;
+    border-bottom: 4px solid #724cf0;
+    background: #fff;
+}
+h1, h2 { margin: 0; font-variant: small-caps; font-weight: 600; letter-spacing: 0.03em; }
+h1 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+h2 { margin: 2rem 0 0.75rem; font-size: clamp(1.25rem, 2.2vw, 1.5rem); scroll-margin-top: 6rem; }
+.print {
+    padding: 0.6rem 2.6rem;
+    border: 0;
+    border-radius: 2rem;
+    background: var(--button-theme-light-normal);
+    color: #333;
+    font: inherit;
+    cursor: pointer;
+}
+.print:hover { filter: brightness(0.95); }
+
+input:not([type]), textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.35rem;
+    background: #e6e6e6;
+    color: #333;
+    font: inherit;
+    font-size: 1.05rem;
+}
+textarea { min-height: 10rem; resize: vertical; }
+input[readonly], textarea[readonly] { background: #f0f0f0; }
+:is(input, textarea, button):focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+
+.dimensions { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.dimensions label { display: flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; cursor: pointer; }
+.dimensions input { width: 1.3rem; height: 1.3rem; accent-color: var(--color-active); }
+
+.context { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.context label { display: block; min-height: 2.6rem; margin-bottom: 0.35rem; font-size: 1.2rem; }
+
+::deep .board-picture { display: flex; justify-content: center; margin: 0.5rem 0 1rem; }
+::deep .board-picture svg { width: min(100%, 22rem); height: auto; }
+
+.ingredient { margin: 1.25rem 0; }
+.ingredient h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; font-size: 1.35rem; font-weight: 400; }
+.ingredient ul { margin: 0; padding: 0 0 0 0.25rem; list-style: none; }
+.ingredient h4 { display: flex; align-items: center; gap: 0.45rem; margin: 0.8rem 0 0.3rem; font-size: 1.2rem; font-weight: 400; }
+.ingredient p { margin: 0 0 0 0.6rem; overflow-wrap: anywhere; }
+.hex, .dot { flex: none; width: 2.1rem; height: 2.1rem; }
+.hex path { fill: none; stroke: var(--ingredient); stroke-width: 0.1; }
+.dot { width: 1.4rem; height: 1.4rem; }
+.dot path { fill: var(--ingredient); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.chips li { padding: 0.3rem 0.9rem; border-radius: 1rem; background: var(--color-purple-light); color: #333; }
+.session { margin: 1rem 0; padding: 0.9rem 1rem; border-radius: 0.6rem; background: #f1f1f1; }
+.session h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.session p { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+    .context { grid-template-columns: 1fr 1fr; }
+    .print { padding-inline: 1.4rem; }
+}

@@ -17,6 +17,10 @@ public static class Links
 
     public static string Timeline(SIP sip) => $"sip/{Uri.EscapeDataString(sip.id)}/timeline";
 
+    public static string Sesam(SIP sip) => $"sip/{Uri.EscapeDataString(sip.id)}/sesam";
+
+    public static string Report(SIP sip) => $"sip/{Uri.EscapeDataString(sip.id)}/report";
+
     public static string Label(BoardTile tile) =>
         tile.Code == BoardLayout.All ? Localization.CapGet("all_ingredients") : Ingredient.GetTranslationFromCode(tile.Code);
 

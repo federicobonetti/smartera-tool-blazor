@@ -1,0 +1,80 @@
+/* Unity (video 108-144 s): a centred column; progress dots joined by a line, green up to the current step;
+   "SESAM" and the subtitle; the step; Previous, the step name and Next at the bottom. */
+.sesam { max-width: 56rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 6.5rem; color: #222; }
+
+.dots { display: flex; align-items: center; justify-content: space-between; position: relative; isolation: isolate; margin: 0.5rem 0 1.5rem; }
+.dots::before, .dots::after { content: ""; position: absolute; z-index: -1; left: 0.5rem; top: 50%; height: 3px; transform: translateY(-50%); }
+.dots::before { right: 0.5rem; background: #efefef; }
+/* The green line runs up to the current dot. */
+.dots::after { width: calc((100% - 1rem) * var(--progress)); background: #47815a; }
+.dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #efefef; }
+.dot.big { width: 1.75rem; height: 1.75rem; }
+.dot.done { background: #47815a; }
+
+header h1 { margin: 0; font-size: 1.35rem; font-weight: 500; }
+.subtitle { margin: 0.6rem 0 1.4rem; color: #444; }
+
+.steps {
+    position: fixed;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem max(1rem, calc((100vw - 52rem) / 2));
+    background: rgb(255 255 255 / 0.95);
+    box-shadow: 0 -1px 6px rgb(0 0 0 / 0.08);
+}
+.where { color: #444; font-size: 0.9rem; text-align: center; }
+.nav {
+    justify-self: start;
+    min-width: 6.25rem;
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #e4e4e4;
+    color: #333;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.nav:last-child { justify-self: end; background: #b8b8b8; color: #222; }
+.nav:hover:not(:disabled) { filter: brightness(0.93); }
+.nav:disabled { opacity: 0.45; cursor: default; }
+.nav:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+
+/* Shared by the steps (their own components). */
+.step ::deep h2 { margin: 0.5rem 0 1rem; font-size: 1rem; font-weight: 600; outline: none; }
+.step ::deep h3 { font-size: 1rem; font-weight: 600; }
+.step ::deep .instructions, .step ::deep .note { margin: 0.4rem 0; color: #444; font-size: 0.85rem; }
+.step ::deep .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.step ::deep input[type=radio] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: #222; cursor: pointer; }
+.step ::deep fieldset:disabled input { cursor: default; }
+.step ::deep textarea, .step ::deep input:not([type]), .step ::deep select {
+    box-sizing: border-box;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.3rem;
+    background: #ebebeb;
+    color: #222;
+    font: inherit;
+    font-size: 0.85rem;
+}
+.step ::deep textarea { width: 100%; resize: vertical; }
+.step ::deep :is(textarea, input, select, button):focus-visible { outline: 3px solid var(--color-active); outline-offset: 1px; }
+
+@media (max-width: 640px) {
+    .dot { width: 0.5rem; height: 0.5rem; }
+    .dot.big { width: 1.1rem; height: 1.1rem; }
+    .nav { min-width: 0; padding-inline: 0.8rem; }
+}

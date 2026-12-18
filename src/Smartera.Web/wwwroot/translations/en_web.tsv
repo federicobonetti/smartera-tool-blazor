@@ -19,3 +19,6 @@ web_already_added	already added
 web_go_to	Go to
 web_deadline	Deadline
 web_switch_view	Switch view
+web_likert_placeholder	Please explain your rating and share any challenges or benefits you have experienced.
+web_metric_notes_placeholder	Add any additional observations or notes for this section...
+web_privacy	Privacy

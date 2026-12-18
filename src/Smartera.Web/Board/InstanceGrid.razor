@@ -38,6 +38,11 @@
 {
     <p class="instructions">@Localization.Get("instance_instructions")</p>
 }
+else if (Ingredient == null && Sip.GetInstanceCount() == 0)
+{
+    @* Unity: AggregatedView shows its instructions when the SIP has no instances. *@
+    <p class="instructions">@Localization.Get("aggregated_instructions")</p>
+}
 
 @if (Placing)
 {

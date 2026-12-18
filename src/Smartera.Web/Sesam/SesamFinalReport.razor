@@ -1,0 +1,142 @@
+@* Unity: SESAMView.LoadFinalPage (video 138-144 s), in its order: title, description, partial-results notice,
+   qualitative scores, emotion map, weights per dimension, suggested ingredients, Print. The content is Core's
+   SesamReport, the same one the printed report uses. *@
+@inject IJSRuntime JS
+
+<h2 tabindex="-1" @ref="heading">@Localization.CapGet("sesam_assessment_report")</h2>
+<p class="description">@report.description</p>
+@if (!string.IsNullOrEmpty(report.partialNotice))
+{
+    <p class="notice">@report.partialNotice</p>
+}
+
+<section class="box qual" aria-labelledby="r-qual">
+    <h3 id="r-qual">@report.qualitativeTitle</h3>
+    <table class="scores">
+        <thead>
+            <tr>
+                <th scope="col"><span class="visually-hidden">@Localization.CapGet("dimension")</span></th>
+                <th scope="col">@report.questionsLabel</th>
+                <th scope="col">@report.metricsLabel</th>
+                <th scope="col">@report.overallLabel</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (SesamReportScoreRow row in report.scores)
+            {
+                <tr>
+                    <th scope="row">@row.dimension</th>
+                    <td>@row.questions</td>
+                    <td>@row.metrics</td>
+                    <td><span class="pill band-@row.band">@row.overall</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@if (report.emotionGroups.Count > 0)
+{
+    <section class="box emotions" aria-labelledby="r-emotions">
+        <h3 id="r-emotions">@report.emotionTitle</h3>
+        <p class="note">@report.emotionDescription</p>
+        @foreach (SesamReportEmotionGroup group in report.emotionGroups)
+        {
+            <h4>@group.dimension: @group.tally</h4>
+            <table class="emotion-rows">
+                <thead class="visually-hidden">
+                    <tr><th scope="col">@report.placeLabel</th><th scope="col">@report.emotionLabel</th><th scope="col">@report.noteLabel</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (SesamReportEmotionRow row in group.rows)
+                    {
+                        <tr><td>@row.place</td><td class="emoji-cell">@row.emotion</td><td>@row.note</td></tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}
+
+<h3 class="part">@report.quantitativeTitle</h3>
+<p class="note">@report.weightsNote</p>
+@foreach (SesamReportDimension dimension in report.dimensions)
+{
+    <section class="box quant" aria-label="@dimension.name">
+        <h4>@dimension.name</h4>
+        <p class="average">@dimension.averageLabel</p>
+        @if (!string.IsNullOrEmpty(dimension.notice))
+        {
+            <p class="notice">@dimension.notice</p>
+        }
+        <ul class="bars" style="--average:@Percent(dimension.averagePercent)">
+            @foreach (SesamReportIndicator indicator in dimension.indicators)
+            {
+                <li>
+                    <span class="name">@indicator.name</span>
+                    <span class="track" aria-hidden="true"><span class="bar band-@indicator.band" style="width:@Percent(indicator.percent)"></span></span>
+                    <span class="value">@indicator.percent.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)%</span>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+<section class="box suggested" aria-labelledby="r-suggested">
+    <h3 id="r-suggested">@report.suggestedTitle</h3>
+    <p class="legend">
+        <span><b class="prio-3">★</b> @report.mustHaveLabel</span>
+        <span><b class="prio-2">◆</b> @report.niceToHaveLabel</span>
+        <span><b class="prio-1">○</b> @report.ifNeededLabel</span>
+        <span><i class="sample"></i> @report.notSuggestedLabel</span>
+    </p>
+    <ul class="ingredients">
+        @foreach (SesamReportIngredient ingredient in report.ingredients)
+        {
+            <li class="@(ingredient.priority == 0 ? "off" : "")" style="--ingredient:@ingredient.colorHex">
+                <b class="prio-@ingredient.priority" aria-hidden="true">@Symbol(ingredient.priority)</b>
+                <span class="ing">@ingredient.name</span>
+                <span class="visually-hidden">: @PriorityLabel(ingredient.priority)</span>
+            </li>
+        }
+    </ul>
+</section>
+
+<button type="button" class="print" @onclick="Print">@Localization.CapGet("print")</button>
+
+@code {
+    [Parameter, EditorRequired] public SesamAssessment Assessment { get; set; } = null!;
+
+    private ElementReference heading;
+    private SesamReportContent report = new();
+    private IJSObjectReference? module;
+
+    protected override void OnParametersSet() => report = SesamReport.Build(Assessment, DateTime.Now);
+
+    public async Task FocusHeadingAsync()
+    {
+        try { await heading.FocusAsync(); } catch (JSException) { }
+    }
+
+    private static string Percent(float value) =>
+        Math.Clamp(value, 0, 100).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
+    private static string Symbol(int priority) => priority switch { 3 => "★", 2 => "◆", 1 => "○", _ => "" };
+
+    private string PriorityLabel(int priority) => priority switch
+    {
+        3 => report.mustHaveLabel, 2 => report.niceToHaveLabel, 1 => report.ifNeededLabel, _ => report.notSuggestedLabel
+    };
+
+    // Unity: PrintFinalReport (SESAM-D20). The printable report is printed from a hidden frame.
+    private async Task Print()
+    {
+        string html = SesamReport.BuildHtml(Assessment, DateTime.Now);
+        try
+        {
+            module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/print.js");
+            await module.InvokeVoidAsync("printHtml", html);
+        }
+        catch (JSException) { } // nothing to undo: the page stays as it is
+    }
+}

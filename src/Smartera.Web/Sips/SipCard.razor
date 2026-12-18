@@ -27,8 +27,7 @@
     </ul>
     <div class="actions">
         <a class="action view" href="@Links.Board(Sip)">@Localization.CapGet("web_view")</a>
-        @* The report arrives with its own page (M3). *@
-        <button class="action report" disabled title="@Localization.Get("web_not_available")">@Localization.CapGet("sip_report")</button>
+        <a class="action report" href="@Links.Report(Sip)">@Localization.CapGet("sip_report")</a>
         @* Likes are kept on the server: guests see the saved number. *@
         <button class="action like" disabled="@(!CanLike)" title="@(CanLike ? null : Localization.Get("web_not_available"))"
                 aria-label="@($"{Localization.CapGet("web_like")}: {Sip.likes}")" @onclick="() => OnLike.InvokeAsync(Sip)"><Icon Name="heart" />@Sip.likes</button>

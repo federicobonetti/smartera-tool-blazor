@@ -1,0 +1,15 @@
+/* Unity: emotion map form (dimension, place, emoji, note, Add), an error line, then the entries. */
+.emotion-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin-top: 1rem; }
+.emotion-form label { display: flex; flex-direction: column; gap: 0.3rem; color: #444; font-size: 0.82rem; }
+.emotion-form .grow { flex: 1 1 12rem; }
+.emotion-form .emoji select { font-size: 1.1rem; }
+.add { padding: 0.55rem 1.2rem; border: 0; border-radius: 0.4rem; background: var(--color-active); color: #fff; font: inherit; cursor: pointer; }
+.add:hover { filter: brightness(1.15); }
+.error { min-height: 1.2rem; margin: 0.4rem 0; color: #b3261e; font-size: 0.85rem; }
+
+.emotions { width: 100%; margin-top: 0.6rem; border-collapse: collapse; font-size: 0.85rem; }
+.emotions th { padding: 0.5rem; color: #666; font-weight: 600; text-align: left; border-bottom: 1px solid #ddd; }
+.emotions td { padding: 0.55rem 0.5rem; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+.emoji-cell { font-size: 1.2rem; text-align: center; }
+.delete { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: none; color: #777; cursor: pointer; }
+.delete:hover { background: rgb(0 0 0 / 0.06); color: #b3261e; }

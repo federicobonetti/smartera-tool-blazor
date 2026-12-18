@@ -19,3 +19,6 @@ web_already_added	jo lisätty
 web_go_to	Siirry
 web_deadline	Määräaika
 web_switch_view	Vaihda näkymää
+web_likert_placeholder	Perustele arviosi ja kerro kokemistasi haasteista tai hyödyistä.
+web_metric_notes_placeholder	Lisää tähän osioon muita havaintoja tai muistiinpanoja...
+web_privacy	Tietosuoja

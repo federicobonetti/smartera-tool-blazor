@@ -1,0 +1,160 @@
+@page "/sip/{SipId}/report"
+@* Unity: TemplateView (video 250-290 s). "SIP report" over the purple line with Print; the fields (title, description,
+   challenges), the 6 dimensions, the context, the board picture with each active ingredient and its instances, the
+   stakeholder types and the sessions with theirs. Co-designers and above edit (REPORT-6); everyone reads and prints.
+   The logic and the printed page are Core's SipReport. *@
+@using Smartera.Web.Board
+@implements IDisposable
+@inject AppState State
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+@if (sip != null && report != null)
+{
+    bool editable = report.CanEdit;
+    <PageTitle>@Localization.CapGet("sip_report") – @sip.GetTitle()</PageTitle>
+    <main class="report">
+        <header>
+            <h1>@Localization.CapGet("sip_report")</h1>
+            <button type="button" class="print" @onclick="Print">@Localization.CapGet("print")</button>
+        </header>
+
+        @foreach (SipReportField field in SipReport.MainFields)
+        {
+            <section class="field">
+                <h2><label for="@FieldId(field)">@Localization.CapGet(SipReport.LabelKey(field))</label></h2>
+                @if (field == SipReportField.Title)
+                {
+                    <input id="@FieldId(field)" value="@report.Get(field)" readonly="@(!editable)" autocomplete="off"
+                           @onchange="e => Store(field, e.Value as string)" />
+                }
+                else
+                {
+                    <textarea id="@FieldId(field)" rows="5" readonly="@(!editable)" value="@report.Get(field)"
+                              @onchange="e => Store(field, e.Value as string)"></textarea>
+                }
+            </section>
+        }
+
+        <section aria-labelledby="r-dimensions">
+            <h2 id="r-dimensions">@Localization.CapGet("dimensions")</h2>
+            <ul class="dimensions">
+                @foreach (SipReportDimension dimension in SipReport.Dimensions)
+                {
+                    <li>
+                        <label>
+                            <input type="checkbox" checked="@report.IsChecked(dimension)" disabled="@(!editable)"
+                                   @onchange="e => Check(dimension, e.Value is true)" />
+                            <span>@Localization.CapGet(SipReport.LabelKey(dimension))</span>
+                        </label>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section aria-labelledby="r-context">
+            <h2 id="r-context">@Localization.CapGet("context")</h2>
+            <div class="context">
+                @foreach (SipReportField field in SipReport.ContextFields)
+                {
+                    <div>
+                        <label for="@FieldId(field)">@Localization.CapGet(SipReport.LabelKey(field))</label>
+                        <input id="@FieldId(field)" value="@report.Get(field)" readonly="@(!editable)" autocomplete="off"
+                               @onchange="e => Store(field, e.Value as string)" />
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section aria-labelledby="r-ingredients">
+            <h2 id="r-ingredients">@Localization.CapGet("ingredients")</h2>
+            <BoardPicture Sip="sip" />
+            @foreach (Ingredient ingredient in report.GetIngredients())
+            {
+                string color = "#" + SipReport.ColorOf(ingredient);
+                <section class="ingredient" style="--ingredient:@color" aria-label="@Ingredient.GetTranslationFromFullName(ingredient.name)">
+                    <h3><svg class="hex" viewBox="-0.5 -0.5 1 1" aria-hidden="true"><path d="@HexShape.Tile" /></svg>@Ingredient.GetTranslationFromFullName(ingredient.name)</h3>
+                    <ul>
+                        @foreach (Instance instance in ingredient.instances)
+                        {
+                            <li>
+                                <h4><svg class="dot" viewBox="-0.5 -0.5 1 1" aria-hidden="true"><path d="@HexShape.Tile" /></svg>@instance.name</h4>
+                                <p>@instance.description</p>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        </section>
+
+        <section aria-labelledby="r-stakeholders">
+            <h2 id="r-stakeholders">@Localization.CapGet("stakeholders")</h2>
+            <ul class="chips">
+                @foreach (StakeholderType stakeholder in sip.GetStakeholderTypes())
+                {
+                    <li>@StakeholderRules.Label(stakeholder.type)</li>
+                }
+            </ul>
+        </section>
+
+        <section aria-labelledby="r-sessions">
+            <h2 id="r-sessions">@Localization.CapGet("sessions")</h2>
+            @foreach (Session session in sip.GetSessions())
+            {
+                <section class="session" aria-label="@session.title">
+                    <h3>@session.title</h3>
+                    <p>@session.description</p>
+                    <ul class="chips">
+                        @foreach (StakeholderType stakeholder in session.stakeholderTypes ?? new List<StakeholderType>())
+                        {
+                            <li>@StakeholderRules.Label(stakeholder.type)</li>
+                        }
+                    </ul>
+                </section>
+            }
+        </section>
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    private SIP? sip;
+    private SipReport? report;
+    private IJSObjectReference? module;
+
+    protected override void OnInitialized() => SaveManager.SaveRequested += Refresh;
+    public void Dispose() => SaveManager.SaveRequested -= Refresh;
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    protected override void OnParametersSet()
+    {
+        sip = SipLists.Find(State.Session, SipId);
+        if (sip == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        State.Show(sip, null); // makes it SaveManager.currentSIP, which SipReport works on (Unity: OpenReport)
+        report = new SipReport(); // opening saves nothing (REPORT-6)
+    }
+
+    private static string FieldId(SipReportField field) => "report-" + field.ToString().ToLowerInvariant();
+
+    // Unity: onEndEdit → UpdateX, saved at once.
+    private void Store(SipReportField field, string? text) => report!.Set(field, text ?? "");
+
+    private void Check(SipReportDimension dimension, bool value) => report!.SetChecked(dimension, value);
+
+    // Unity: PrintReport → ConvertToMarkup + HTMLFile.Print, with the board picture in place of the screenshot.
+    private async Task Print()
+    {
+        string html = report!.BuildHtml().Replace(SipReport.ImageIdentifier, BoardPicture.DataUri(sip!));
+        try
+        {
+            module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/print.js");
+            await module.InvokeVoidAsync("printHtml", html);
+        }
+        catch (JSException) { } // nothing to undo: the page stays as it is
+    }
+}

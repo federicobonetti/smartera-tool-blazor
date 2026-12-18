@@ -1,0 +1,145 @@
+@page "/sip/{SipId}/sesam"
+@* Unity: SESAMView (video 108-144 s). Steps: 6 questionnaire sections, the emotion map, 6 dimensions of pairwise
+   comparisons, the final report. 14 progress dots on top; Previous, the step and Next at the bottom. The logic is
+   Core's SesamAssessment: only SIP owners and above answer (SESAM-D5); the others browse and print. *@
+@using Smartera.Web.Sesam
+@implements IAsyncDisposable
+@inject AppState State
+@inject StaticData Data
+@inject LocalizationService Languages
+@inject NavigationManager Navigation
+
+@if (sip != null)
+{
+    <PageTitle>@Localization.CapGet("sesam") – @sip.GetTitle()</PageTitle>
+    <main class="sesam">
+        @if (assessment == null)
+        {
+            <p class="loading" role="status"></p>
+        }
+        else
+        {
+            <div class="dots" role="progressbar" aria-label="@Localization.CapGet("sesam")" aria-valuemin="1"
+                 aria-valuemax="@assessment.StepCount" aria-valuenow="@(assessment.Step + 1)" aria-valuetext="@assessment.StepText()"
+                 style="--progress:@((assessment.Step / (double)(assessment.StepCount - 1)).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture))">
+                @for (int i = 0; i < assessment.StepCount; i++)
+                {
+                    <span class="dot @(Big(i) ? "big" : "") @(i <= assessment.Step ? "done" : "")"></span>
+                }
+            </div>
+
+            <header>
+                <h1>@Localization.Get("sesam")</h1>
+                <p class="subtitle">@Localization.CapGet("qual_quant_survey")</p>
+            </header>
+
+            <div class="step" @key="assessment.Step">
+                @switch (assessment.Part)
+                {
+                    case MacroSection.Qualitative:
+                        <QualitativeStep Assessment="assessment" Section="assessment.CurrentSection" OnChanged="Changed" @ref="step" />
+                        break;
+                    case MacroSection.EmotionMapping:
+                        <EmotionStep Assessment="assessment" @ref="step" />
+                        break;
+                    case MacroSection.Quantitative:
+                        <PairwiseStep Assessment="assessment" Dimension="assessment.CurrentDimension" OnChanged="Changed" @ref="step" />
+                        break;
+                    default:
+                        <SesamFinalReport Assessment="assessment" @ref="step" />
+                        break;
+                }
+            </div>
+
+            <nav class="steps" aria-label="@Localization.CapGet("sesam")">
+                <button type="button" class="nav" disabled="@(!assessment.CanGoBack)" @onclick="Previous">@Localization.CapGet("previous")</button>
+                <span class="where" aria-live="polite">@assessment.StepText()</span>
+                <button type="button" class="nav" disabled="@(!assessment.CanGoNext)" @onclick="Next">@Localization.CapGet("next")</button>
+            </nav>
+        }
+    </main>
+}
+
+@code {
+    [Parameter] public string SipId { get; set; } = "";
+
+    private SIP? sip;
+    private SesamAssessment? assessment;
+    private ComponentBase? step;
+    private bool focusStep;
+    private System.Threading.Timer? saveTimer;
+
+    protected override void OnInitialized() => Languages.Changed += LanguageChanged;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        SIP? found = SipLists.Find(State.Session, SipId);
+        if (found == null)
+        {
+            Navigation.NavigateTo("", replace: true);
+            return;
+        }
+        if (found == sip && assessment != null) return;
+        SaveNow();
+        sip = found;
+        State.Show(sip, null);
+        assessment = null;
+        assessment = new SesamAssessment(sip, await Data.SesamAsync(Languages.Current));
+    }
+
+    // The texts of the questionnaire are per language: reload them and start again from the first step.
+    private async void LanguageChanged()
+    {
+        if (sip == null) return;
+        SaveNow();
+        assessment = new SesamAssessment(sip, await Data.SesamAsync(Languages.Current));
+        await InvokeAsync(StateHasChanged);
+    }
+
+    // 14 dots: the big ones start a part (first section, emotion map, first comparison, report), as in the video.
+    private bool Big(int i)
+    {
+        int sections = assessment!.StepCount - 2 - assessment.Content.Pairwise.dimensions.Count;
+        return i == 0 || i == sections || i == sections + 1 || i == assessment.StepCount - 1;
+    }
+
+    // Unity (SESAM-D26): answers are saved 2 seconds after the last change, at each step change and on leaving.
+    private void Changed()
+    {
+        saveTimer?.Dispose();
+        saveTimer = new System.Threading.Timer(_ => InvokeAsync(SaveNow), null, 2000, System.Threading.Timeout.Infinite);
+    }
+
+    private void SaveNow()
+    {
+        saveTimer?.Dispose();
+        saveTimer = null;
+        assessment?.SaveUnsavedAnswers();
+    }
+
+    private void Next() { saveTimer?.Dispose(); assessment!.Next(); focusStep = true; }
+    private void Previous() { saveTimer?.Dispose(); assessment!.Previous(); focusStep = true; }
+
+    // A new step starts at its top, with its heading focused, so a screen reader reads where it is.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusStep) return;
+        focusStep = false;
+        Task focus = step switch
+        {
+            QualitativeStep q => q.FocusHeadingAsync(),
+            EmotionStep e => e.FocusHeadingAsync(),
+            PairwiseStep p => p.FocusHeadingAsync(),
+            SesamFinalReport r => r.FocusHeadingAsync(),
+            _ => Task.CompletedTask
+        };
+        await focus;
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        Languages.Changed -= LanguageChanged;
+        SaveNow();
+        return ValueTask.CompletedTask;
+    }
+}

@@ -28,11 +28,8 @@
         <div class="views">
             <a class="view timeline" href="@Links.Timeline(State.Sip)" aria-current="@(On(Links.Timeline(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Timeline(State.Sip))">@Localization.Get("timeline")</a>
             <a class="view missions" href="@Links.Missions(State.Sip)" aria-current="@(On(Links.Missions(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Missions(State.Sip))">@Localization.Get("missions")</a>
-            @* Enabled one by one as their pages are built (M3). *@
-            @foreach (string view in new[] { "sesam", "report" })
-            {
-                <button class="view @view" disabled title="@Localization.Get("web_not_available")">@Localization.Get(view)</button>
-            }
+            <a class="view sesam" href="@Links.Sesam(State.Sip)" aria-current="@(On(Links.Sesam(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Sesam(State.Sip))">@Localization.Get("sesam")</a>
+            <a class="view report" href="@Links.Report(State.Sip)" aria-current="@(On(Links.Report(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Report(State.Sip))">@Localization.Get("report")</a>
             <button class="view share" aria-current="@(OnAccess ? "page" : null)" @onclick="OpenAccess"><Icon Name="share" />@Localization.Get("share")</button>
         </div>
     }
@@ -44,6 +41,7 @@
             <div class="outside" @onclick="() => open = false"></div>
             <div class="menu">
                 <strong class="user">@Auth.Account.username</strong>
+                <button class="privacy" @onclick="OpenPrivacy">@Localization.Get("web_privacy")</button>
                 <button class="logout" @onclick="LogOut">@Localization.CapGet("logout")</button>
                 <strong id="menu-language">@Localization.Get("web_language")</strong>
                 <div role="group" aria-labelledby="menu-language" style="display:flex;flex-direction:column">
@@ -56,9 +54,18 @@
         }
     </div>
 </header>
+<FirstRun @ref="firstRun" />
 
 @code {
     private bool open;
+    private FirstRun? firstRun;
+
+    // Unity: the account menu's Privacy button opens the privacy notice again.
+    private void OpenPrivacy()
+    {
+        open = false;
+        firstRun?.OpenPrivacy();
+    }
 
     // The open page's button is marked, so the bar follows navigation as well as the state.
     protected override void OnInitialized()

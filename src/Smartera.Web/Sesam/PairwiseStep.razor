@@ -1,0 +1,61 @@
+@* Unity: SESAMView's pairwise page (video 126 s). The dimension, the instructions, the 1-2-3 scale, then one row per
+   comparison: indicator A, five radios labelled 3 2 1 2 3 (values -3 -2 0 2 3), indicator B. *@
+
+<h2 tabindex="-1" @ref="heading">@Dimensions.GetTranslatedQuantitativeDimension(Dimension.dimension)</h2>
+<p class="instructions">@Localization.CapGet("pairwise_instructions")</p>
+<p class="instructions">1 = @Localization.CapGet("equal_importance") | 2 = @Localization.CapGet("moderately_important") | 3 = @Localization.CapGet("significantly_more_important")</p>
+
+<div class="comparisons">
+    @foreach (Comparison? comparison in Dimension.comparisons)
+    {
+        if (comparison == null) continue;
+        string a = Assessment.Content.IndicatorName(comparison.indicator_a);
+        string b = Assessment.Content.IndicatorName(comparison.indicator_b);
+        int? chosen = Assessment.ChoiceOf(comparison);
+        <fieldset class="pair" disabled="@Assessment.ReadOnly">
+            <legend class="visually-hidden">@a – @b</legend>
+            <span class="a" aria-hidden="true">@a</span>
+            <span class="scale">
+                @for (int i = 0; i < SesamAssessment.PairwiseLabels.Count; i++)
+                {
+                    int choice = i;
+                    <label>
+                        <span aria-hidden="true">@SesamAssessment.PairwiseLabels[choice]</span>
+                        <input type="radio" name="@($"p-{comparison.indicator_a}-{comparison.indicator_b}")" aria-label="@ChoiceLabel(choice, a, b)"
+                               checked="@(chosen == choice)" @onchange="() => Choose(comparison, choice)" />
+                    </label>
+                }
+            </span>
+            <span class="b" aria-hidden="true">@b</span>
+        </fieldset>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public SesamAssessment Assessment { get; set; } = null!;
+    [Parameter, EditorRequired] public DimensionComparison Dimension { get; set; } = null!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private ElementReference heading;
+
+    public async Task FocusHeadingAsync()
+    {
+        try { await heading.FocusAsync(); } catch (Microsoft.JSInterop.JSException) { }
+    }
+
+    // What each radio means, read out instead of the bare number: 0 and 4 favour A and B strongly, 2 is equal.
+    private static string ChoiceLabel(int choice, string a, string b) => choice switch
+    {
+        0 => $"{a}: {Localization.Get("significantly_more_important")}",
+        1 => $"{a}: {Localization.Get("moderately_important")}",
+        2 => Localization.CapGet("equal_importance"),
+        3 => $"{b}: {Localization.Get("moderately_important")}",
+        _ => $"{b}: {Localization.Get("significantly_more_important")}"
+    };
+
+    private Task Choose(Comparison comparison, int choice)
+    {
+        Assessment.SetChoice(comparison, choice);
+        return OnChanged.InvokeAsync();
+    }
+}

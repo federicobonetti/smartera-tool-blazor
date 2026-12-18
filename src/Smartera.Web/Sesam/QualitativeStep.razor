@@ -1,0 +1,90 @@
+@* Unity: SESAMView.LoadQualitativeSection with LikertItem and MetricsBlock (video 114 s). Each question: its options as
+   radios with the label above, and a note. Then the metrics to monitor, rated 1-5, and one note for the section. *@
+
+<h2 tabindex="-1" @ref="heading">@Section.title</h2>
+
+@for (int q = 0; q < Section.questions.Count; q++)
+{
+    Question? question = Section.questions[q];
+    if (question == null) continue;
+    int number = q + 1;
+    <fieldset class="likert" disabled="@Assessment.ReadOnly">
+        <legend>@question.text</legend>
+        <div class="options" style="--options:@question.options.Count">
+            @for (int o = 0; o < question.options.Count; o++)
+            {
+                int option = o;
+                <label>
+                    <span>@question.options[option]</span>
+                    <input type="radio" name="@($"q-{question.id}")" checked="@(Assessment.AnswerOf(question) == option)"
+                           @onchange="() => Answer(question, option)" />
+                </label>
+            }
+        </div>
+        <textarea rows="2" aria-label="@($"{Localization.CapGet("note")}: {number}")" placeholder="@Localization.Get("web_likert_placeholder")"
+                  value="@Assessment.NoteOf(question)" @oninput="e => Note(question, e.Value as string)"></textarea>
+    </fieldset>
+}
+
+@if (Section.metrics_to_monitor?.Count > 0)
+{
+    <section class="metrics" aria-labelledby="metrics-@Section.section_id">
+        <h3 id="metrics-@Section.section_id">@Section.monitor_question</h3>
+        <div class="metric-head" aria-hidden="true">
+            <span></span>
+            @for (int r = 1; r <= 5; r++) { <span>@r</span> }
+        </div>
+        @for (int m = 0; m < Section.metrics_to_monitor.Count; m++)
+        {
+            int metric = m;
+            <fieldset class="metric" disabled="@Assessment.ReadOnly">
+                <legend>@Section.metrics_to_monitor[metric]</legend>
+                @for (int r = 1; r <= 5; r++)
+                {
+                    int rating = r;
+                    <input type="radio" name="@($"m-{Section.section_id}-{metric}")" aria-label="@rating"
+                           checked="@(Assessment.RatingOf(Section, metric) == rating)" @onchange="() => Rate(metric, rating)" />
+                }
+            </fieldset>
+        }
+        <textarea rows="3" aria-label="@Localization.CapGet("notes")" placeholder="@Localization.Get("web_metric_notes_placeholder")"
+                  disabled="@Assessment.ReadOnly" value="@Assessment.MetricNotesOf(Section)" @oninput="e => MetricNotes(e.Value as string)"></textarea>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public SesamAssessment Assessment { get; set; } = null!;
+    [Parameter, EditorRequired] public Section Section { get; set; } = null!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private ElementReference heading;
+
+    public async Task FocusHeadingAsync()
+    {
+        try { await heading.FocusAsync(); } catch (Microsoft.JSInterop.JSException) { }
+    }
+
+    private Task Answer(Question question, int option)
+    {
+        Assessment.SetAnswer(question, option);
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task Note(Question question, string? note)
+    {
+        Assessment.SetNote(question, note ?? "");
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task MetricNotes(string? note)
+    {
+        Assessment.SetMetricNotes(Section, note ?? "");
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task Rate(int metric, int rating)
+    {
+        Assessment.SetRating(Section, metric, rating);
+        return OnChanged.InvokeAsync();
+    }
+}
