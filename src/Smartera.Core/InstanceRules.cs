@@ -131,6 +131,16 @@ public static class InstanceRules
         return Enumerable.Range(0, 3).Select(i => $"{code}{i}.png").ToList();
     }
 
+    // MOB-1: the phone list follows the grid in reading order: the top row first, left to right; unplaced ones last.
+    // Rows are the grid's cell rows, so an odd column's half-row shift does not split a row.
+    public static List<Instance> ReadingOrder(IEnumerable<Instance> instances) =>
+        (instances ?? Enumerable.Empty<Instance>())
+            .Where(i => i != null)
+            .OrderBy(i => i.pos == null)
+            .ThenByDescending(i => i.pos == null ? 0 : CellOf(i.pos.x, i.pos.y).row)
+            .ThenBy(i => i.pos == null ? 0 : CellOf(i.pos.x, i.pos.y).column)
+            .ToList();
+
     // Unity: InstanceView.Resort, in list order, rows of 10 from the row below the centre.
     public static void Sort(Ingredient ingredient)
     {

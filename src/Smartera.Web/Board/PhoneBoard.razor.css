@@ -1,0 +1,73 @@
+/* MOB-1: two hexagons a row, interlocked as a honeycomb: each hexagon is 4/7 of the width, the right one starts at
+   3/7 and sits half a hexagon lower. The page scrolls; the last right hexagon needs half a hexagon below it. */
+.honeycomb {
+    --w: calc((min(100vw, 32rem) - 1.5rem) * 4 / 7);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    width: min(100%, 32rem);
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0.5rem 0.75rem calc(var(--w) * 0.44 + 1rem);
+    list-style: none;
+}
+.cell { position: relative; min-width: 0; }
+.cell.left { grid-column: 1 / span 4; }
+.cell.right { grid-column: 4 / span 4; transform: translateY(50%); }
+.cell.open { z-index: 2; }
+
+.hex {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.hex:disabled { cursor: default; }
+.hex svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hex:focus-visible { outline: none; }
+.hex:focus-visible .frame { stroke-width: 0.08; }
+.hex:active:not(:disabled) svg { scale: 0.96; }
+
+.frame { fill: #fff; stroke-width: 0.045; }
+.badge-number { fill: #fff; }
+.hex.faded .frame { stroke-opacity: 0.3; }
+.hex.faded ::deep .hex-text { opacity: 0.25; }
+
+/* The ⓘ at the hexagon's lower right, inside its outline. */
+.info {
+    position: absolute;
+    right: 14%;
+    bottom: 6%;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid #888;
+    border-radius: 50%;
+    background: #fff;
+    color: #555;
+    font: italic 700 1.05rem Georgia, "Times New Roman", serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.info[aria-expanded="true"] { background: #333; border-color: #333; color: #fff; }
+.info:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+
+/* The description under its hexagon, over the ones below; kept on screen from either column. */
+.description {
+    position: absolute;
+    top: calc(100% - 0.25rem);
+    width: min(20rem, calc(100vw - 1.5rem));
+    box-sizing: border-box;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.6rem;
+    background: #333;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-align: left;
+    white-space: pre-line;
+}
+.left .description { left: 0; }
+.right .description { right: 0; }
+.description[hidden] { display: none; }

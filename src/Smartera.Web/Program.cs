@@ -33,6 +33,7 @@ builder.Services.AddScoped<SaveService>();
 builder.Services.AddScoped<LocalizationService>();
 builder.Services.AddScoped<AppState>();
 builder.Services.AddScoped<Dialogs>();
+builder.Services.AddScoped<LayoutState>(); // MOB-1: phone or desktop layout
 
 var host = builder.Build();
 host.Services.GetRequiredService<SaveService>().Start();

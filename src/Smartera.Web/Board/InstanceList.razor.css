@@ -1,0 +1,69 @@
+/* MOB-1: the phone list. Rows wide enough to tap, the description in full (no hover on phones). The "+" stays at
+   the lower right, above the page's back arrow and session filters at the lower left. */
+.list-view { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.75rem 0.75rem 1rem; }
+.instructions { margin: 1.5rem 0.5rem; color: #555; font-size: 1.05rem; line-height: 1.4; text-align: center; }
+
+.group {
+    margin: 0.75rem 0 0;
+    padding-left: 0.6rem;
+    border-left: 0.35rem solid var(--ingredient);
+    color: #333;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.rows { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 3.5rem;
+    padding: 0.7rem 0.8rem;
+    border: 0;
+    border-radius: 0.8rem;
+    background: #f2f2f2;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+}
+button.row { cursor: pointer; }
+button.row:active { background: #e4e4e4; }
+button.row:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+.faded .row { opacity: 0.4; }
+
+.mark { display: block; width: 2.5rem; height: auto; }
+.text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.name { color: #222; font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.description { color: #555; font-size: 0.95rem; line-height: 1.35; white-space: pre-line; overflow-wrap: anywhere; }
+.session {
+    padding: 0.15rem 0.55rem;
+    border-radius: 1rem;
+    background: #d0d0d0;
+    color: #444;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.add {
+    position: fixed;
+    z-index: 4; /* over the page's bottom bar */
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #444;
+    font-size: 2.4rem;
+    box-shadow: 0 0.15rem 0.6rem rgb(0 0 0 / 0.25);
+    cursor: pointer;
+}
+.add:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }

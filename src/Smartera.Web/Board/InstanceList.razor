@@ -1,0 +1,161 @@
+@* MOB-1: the instance view on phones. A list instead of the hexagon grid: no panning, moving or sorting. Rows follow
+   the grid in reading order (InstanceRules.ReadingOrder); with all ingredients, grouped by ingredient in board order.
+   A tap on a row opens Edit / Delete (owners and above). "+" adds an instance in the grid's first free cell, so the
+   desktop grid stays valid. The rights, the session check and the mission counts are InstanceGrid's. *@
+@inject Dialogs Dialogs
+
+<div class="list-view">
+    @if (Ingredient != null)
+    {
+        <CardDrawer Ingredient="Ingredient" Compact="true" OnAddInstance="StartAdding" />
+    }
+
+    @if (Groups.Count == 0)
+    {
+        <p class="instructions">@Localization.Get(Ingredient != null ? "instance_instructions" : "aggregated_instructions")</p>
+    }
+    @foreach (var (ingredient, instances) in Groups)
+    {
+        string color = BoardLayout.ColorOf(ingredient.name);
+        @if (Ingredient == null)
+        {
+            <h2 class="group" style="--ingredient:@color">@Ingredient.GetTranslationFromCode(Ingredient.GetCode(ingredient.name))</h2>
+        }
+        <ul class="rows">
+            @foreach (Instance instance in instances)
+            {
+                bool faded = !SessionFilter.Shows(SelectedSessions, instance);
+                <li @key="instance" class="@(faded ? "faded" : "")">
+                    @if (canEdit)
+                    {
+                        <button class="row" type="button" aria-haspopup="dialog" @onclick="() => OpenMenu(ingredient, instance)">
+                            @Row(instance, color)
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="row">@Row(instance, color)</div>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@if (Ingredient != null)
+{
+    <button class="add" type="button" aria-label="@Localization.CapGet("add_instance")" @onclick="StartAdding"><Icon Name="plus" /></button>
+}
+
+@if (form)
+{
+    <InstanceForm Instance="editing" OnConfirm="ConfirmForm" OnCancel="CloseForm" />
+}
+
+@if (menuFor != null)
+{
+    <Dialog Title="@menuFor.name" OnCancel="() => menuFor = null">
+        <Actions>
+            <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => menuFor = null">@Localization.CapGet("web_cancel")</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.Button" OnClick="EditFromMenu" data-autofocus>@Localization.CapGet("edit")</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.Negative" OnClick="DeleteFromMenu">@Localization.CapGet("delete")</AppButton>
+        </Actions>
+    </Dialog>
+}
+
+@code {
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter, EditorRequired] public HashSet<int> SelectedSessions { get; set; } = default!;
+    /// <summary>The ingredient to show; null shows the instances of all ingredients.</summary>
+    [Parameter] public Ingredient? Ingredient { get; set; }
+
+    private bool canEdit;
+    private bool form;
+    private Instance? editing, menuFor;
+    private Ingredient? menuOwner;
+
+    // One group per ingredient that has instances; one ingredient: just its own (even when empty, no group).
+    private List<(Ingredient Ingredient, List<Instance> Instances)> Groups
+    {
+        get
+        {
+            IEnumerable<Ingredient> ingredients = Ingredient != null
+                ? new[] { Ingredient }
+                : BoardLayout.Tiles.Where(t => t.Code != BoardLayout.All)
+                    .Select(t => BoardLayout.FindIngredient(Sip, t)).Where(i => i != null)!;
+            return ingredients
+                .Select(i => (i, InstanceRules.ReadingOrder(i.instances)))
+                .Where(g => g.Item2.Count > 0)
+                .ToList();
+        }
+    }
+
+    protected override void OnParametersSet() => canEdit = InstanceRules.CanEditOrDelete(Sip);
+
+    private RenderFragment Row(Instance instance, string color) => __builder =>
+    {
+        <svg class="mark" viewBox="-0.5 -0.44 1 0.88" aria-hidden="true" focusable="false">
+            <path d="@HexShape.Instance" fill="@color" />
+        </svg>
+        <span class="text">
+            <span class="name">@instance.name</span>
+            <span class="description">@(string.IsNullOrWhiteSpace(instance.description) ? Localization.CapGet("no_description") : instance.description)</span>
+        </span>
+        <span class="session">@Localization.CapGet("session") @instance.sessionNumber</span>
+    };
+
+    // ---- Adding (as InstanceGrid.StartAdding), then the first free cell instead of placing by hand.
+    private async Task StartAdding()
+    {
+        if (Ingredient == null) return;
+        if (!InstanceRules.CanCreate(Sip)) { await Unauthorized(); return; }
+        if (InstanceRules.NeedsActiveSession(Sip))
+        {
+            await Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("active_session_not_found"));
+            return;
+        }
+        (form, editing) = (true, null);
+    }
+
+    private void CloseForm() => (form, editing) = (false, null);
+
+    private void ConfirmForm(InstanceForm.Result result)
+    {
+        if (editing != null)
+        {
+            InstanceRules.Edit(editing, result.Title, result.Description);
+            CloseForm();
+            SaveManager.Save();
+            return;
+        }
+        CloseForm();
+        InstanceRules.Create(Sip, Ingredient!, result.Title, result.Description, InstanceRules.FirstFreeCell(Ingredient!));
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Creation);
+        SaveManager.Save();
+    }
+
+    // ---- Edit and delete (as InstanceGrid's hexagon menu, which counts as (Instance, Interaction)).
+    private void OpenMenu(Ingredient owner, Instance instance)
+    {
+        (menuFor, menuOwner) = (instance, owner);
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Interaction);
+    }
+
+    private void EditFromMenu()
+    {
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Deletion);
+        (form, editing, menuFor) = (true, menuFor, null);
+    }
+
+    private async Task DeleteFromMenu()
+    {
+        (Instance instance, Ingredient owner) = (menuFor!, menuOwner!);
+        menuFor = null;
+        if (!await Dialogs.ConfirmAsync(Localization.CapGet("warning_delete"), Localization.CapGet("warning"))) return;
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Deletion);
+        InstanceRules.Delete(owner, instance);
+        SaveManager.Save();
+    }
+
+    private Task Unauthorized() => Dialogs.MessageAsync(MessageKind.Warning, Localization.CapGet("unauthorized"));
+}

@@ -1,0 +1,67 @@
+@* MOB-1: the board on phones. The same 14 hexagons as IngredientBoard, two wide in a honeycomb that scrolls down:
+   "All ingredients" first, then the board read top to bottom, left to right. A tap opens an ingredient; the small
+   ⓘ shows its description under the hexagon (phones have no hover). *@
+<ol class="honeycomb" aria-label="@Localization.CapGet("board")">
+    @for (int i = 0; i < Ordered.Count; i++)
+    {
+        BoardTile tile = Ordered[i];
+        bool isAll = tile.Code == BoardLayout.All;
+        Ingredient? ingredient = isAll ? null : BoardLayout.FindIngredient(Sip, tile);
+        bool active = isAll || ingredient?.active == true;
+        bool faded = !active || (ingredient != null && !SessionFilter.Shows(SelectedSessions, ingredient));
+        int count = ingredient?.instances?.Count ?? 0;
+        string label = isAll ? Localization.CapGet("all_ingredients") : Ingredient.GetTranslationFromCode(tile.Code);
+        bool shown = described == tile.Code;
+
+        <li @key="tile.Code" class="cell @(i % 2 == 0 ? "left" : "right") @(shown ? "open" : "")" style="grid-row:@(i / 2 + 1)">
+            <button class="hex @(faded ? "faded" : "")" type="button" disabled="@(!active)"
+                    aria-label="@(count > 0 ? $"{label}, {count}" : label)" @onclick="() => OnOpen.InvokeAsync(tile)">
+                <svg viewBox="-0.5 -0.44 1 0.88" aria-hidden="true" focusable="false">
+                    @if (isAll)
+                    {
+                        <circle class="frame" r="0.395" stroke="@tile.Color" />
+                    }
+                    else
+                    {
+                        <path class="frame" d="@HexShape.Tile" stroke="@tile.Color" />
+                    }
+                    <HexText Text="@label" />
+                    @if (count > 0)
+                    {
+                        <g transform="translate(0.192 -0.288)">
+                            <path d="@HexShape.Badge" fill="@tile.Color" />
+                            <text class="badge-number" y="0.047" font-size="0.135" text-anchor="middle">@count</text>
+                        </g>
+                    }
+                </svg>
+            </button>
+            @if (!isAll)
+            {
+                <button class="info" type="button" aria-expanded="@(shown ? "true" : "false")" aria-controls="@DescriptionId(tile)"
+                        aria-label="@($"{Localization.CapGet("web_show_description")}: {label}")" @onclick="() => Toggle(tile.Code)">i</button>
+                <div class="description" id="@DescriptionId(tile)" hidden="@(!shown)">
+                    @LoadingManager.GetIngredientDescription(ingredient?.name ?? tile.Code)
+                </div>
+            }
+        </li>
+    }
+</ol>
+
+@code {
+    private static int count;
+    private readonly int id = ++count;
+    private string? described;
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter, EditorRequired] public HashSet<int> SelectedSessions { get; set; } = default!;
+    [Parameter] public EventCallback<BoardTile> OnOpen { get; set; }
+
+    // "All ingredients" first, then top to bottom (world y down), left to right.
+    public static IReadOnlyList<BoardTile> Ordered { get; } = BoardLayout.Tiles
+        .OrderBy(t => t.Code != BoardLayout.All).ThenByDescending(t => t.Y).ThenBy(t => t.X).ToList();
+
+    private string DescriptionId(BoardTile tile) => $"phone-ingdesc-{id}-{tile.Code}";
+
+    // One description at a time; the same ⓘ hides it again.
+    private void Toggle(string code) => described = described == code ? null : code;
+}

@@ -54,6 +54,21 @@
 .stack span { display: block; margin-top: 0.6rem; color: #333; font-size: 0.95rem; }
 .stack:focus-visible { outline: 3px solid var(--color-active); outline-offset: 4px; border-radius: 0.6rem; }
 
+/* MOB-1: the phone form. */
+.compact { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 1.4rem;
+    background: #e8e8e8;
+    color: #333;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.chip:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
+
 @media (max-width: 700px) {
     .panel { width: 8rem; padding: 1rem 0.6rem; }
 }

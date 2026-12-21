@@ -2,6 +2,19 @@
    and its reflection-question deck. Opening a deck zooms it (CardDeck). The pictures load only while it is open. *@
 @inject LocalizationService Languages
 
+@if (Compact)
+{
+    @* MOB-1: on phones, two buttons above the list instead of the drawer. *@
+    <div class="compact">
+        @if (cards.Count > 0)
+        {
+            <button class="chip" type="button" @onclick="() => Zoom(Deck.Cards)">@Localization.CapGet("web_cards")</button>
+        }
+        <button class="chip" type="button" @onclick="() => Zoom(Deck.Questions)">@Localization.CapGet("web_reflection_questions")</button>
+    </div>
+}
+else
+{
 <aside class="drawer @(open ? "open" : "")" aria-label="@Localization.CapGet("web_cards")">
     <button class="handle" type="button" aria-expanded="@(open ? "true" : "false")" aria-controls="@panelId"
             aria-label="@Localization.CapGet("web_cards")" @onclick="() => open = !open">
@@ -24,6 +37,7 @@
         }
     </div>
 </aside>
+}
 
 @if (zoomed == Deck.Cards)
 {
@@ -43,6 +57,8 @@ else if (zoomed == Deck.Questions)
 
     [Parameter, EditorRequired] public Ingredient Ingredient { get; set; } = default!;
     [Parameter] public EventCallback OnAddInstance { get; set; }
+    /// <summary>MOB-1: two buttons in a row (phones) instead of the drawer at the right edge.</summary>
+    [Parameter] public bool Compact { get; set; }
 
     private bool open = true;
     private Deck zoomed;

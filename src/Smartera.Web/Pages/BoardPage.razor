@@ -4,6 +4,7 @@
 @inject AppState State
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
+@inject LayoutState Layout
 @implements IAsyncDisposable
 
 @if (sip != null)
@@ -11,10 +12,18 @@
     <PageTitle>@sip.GetTitle()</PageTitle>
     @if (tile == null)
     {
-        <main class="page">
+        <main class="page @(Layout.IsPhone ? "phone" : "")">
             <header><h1>@Heading</h1></header>
             <div class="canvas">
-                <IngredientBoard Sip="sip" SelectedSessions="selected" OnOpen="t => Navigation.NavigateTo(Links.Board(sip, t))" />
+                @* MOB-1: on phones, a honeycomb two hexagons wide that scrolls down. *@
+                @if (Layout.IsPhone)
+                {
+                    <PhoneBoard Sip="sip" SelectedSessions="selected" OnOpen="t => Navigation.NavigateTo(Links.Board(sip, t))" />
+                }
+                else
+                {
+                    <IngredientBoard Sip="sip" SelectedSessions="selected" OnOpen="t => Navigation.NavigateTo(Links.Board(sip, t))" />
+                }
             </div>
             @* Unity: the dashboard (left of the board) and the badge panel (top right) belong to the board only. *@
             <div class="side"><Dashboard Sip="sip" /></div>
@@ -28,10 +37,20 @@
     {
         @* Unity's instance view has no heading: the breadcrumb names the ingredient. The grid covers the window as
            Unity's camera; the back arrow and the session filters sit over it at the bottom left. *@
-        <main class="instances">
-            <h1 class="visually-hidden">@Heading</h1>
-            <InstanceGrid @key="(sip, tile)" Sip="sip" SelectedSessions="selected" Title="@Heading"
-                          Ingredient="@(tile.Code == BoardLayout.All ? null : BoardLayout.FindIngredient(sip, tile))" />
+        <main class="instances @(Layout.IsPhone ? "phone" : "")">
+            @* MOB-1: on phones, a list instead of the grid, under a visible heading. *@
+            @if (Layout.IsPhone)
+            {
+                <h1 class="list-heading">@Heading</h1>
+                <InstanceList @key="(sip, tile)" Sip="sip" SelectedSessions="selected"
+                              Ingredient="@(tile.Code == BoardLayout.All ? null : BoardLayout.FindIngredient(sip, tile))" />
+            }
+            else
+            {
+                <h1 class="visually-hidden">@Heading</h1>
+                <InstanceGrid @key="(sip, tile)" Sip="sip" SelectedSessions="selected" Title="@Heading"
+                              Ingredient="@(tile.Code == BoardLayout.All ? null : BoardLayout.FindIngredient(sip, tile))" />
+            }
             <div class="corner">
                 <a class="back" href="@Links.Board(sip)" aria-label="@Localization.CapGet("board")"><Icon Name="back" /></a>
                 <SessionChips Sessions="sip.GetSessions().Select(s => s.sessionNumber)" Selected="selected" OnChanged="StateHasChanged" />
@@ -52,6 +71,10 @@
     private DotNetObjectReference<BoardPage>? self;
 
     private string Heading => tile == null ? sip!.GetTitle() : Links.Label(tile);
+
+    protected override void OnInitialized() => Layout.Changed += OnLayoutChanged;
+
+    private void OnLayoutChanged() => InvokeAsync(StateHasChanged);
 
     protected override void OnParametersSet()
     {
@@ -88,6 +111,7 @@
 
     public async ValueTask DisposeAsync()
     {
+        Layout.Changed -= OnLayoutChanged;
         try
         {
             if (keys != null)

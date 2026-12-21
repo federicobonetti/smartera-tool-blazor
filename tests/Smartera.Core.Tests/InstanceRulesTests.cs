@@ -22,6 +22,27 @@ public class InstanceRulesTests
 
     private static Instance At(float x, float y) => new Instance { id = $"{x}/{y}", pos = new Pos(x, y, -3) };
 
+    // MOB-1: the phone list reads the grid row by row from the top, left to right; an odd column's half-row shift
+    // keeps it in its row; unplaced instances come last.
+    [Test]
+    public void ReadingOrderGoesRowByRowFromTheTop()
+    {
+        Instance PlacedAt((int, int) cell, string id)
+        {
+            var place = InstanceRules.PlaceOf(cell);
+            return new Instance { id = id, pos = new Pos(place.x, place.y, -3) };
+        }
+        var unplaced = new Instance { id = "unplaced" };
+        var list = new List<Instance>
+        {
+            unplaced, PlacedAt((1, -1), "low right"), PlacedAt((1, 0), "top odd"), PlacedAt((-2, -1), "low left"),
+            PlacedAt((0, 0), "top even"), null, PlacedAt((-1, 0), "top left odd")
+        };
+        Assert.That(InstanceRules.ReadingOrder(list).Select(i => i.id),
+            Is.EqualTo(new[] { "top left odd", "top even", "top odd", "low left", "low right", "unplaced" }));
+        Assert.That(InstanceRules.ReadingOrder(null), Is.Empty);
+    }
+
     [TestCase(0f, 0f, 0, 0)]
     [TestCase(0.75f, 0.433012754f, 1, 0)]
     [TestCase(-0.75f, 0.433012754f, -1, 0)]

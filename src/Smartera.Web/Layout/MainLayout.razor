@@ -4,6 +4,7 @@
 @inject NavigationManager Navigation
 @inject Dialogs Dialogs
 @inject LocalizationService Texts
+@inject LayoutState Layout
 
 @if (State.Ready && (State.HasSession || OpenWithoutSession))
 {
@@ -42,6 +43,7 @@
         State.Changed += OnChanged;
         Dialogs.Changed += StateHasChanged;
         Texts.Changed += StateHasChanged;
+        await Layout.StartAsync(); // MOB-1: known before the first page shows
         string query = Navigation.ToAbsoluteUri(Navigation.Uri).Query.TrimStart('?');
         await State.StartAsync(query.Split('&').FirstOrDefault(p => p.StartsWith("lang="))?["lang=".Length..]);
     }
