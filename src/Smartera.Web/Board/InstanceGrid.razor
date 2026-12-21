@@ -87,7 +87,7 @@ else if (panX != 0 || panY != 0)
     <Dialog Title="@menuFor.name" OnCancel="() => menuFor = null">
         <Actions>
             <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => menuFor = null">@Localization.CapGet("web_cancel")</AppButton>
-            <AppButton Style="AppButton.ButtonStyle.Button" OnClick="EditFromMenu" data-autofocus>@Localization.CapGet("edit")</AppButton>
+            <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="EditFromMenu" data-autofocus>@Localization.CapGet("edit")</AppButton>
             <AppButton Style="AppButton.ButtonStyle.Negative" OnClick="DeleteFromMenu">@Localization.CapGet("delete")</AppButton>
         </Actions>
     </Dialog>
