@@ -68,13 +68,17 @@ else if (form == FormKind.Join)
             SaveManager.currentSIP = sip;
             LoadingManager.CheckMissions();
             LoadingManager.CheckBadges();
+            CloseForm();
+            SaveManager.Save();
         }
         else
         {
-            SipEditing.Edit(editing, result.Title, result.Description, result.Picture);
+            // FIX-21: saves the card's SIP. Unity made it current when its menu opened; here the last opened SIP is.
+            SIP sip = editing;
+            SipEditing.Edit(sip, result.Title, result.Description, result.Picture);
+            CloseForm();
+            SaveManager.SaveSIP(sip);
         }
-        CloseForm();
-        SaveManager.Save();
     }
 
     private async Task Edit(SIP sip)
@@ -111,7 +115,7 @@ else if (form == FormKind.Join)
         else SipLists.Publish(State.Session, sip);
         StateHasChanged();
         await Api.Publish(sip.id, !published);
-        SaveManager.Save();
+        SaveManager.SaveSIP(sip); // Unity: SIPCardLogic.Publish/Revoke call SaveSIP(sip) (FIX-21)
     }
 
     // Unity: SIPCardLogic.LikeSIP. Unity left the number as it was; here it is read again.

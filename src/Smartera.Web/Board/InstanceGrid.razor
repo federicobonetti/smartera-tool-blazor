@@ -27,7 +27,7 @@
                         var cell = (c, r);
                         var place = InstanceRules.PlaceOf(cell);
                         <div class="cell" style="--x:@HexShape.Number(place.x);--y:@HexShape.Number(place.y)"
-                             @onpointerenter="() => cursor = cell" @onclick="() => Place(cell)"></div>
+                             @onpointerenter="() => (cursor, refused) = (cell, false)" @onclick="() => Place(cell)"></div>
                     }
                 }
             </div>
@@ -105,6 +105,7 @@ else if (panX != 0 || panY != 0)
 
     private ElementReference gridRef, addRef;
     private bool dragging, dragged;
+    private long dragPointer; // FIX-21: the pointer that pans; a second finger is ignored
     private bool pointerMoveWithoutDrag;
     private double startX, startY, lastX, lastY;
     private double panX, panY;
@@ -124,15 +125,15 @@ else if (panX != 0 || panY != 0)
     // ---- Panning (Unity: Pan). Not while placing: the hexagon follows the pointer then.
     private void StartDrag(PointerEventArgs e)
     {
-        if (Placing || e.Button is not (0 or 1)) return;
+        if (Placing || dragging || e.Button is not (0 or 1)) return;
         (startX, startY, lastX, lastY) = (e.ClientX, e.ClientY, e.ClientX, e.ClientY);
-        (dragging, dragged) = (true, false);
+        (dragging, dragged, dragPointer) = (true, false, e.PointerId);
     }
 
     private void Drag(PointerEventArgs e)
     {
-        pointerMoveWithoutDrag = !dragging;
-        if (!dragging) return;
+        pointerMoveWithoutDrag = !dragging || e.PointerId != dragPointer;
+        if (pointerMoveWithoutDrag) return;
         if (e.Buttons == 0) // released outside the grid
         {
             dragging = false;
@@ -144,7 +145,10 @@ else if (panX != 0 || panY != 0)
         (lastX, lastY) = (e.ClientX, e.ClientY);
     }
 
-    private void EndDrag() => dragging = false;
+    private void EndDrag(PointerEventArgs e)
+    {
+        if (e.PointerId == dragPointer) dragging = false;
+    }
 
     private void Recenter() => panX = panY = 0;
 
@@ -202,6 +206,8 @@ else if (panX != 0 || panY != 0)
         moving = instance;
         cursor = InstanceRules.CellOf(instance.pos.x, instance.pos.y);
         refused = false;
+        Recenter(); // FIX-21: the cells that take the pointer are around the view's home position
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Interaction); // Unity: the lift click
         await FocusGrid();
     }
 
@@ -224,6 +230,7 @@ else if (panX != 0 || panY != 0)
         InstanceRules.Move(Ingredient, moving!, cell);
         moving = null;
         revision++;
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Interaction); // Unity: the drop click
         SaveManager.Save();
         StateHasChanged();
         await FocusGrid();
@@ -240,6 +247,7 @@ else if (panX != 0 || panY != 0)
     // Arrow keys move the lifted hexagon a cell, Enter or Space places it, Escape puts it back.
     private async Task OnKey(KeyboardEventArgs e)
     {
+        dragged = false; // FIX-21: a pan that ended off a hexagon must not swallow the next keyboard activation
         if (!Placing) return;
         refused = false;
         switch (e.Key)
@@ -256,7 +264,11 @@ else if (panX != 0 || panY != 0)
     // ---- Edit and delete (Unity: the hexagon's menu, EditInstance). Owners and above.
     private void OpenMenu(Instance instance)
     {
-        if (!Placing) menuFor = instance;
+        if (dragged) { dragged = false; return; } // the end of a pan, not a click
+        if (Placing) return;
+        menuFor = instance;
+        // Unity: InstanceSecondaryInteractionUp is (Instance, Interaction) too (FIX-21).
+        FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Interaction);
     }
 
     private void EditFromMenu()

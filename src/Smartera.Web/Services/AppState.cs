@@ -6,7 +6,7 @@ namespace Smartera.Web.Services;
 // The texts load at start, so the login page is translated; the session loads after signing in: signed-in users get
 // their SIPs from the server, guests the sample save.
 public class AppState(HttpClient http, AuthState auth, ApiClient api, LocalizationService localization,
-    IJSRuntime js, AppConfig config)
+    IJSRuntime js, AppConfig config, SaveService saves)
 {
 
     public event Action? Changed;
@@ -92,6 +92,7 @@ public class AppState(HttpClient http, AuthState auth, ApiClient api, Localizati
         session.SIPs = await mine;
         session.AddInvitedSIPRange(await invited);
         session.publishedSIPs = await published;
+        SipEditing.ShareCopies(session); // FIX-21: one object per SIP
         return fromServer != null;
     }
 
@@ -103,6 +104,7 @@ public class AppState(HttpClient http, AuthState auth, ApiClient api, Localizati
         string? idToken = auth.IdToken;
         try { await js.InvokeVoidAsync("sessionStorage.removeItem", OidcUser.StorageKey(config)); }
         catch (JSException) { } // storage blocked: nothing was stored
+        await saves.FlushAsync(); // FIX-21: edits made just before logging out still reach the server
         SignOut();
         try { await js.InvokeVoidAsync("location.assign", OidcUser.EndSessionUrl(config, idToken, loginPage)); }
         catch (JSException) { } // signed out in the app already; the login page shows

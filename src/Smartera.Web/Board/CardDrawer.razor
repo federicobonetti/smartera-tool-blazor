@@ -12,12 +12,12 @@
         {
             @if (cards.Count > 0)
             {
-                <button class="stack" type="button" @onclick="() => zoomed = Deck.Cards">
+                <button class="stack" type="button" @onclick="() => Zoom(Deck.Cards)">
                     <img src="@($"unity/cards/{InstanceRules.CardImage(cards[0])}")" alt="" />
                     <span>@Localization.CapGet("web_cards")</span>
                 </button>
             }
-            <button class="stack" type="button" @onclick="() => zoomed = Deck.Questions">
+            <button class="stack" type="button" @onclick="() => Zoom(Deck.Questions)">
                 <img src="@QuestionPictures[0]" alt="" />
                 <span>@Localization.CapGet("web_reflection_questions")</span>
             </button>
@@ -52,6 +52,15 @@ else if (zoomed == Deck.Questions)
         InstanceRules.QuestionImages(Ingredient).Select(name => $"unity/rq/{Languages.Current}/{name}").ToList();
 
     protected override void OnParametersSet() => cards = InstanceRules.Cards(Ingredient);
+
+    // Unity: Deck.Interact → PrivilegeActionCheck → FeedbackManager.ActionPerformed, with the scene's (IngredientCard,
+    // View) and (ReflectionCard, View): opening a deck counts for missions m1 and m2 (FIX-21).
+    private void Zoom(Deck deck)
+    {
+        zoomed = deck;
+        FeedbackManager.ActionPerformed(deck == Deck.Cards ? ElementType.IngredientCard : ElementType.ReflectionCard,
+            ActionMode.View);
+    }
 
     // Unity's card button closes the zoom (DezoomDeck), then starts the view's add flow.
     private async Task AddInstance()

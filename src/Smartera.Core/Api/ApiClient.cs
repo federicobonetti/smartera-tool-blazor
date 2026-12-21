@@ -85,7 +85,7 @@ public class ApiClient
     public async Task<SIP> GetSIP(string id)
     {
         string response = await Get(JoinPath(Sip, Esc(id)));
-        return string.IsNullOrEmpty(response) ? null : SaveManager.FromJson<SIP>(response);
+        return string.IsNullOrEmpty(response) ? null : Parse<SIP>(response, "No readable sip. ");
     }
 
     // Unity: TryPutSIP. Updates the SIP when the server has it, creates it otherwise.
@@ -93,8 +93,10 @@ public class ApiClient
     {
         if (!CanSendToServer) return;
         string existing = await Get(JoinPath(Sip, Esc(sip.id)));
-        SIP found = string.IsNullOrEmpty(existing) ? null : SaveManager.FromJson<SIP>(existing);
-        if (!string.IsNullOrEmpty(found?.id)) await PutSIP(sip);
+        bool unreadable = false;
+        SIP found = string.IsNullOrEmpty(existing) ? null : Parse<SIP>(existing, "No readable sip. ", () => unreadable = true);
+        // An answer that cannot be read still means the server has the SIP: update it rather than create a second one.
+        if (unreadable || !string.IsNullOrEmpty(found?.id)) await PutSIP(sip);
         else await PostSIP(sip);
     }
 
@@ -131,7 +133,8 @@ public class ApiClient
     {
         string response = await Get(sip != null ? JoinPath(Invite, Sip, Esc(sip.id)) : JoinPath(InvitedUsers));
         if (string.IsNullOrEmpty(response)) return new List<APIUser>();
-        List<APIUser> users = SaveManager.FromJson<InvitedUsersArrayResponse>("{ \"users\":" + response + "}")?.users ?? new List<APIUser>();
+        List<APIUser> users = Parse<InvitedUsersArrayResponse>("{ \"users\":" + response + "}", "No readable invited users. ")?.users
+            ?? new List<APIUser>();
         return sip != null ? users : users.Where(u => u.sipId == SaveManager.currentSIP?.id).ToList();
     }
 
@@ -202,7 +205,7 @@ public class ApiClient
             }
             return await response.Content.ReadAsStringAsync();
         }
-        catch (HttpRequestException e)
+        catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException) // FIX-21: timeouts too
         {
             Failed?.Invoke($"Error: {e.Message} with type {method.Method} {url}");
             return null;
@@ -210,6 +213,18 @@ public class ApiClient
         finally
         {
             SetLoading(-1);
+        }
+    }
+
+    // FIX-21: a reply that is not the expected JSON is reported and read as no answer, instead of stopping the page.
+    private T Parse<T>(string json, string what, Action onFailure = null) where T : class
+    {
+        try { return SaveManager.FromJson<T>(json); }
+        catch (Exception e)
+        {
+            Failed?.Invoke(what + e.Message);
+            onFailure?.Invoke();
+            return null;
         }
     }
 

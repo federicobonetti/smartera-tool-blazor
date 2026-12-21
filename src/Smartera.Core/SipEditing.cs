@@ -93,10 +93,28 @@ public static class SipEditing
     }
 
     // Unity: EditSIP.Effect. The caller also deletes it on the server (DELETE sip/{id}) and saves.
+    // FIX-21: matched by id, and taken out of the published list too, so deleting a published SIP from its card
+    // removes the card and cannot leave a copy that a later save would send back to the server.
     public static void Delete(Save save, SIP sip)
     {
-        if (SaveManager.currentSIP == sip) SaveManager.currentSIP = null;
-        save.RemoveSIP(sip);
+        if (sip == null) return;
+        if (SaveManager.currentSIP != null && SaveManager.currentSIP.id == sip.id) SaveManager.currentSIP = null;
+        save.SIPs?.RemoveAll(s => s != null && s.id == sip.id);
+        save.publishedSIPs?.RemoveAll(s => s != null && s.id == sip.id);
+    }
+
+    // FIX-21: the server returns a published SIP of the user's both in "my SIPs" and in "published". The published
+    // list then uses the same object as "my SIPs", so an edit or a publish made on either card changes the SIP the
+    // app saves.
+    public static void ShareCopies(Save save)
+    {
+        if (save.SIPs == null || save.publishedSIPs == null) return;
+        for (int i = 0; i < save.publishedSIPs.Count; i++)
+        {
+            SIP published = save.publishedSIPs[i];
+            SIP mine = published == null ? null : save.SIPs.Find(s => s != null && s.id == published.id);
+            if (mine != null) save.publishedSIPs[i] = mine;
+        }
     }
 
     // Unity: the Edit and Delete menu items need Deletion (owner and above), checked on the card's SIP.

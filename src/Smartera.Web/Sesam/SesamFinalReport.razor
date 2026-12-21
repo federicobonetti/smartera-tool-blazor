@@ -93,7 +93,7 @@
     <ul class="ingredients">
         @foreach (SesamReportIngredient ingredient in report.ingredients)
         {
-            <li class="@(ingredient.priority == 0 ? "off" : "")" style="--ingredient:@ingredient.colorHex">
+            <li class="@(ingredient.priority == 0 ? "off" : "")" style="--ingredient:#@ingredient.colorHex">
                 <b class="prio-@ingredient.priority" aria-hidden="true">@Symbol(ingredient.priority)</b>
                 <span class="ing">@ingredient.name</span>
                 <span class="visually-hidden">: @PriorityLabel(ingredient.priority)</span>

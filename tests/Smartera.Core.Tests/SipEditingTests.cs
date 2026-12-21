@@ -93,6 +93,38 @@ public class SipEditingTests
         Assert.That(SaveManager.currentSIP, Is.Null);
     }
 
+    // FIX-21: a published SIP of the user's is loaded twice (mine and published). Deleting either copy removes both,
+    // and clears the current SIP when it is the same SIP, so no later save sends it back to the server.
+    [Test]
+    public void DeleteMatchesByIdInBothLists()
+    {
+        SIP mine = SipEditing.Create(save, "A", "", null);
+        SIP publishedCopy = new SIP(save.currentAccount) { id = mine.id };
+        save.publishedSIPs = new List<SIP> { publishedCopy };
+        SaveManager.currentSIP = mine;
+
+        SipEditing.Delete(save, publishedCopy);
+
+        Assert.That(save.SIPs, Is.Empty);
+        Assert.That(save.publishedSIPs, Is.Empty);
+        Assert.That(SaveManager.currentSIP, Is.Null);
+    }
+
+    // FIX-21: after loading, the published list uses the "my SIPs" object, so an edit on either card is saved.
+    [Test]
+    public void ShareCopiesMakesOneObjectPerSip()
+    {
+        SIP mine = SipEditing.Create(save, "A", "", null);
+        SIP copy = new SIP(save.currentAccount) { id = mine.id };
+        SIP someoneElses = new SIP(new Account("other")) { id = "other-sip" };
+        save.publishedSIPs = new List<SIP> { copy, someoneElses };
+
+        SipEditing.ShareCopies(save);
+
+        Assert.That(save.publishedSIPs[0], Is.SameAs(mine));
+        Assert.That(save.publishedSIPs[1], Is.SameAs(someoneElses));
+    }
+
     [TestCase(Role.admin, true)]
     [TestCase(Role.sipowner, true)]
     [TestCase(Role.leadcodesigner, false)]

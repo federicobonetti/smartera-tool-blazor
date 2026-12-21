@@ -14,8 +14,17 @@ public static class SaveManager
     public static Save currentSession;
     public static SIP currentSIP;
     public static event Action SaveRequested;
+    // The SIP to save is fixed when the save is asked for, not when the app gets round to sending it (FIX-21).
+    public static event Action<SIP> SipSaveRequested;
 
-    public static void Save() => SaveRequested?.Invoke();
+    public static void Save() => SaveSIP(currentSIP);
+
+    // Unity: SaveManager.SaveSIP. Saves the preferences and the given SIP (none when it is null).
+    public static void SaveSIP(SIP sip)
+    {
+        SipSaveRequested?.Invoke(sip);
+        SaveRequested?.Invoke();
+    }
 
     public static T FromJson<T>(string json)
     {
