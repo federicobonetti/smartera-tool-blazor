@@ -51,7 +51,6 @@ public class Identification
     "lichen", "mandarin", "nutmeg", "orchid", "plum", "quince", "rosewood", "sable", "tangelo"
 };
     static string glyphs = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-    static string letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
     static string lettersLower = "abcdefghijklmnopqrstuvwxyz";
     public static string RandomIntelligible()
     {

@@ -4,6 +4,7 @@
 @inject AuthState Auth
 @inject Dialogs Dialogs
 @inject NavigationManager Navigation
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
 @implements IDisposable
 
 <header class="bar">
@@ -104,11 +105,13 @@
         return Task.CompletedTask;
     }
 
-    // Unity: AccountMenu "Log out" -> SaveManager.RevokeSession -> LoginView.
-    private void LogOut()
+    // Unity: AccountMenu "Log out" -> SaveManager.RevokeSession -> LoginView. M1-1: an AAC account also ends its AAC
+    // session; the page leaves for AAC and comes back to the login page, so the app starts again empty.
+    private async Task LogOut()
     {
         open = false;
-        State.SignOut();
+        if (State.IsAccount) await State.LogOutAccountAsync(Navigation.ToAbsoluteUri("login"));
+        else State.SignOut();
     }
 
     private void CloseOnEscape(KeyboardEventArgs e)

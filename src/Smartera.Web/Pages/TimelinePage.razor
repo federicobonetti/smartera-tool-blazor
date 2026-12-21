@@ -42,7 +42,13 @@
                             }
                             <span class="visually-hidden">@KindOf(item): @item.Title</span>
                         </a>
-                        <span class="tip" role="tooltip" id="@($"tip-{items.IndexOf(item)}")"><strong>@item.Title</strong> @Format(item.Date)</span>
+                        @* Unity: OpenBubble lists every item under the pointer, so items drawn on top of each other share one bubble. *@
+                        <span class="tip" role="tooltip" id="@($"tip-{items.IndexOf(item)}")">
+                            @foreach (TimelineItem shown in Overlapping(item))
+                            {
+                                <span class="entry"><strong>@shown.Title</strong> @Format(shown.Date)</span>
+                            }
+                        </span>
                     </li>
                 }
             </ul>
@@ -90,6 +96,17 @@
         Timeline.ToggleView(sip!);
         multi = Timeline.ViewOf(sip!) == Timeline.Multi;
     }
+
+    // Items closer than this share a spot: about one item's width on a desktop window.
+    private const double Overlap = 0.025;
+
+    // The item first, then the others in its row that it overlaps.
+    private IEnumerable<TimelineItem> Overlapping(TimelineItem item) =>
+        items.Where(other => other == item || (RowOf(other) == RowOf(item)
+            && Math.Abs(Math.Clamp(other.Position, 0, 1) - Math.Clamp(item.Position, 0, 1)) < Overlap))
+             .OrderBy(other => other != item);
+
+    private int RowOf(TimelineItem item) => multi ? item.Lane : 0;
 
     private static string Format(DateTime date) => date.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
 

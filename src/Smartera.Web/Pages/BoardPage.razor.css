@@ -20,7 +20,8 @@ footer { grid-area: footer; }
        window; the title, dashboard, badges and session filters sit over it. */
     .page .canvas { position: fixed; inset: 0; z-index: 0; }
     header, footer { position: relative; z-index: 1; pointer-events: none; }
-    header > *, footer > * { pointer-events: auto; }
+    /* ::deep: the session chips are SessionChips markup, which this file's scoped rules do not reach. */
+    header > *, footer > ::deep * { pointer-events: auto; }
     .side { grid-area: canvas; z-index: 1; align-self: center; justify-self: start; padding: 0 0 0 2rem; }
     .side ::deep .dashboard { flex-direction: column; align-items: flex-start; }
     .shelf { grid-area: canvas; z-index: 1; align-self: start; justify-self: end; padding: 0.5rem 1.5rem 0 0; }

@@ -68,7 +68,7 @@
 
         @if (formOpen)
         {
-            <SessionForm Session="editing" OnConfirm="Confirm" OnCancel="CloseForm" />
+            <SessionForm Session="editing" Sip="sip" OnConfirm="Confirm" OnCancel="CloseForm" />
         }
     </main>
 }
@@ -119,6 +119,13 @@
         }
         else
         {
+            // Unity: ToggleStakeholderAssignationToSession for each change; Edit then saves everything once.
+            foreach (StakeholderType type in sip!.GetStakeholderTypes())
+            {
+                bool has = editing.GetStakeholderType(type.type) != null;
+                if (result.Stakeholders.Contains(type) && !has) sip.AddStakeholderTypeToSession(editing, type);
+                else if (!result.Stakeholders.Contains(type) && has) sip.RemoveStakeholderTypeFromSession(editing, type);
+            }
             SessionRules.Edit(editing, result.Title, result.Description);
             FeedbackManager.ActionPerformed(ElementType.Session, ActionMode.Deletion);
         }

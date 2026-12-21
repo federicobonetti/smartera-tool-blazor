@@ -15,6 +15,17 @@ public static class LoadingManager
     public static List<Mission> missions;
     public static List<Badge> badges;
 
+    // Unity: LoadingManager.LoadIngredients. SIPs saved before the "sustainability" ingredient existed get it, active,
+    // when they open (in memory; it is saved with the next change). True when it was added.
+    public static bool AddMissingSustainability(SIP sip)
+    {
+        if (sip == null) return false;
+        sip.ingredients ??= new List<Ingredient>();
+        if (sip.ingredients.Exists(x => x?.name != null && x.name.Contains("sustainability"))) return false;
+        sip.AddIngredient(new Ingredient("sustainability"));
+        return true;
+    }
+
     public static string CleanString(string input)
     {
         return input.Replace("\r", "").Replace("\n", "");

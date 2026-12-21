@@ -1,5 +1,5 @@
-@* Add a session, or change its title and description (Unity: InputDialogSESSION, SessionDetails).
-   Both fields are needed, as Unity's submit check. The Sessions page styles it. *@
+@* Add a session, or change its title, description and stakeholders (Unity: InputDialogSESSION, SessionDetails).
+   Both text fields are needed, as Unity's submit check. The Sessions page styles the form. *@
 <Dialog Title="@Localization.CapGet(Session == null ? "add_session" : "insert_session_details")" OnCancel="() => OnCancel.InvokeAsync()">
     <ChildContent>
         <form id="@formId" class="form" @onsubmit="Submit">
@@ -7,6 +7,24 @@
             <input id="@($"{formId}-title")" @bind="title" @bind:event="oninput" autocomplete="off" data-autofocus />
             <label for="@($"{formId}-description")">@Localization.CapGet("insert_description")</label>
             <textarea id="@($"{formId}-description")" rows="3" @bind="description" @bind:event="oninput"></textarea>
+            @if (Session != null)
+            {
+                @* Unity: SessionDetails' stakeholder badges and the palette that adds or removes them (OpenStakeholderPalette). *@
+                <fieldset class="people">
+                    <legend>@Localization.CapGet("stakeholders")</legend>
+                    @if (Types.Count == 0)
+                    {
+                        <p class="none">@Localization.CapGet("no_stakeholders_defined")</p>
+                    }
+                    @foreach (StakeholderType type in Types)
+                    {
+                        <label class="person">
+                            <input type="checkbox" checked="@chosen.Contains(type)" @onchange="e => Choose(type, (bool)e.Value!)" />
+                            @StakeholderRules.Label(type.type)
+                        </label>
+                    }
+                </fieldset>
+            }
         </form>
     </ChildContent>
     <Actions>
@@ -16,24 +34,38 @@
 </Dialog>
 
 @code {
-    public record Result(string Title, string Description);
+    // Stakeholders: the SIP's types the session should have (edit only).
+    public record Result(string Title, string Description, IReadOnlyCollection<StakeholderType> Stakeholders);
 
     private static int count;
     private readonly string formId = $"session-form-{++count}";
 
     // Null: a new session.
     [Parameter] public Session? Session { get; set; }
+    [Parameter] public SIP? Sip { get; set; }
     [Parameter] public EventCallback<Result> OnConfirm { get; set; }
     [Parameter] public EventCallback OnCancel { get; set; }
 
     private string title = "", description = "";
+    private readonly HashSet<StakeholderType> chosen = [];
+
+    private List<StakeholderType> Types => Sip?.GetStakeholderTypes() ?? [];
 
     private bool Valid => !string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(description);
 
     protected override void OnInitialized()
     {
-        if (Session != null) (title, description) = (Session.title ?? "", Session.description ?? "");
+        if (Session == null) return;
+        (title, description) = (Session.title ?? "", Session.description ?? "");
+        foreach (StakeholderType type in Types)
+            if (Session.GetStakeholderType(type.type) != null) chosen.Add(type);
     }
 
-    private Task Submit() => Valid ? OnConfirm.InvokeAsync(new Result(title, description)) : Task.CompletedTask;
+    private void Choose(StakeholderType type, bool on)
+    {
+        if (on) chosen.Add(type);
+        else chosen.Remove(type);
+    }
+
+    private Task Submit() => Valid ? OnConfirm.InvokeAsync(new Result(title, description, chosen)) : Task.CompletedTask;
 }

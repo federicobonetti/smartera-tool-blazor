@@ -66,7 +66,7 @@
 .tip {
     position: absolute;
     z-index: 3;
-    bottom: calc(100% + 0.3rem);
+    top: calc(100% + 0.3rem); /* below: a shared bubble can be tall, and above it would run under the top bar */
     left: 50%;
     display: none;
     width: max-content;
@@ -80,6 +80,8 @@
     transform: translateX(-50%);
 }
 .tip strong { display: block; }
+.tip .entry { display: block; }
+.tip .entry + .entry { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid #ddd; }
 .item:hover .tip, .item:focus-within .tip { display: block; }
 .item:hover, .item:focus-within { z-index: 3; }
 

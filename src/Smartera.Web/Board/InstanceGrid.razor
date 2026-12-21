@@ -1,13 +1,14 @@
 @* The instance view (Unity: InstanceView): the hexagons of one ingredient on Unity's grid, or of all of them.
    Dragging pans. One world unit is a fifth of the view's height, centred on (0, -1), as Unity's camera there
-   (orthographic size 2.5, Pan.homePos). With an ingredient: add, move, edit, delete, sort, and the card drawer. *@
+   (orthographic size 2.5, Pan.homePos). With an ingredient: add, move, edit, delete, sort, and the card drawer.
+   All ingredients: edit and delete only (Unity: AggregatedView's editMenu; moving there is left out). *@
 @inject Dialogs Dialogs
 
 <div class="grid @(Placing ? "placing" : "") @(dragging ? "dragging" : "")" @ref="gridRef" tabindex="-1" role="region" aria-label="@Title"
      @onpointerdown="StartDrag" @onpointermove="Drag" @onpointerup="EndDrag" @onkeydown="OnKey" @onkeydown:preventDefault="Placing">
     <div class="layer" style="transform:translate(@(Pixels(panX)), @(Pixels(panY)))">
         <InstanceTiles Sip="Sip" Ingredient="Ingredient" SelectedSessions="SelectedSessions" Revision="revision"
-                       Interactive="@(Ingredient != null && InstanceRules.CanMove(Sip) && !Placing)" CanEdit="@(Ingredient != null && InstanceRules.CanEditOrDelete(Sip))"
+                       Interactive="@(Ingredient != null && InstanceRules.CanMove(Sip) && !Placing)" CanEdit="@InstanceRules.CanEditOrDelete(Sip)"
                        Lifted="moving" LiftedAt="@CursorPlace" LiftedTaken="CursorTaken"
                        OnActivate="PickUp" OnMenu="OpenMenu" />
         @if (adding != null)
@@ -270,7 +271,10 @@ else if (panX != 0 || panY != 0)
         menuFor = null;
         if (!await Dialogs.ConfirmAsync(Localization.CapGet("warning_delete"), Localization.CapGet("warning"))) return;
         FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Deletion);
-        InstanceRules.Delete(Ingredient!, instance);
+        // All ingredients: the instance's own ingredient (Unity: EditInstance finds it by ingredientCategory).
+        Ingredient? owner = Ingredient ?? Sip.GetIngredients()?.FirstOrDefault(i => i.instances?.Contains(instance) == true);
+        if (owner == null) return;
+        InstanceRules.Delete(owner, instance);
         revision++;
         SaveManager.Save();
         StateHasChanged();

@@ -26,6 +26,25 @@ public class SipEditingTests
 
     private void CountSave() => saves++;
 
+    // M5: Unity's LoadingManager.LoadIngredients adds "sustainability" to SIPs saved before it existed.
+    [Test]
+    public void OldSipsGetSustainabilityOnce()
+    {
+        var old = new SIP(save.currentAccount) { ingredients = new List<Ingredient> { new Ingredient("people") } };
+        Assert.That(LoadingManager.AddMissingSustainability(old), Is.True);
+        Ingredient added = old.ingredients.Find(i => i.name == "sustainability");
+        Assert.That(added, Is.Not.Null);
+        Assert.That(added.active, Is.True);
+        Assert.That(LoadingManager.AddMissingSustainability(old), Is.False);
+        Assert.That(old.ingredients.Count(i => i.name.Contains("sustainability")), Is.EqualTo(1));
+
+        var named = new SIP(save.currentAccount) { ingredients = new List<Ingredient> { new Ingredient("environmental sustainability") } };
+        Assert.That(LoadingManager.AddMissingSustainability(named), Is.False, "the old name counts");
+        Assert.That(LoadingManager.AddMissingSustainability(new SIP(save.currentAccount) { ingredients = null }), Is.True);
+        Assert.That(LoadingManager.AddMissingSustainability(null), Is.False);
+        Assert.That(saves, Is.EqualTo(0), "nothing is saved");
+    }
+
     [Test]
     public void CreateMakesAnOwnedSipWithTheDefaults()
     {

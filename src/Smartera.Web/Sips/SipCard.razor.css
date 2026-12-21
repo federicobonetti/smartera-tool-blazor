@@ -92,3 +92,7 @@ h3 { margin: 0; color: #333; font-size: 1.75rem; font-weight: 400; text-align: c
 .menu button:hover { background: var(--color-uibg); }
 .menu .delete { color: #b3261e; }
 h3 { padding: 0 2.5rem; }
+
+/* Unity's ActivityDot, 25 px from the top left corner of the SIP opened last. Unity's is white; here it is the theme
+   green with a white ring, because the web cards' pictures are light and a white dot disappears on them. */
+.activity { position: absolute; top: 19px; left: 19px; z-index: 2; width: 12px; height: 12px; border-radius: 50%; background: var(--color-active); box-shadow: 0 0 0 2px #fff; }

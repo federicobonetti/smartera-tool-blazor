@@ -1,0 +1,32 @@
+@page "/authentication/{Action}"
+@* M1-1: sign-in and sign-out with AAC (Blazor's RemoteAuthenticatorView). Unity used a popup and callback.html instead;
+   the web app uses the standard redirect: the page goes to AAC and AAC sends it back here. *@
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
+@inject AppState State
+
+<PageTitle>@Localization.CapGet("login") – Smartera Co-design Tool</PageTitle>
+
+<main class="auth">
+    <RemoteAuthenticatorView Action="@Action" OnLogInSucceeded="SignedIn">
+        <LoggingIn><p role="status">@Localization.Get("web_signing_in")</p></LoggingIn>
+        <CompletingLoggingIn><p role="status">@Localization.Get("web_signing_in")</p></CompletingLoggingIn>
+        <LogInFailed>
+            <h1 tabindex="-1">@Localization.Get("web_login_failed")</h1>
+            <a class="back" href="login">@Localization.CapGet("login")</a>
+        </LogInFailed>
+        <LogOut><p role="status">@Localization.Get("web_signing_out")</p></LogOut>
+        <CompletingLogOut><p role="status">@Localization.Get("web_signing_out")</p></CompletingLogOut>
+        <LogOutFailed>
+            <h1 tabindex="-1">@Localization.Get("web_logout_failed")</h1>
+            <a class="back" href="login">@Localization.CapGet("login")</a>
+        </LogOutFailed>
+        <LogOutSucceeded><p role="status">@Localization.Get("web_signing_out")</p></LogOutSucceeded>
+    </RemoteAuthenticatorView>
+</main>
+
+@code {
+    [Parameter] public string? Action { get; set; }
+
+    // Before the view goes back to the login page, which then opens the SIPs.
+    private Task SignedIn(RemoteAuthenticationState _) => State.SignInWithAccountAsync();
+}

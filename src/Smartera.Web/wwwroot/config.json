@@ -1,3 +1,6 @@
 {
-  "apiUrl": "https://api.smartera.smartcommunitylab.it/api"
+  "apiUrl": "https://api.smartera.smartcommunitylab.it/api",
+  "authority": "https://aac.platform.smartcommunitylab.it",
+  "clientId": "c_ecbded65c1c349fea5b952f8660abba1",
+  "scope": "openid profile email"
 }

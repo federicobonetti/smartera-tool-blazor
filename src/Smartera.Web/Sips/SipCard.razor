@@ -1,5 +1,6 @@
 @* One SIP, in either section of the SIPs page. *@
-<article class="card">
+@* aria-current: the SIP opened last (Unity: SIPCardLogic.RefreshDot, the white dot at the top left). *@
+<article class="card" aria-current="@(SaveManager.currentSIP == Sip ? "true" : null)">
     @if (Picture != null)
     {
         <div class="picture" style="background-image:url('@Picture')"></div>
@@ -18,6 +19,10 @@
                 </div>
             }
         </div>
+    }
+    @if (SaveManager.currentSIP == Sip)
+    {
+        <span class="activity" aria-hidden="true"></span>
     }
     <h3>@Sip.GetTitle()</h3>
     <p class="description">@Sip.GetDescription()</p>

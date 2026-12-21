@@ -3,6 +3,8 @@
 @using Smartera.Web.Board
 @inject AppState State
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
+@implements IAsyncDisposable
 
 @if (sip != null)
 {
@@ -46,6 +48,9 @@
     private SIP? sip;
     private BoardTile? tile;
 
+    private IJSObjectReference? keys;
+    private DotNetObjectReference<BoardPage>? self;
+
     private string Heading => tile == null ? sip!.GetTitle() : Links.Label(tile);
 
     protected override void OnParametersSet()
@@ -60,5 +65,38 @@
         selected.Clear(); // as in Unity, the session filter starts empty in every view
         State.Show(sip, tile);
         if (tile != null && tile.Code != BoardLayout.All) FeedbackManager.IngredientOpened(BoardLayout.FindIngredient(sip, tile));
+    }
+
+    // Unity: Escape goes back from an ingredient (or all ingredients) to the board.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            self = DotNetObjectReference.Create(this);
+            keys = await JS.InvokeAsync<IJSObjectReference>("import", "./js/escape.js");
+            await keys.InvokeVoidAsync("watch", self);
+        }
+        catch (JSException) { } // without it, the back arrow still works
+    }
+
+    [JSInvokable]
+    public void Back()
+    {
+        if (sip != null && tile != null) Navigation.NavigateTo(Links.Board(sip));
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (keys != null)
+            {
+                await keys.InvokeVoidAsync("unwatch");
+                await keys.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { }
+        self?.Dispose();
     }
 }

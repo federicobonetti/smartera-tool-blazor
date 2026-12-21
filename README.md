@@ -29,7 +29,7 @@ The SDK is pinned to .NET 11 in `global.json`.
 
 ```
 dotnet build Smartera.sln
-dotnet test tests/Smartera.Core.Tests
+dotnet test                                # core and component tests
 dotnet run --project src/Smartera.Web      # then open the URL it prints
 ```
 

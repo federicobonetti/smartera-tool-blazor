@@ -34,7 +34,8 @@
     private string Path => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0];
     private bool OnLoginPage => Path == "login";
     // The M1-2 save check (only in builds made with -p:SaveCheck=true) loads its own saves and needs no session.
-    private bool OpenWithoutSession => OnLoginPage || Path == "save-check";
+    // M1-1: the authentication pages run the sign-in and sign-out with AAC.
+    private bool OpenWithoutSession => OnLoginPage || Path == "save-check" || Path.StartsWith("authentication/");
 
     protected override async Task OnInitializedAsync()
     {

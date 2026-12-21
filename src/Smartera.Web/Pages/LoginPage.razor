@@ -1,7 +1,9 @@
 @page "/login"
 @* Unity: LoginView. Login, guest and the language; Quit, the pilot login and Register are not in the web app. *@
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
 @inject AppState State
 @inject LocalizationService Texts
+@inject NavigationManager Navigation
 
 <PageTitle>@Localization.CapGet("login") – Smartera Co-design Tool</PageTitle>
 
@@ -10,9 +12,8 @@
     <h1 tabindex="-1">@Localization.CapGet("welcome")</h1>
 
     <div class="choices">
-        @* The real login comes with M1-1; until then the button stays visible but off, with the reason under it. *@
-        <AppButton Style="AppButton.ButtonStyle.Theme" Disabled="true" aria-describedby="login-later">@Localization.CapGet("login")</AppButton>
-        <p id="login-later" class="later">@Localization.Get("web_not_available")</p>
+        @* M1-1: the whole page goes to AAC and comes back through authentication/login-callback. *@
+        <AppButton Style="AppButton.ButtonStyle.Theme" Disabled="busy" OnClick="Login">@Localization.CapGet("login")</AppButton>
         <AppButton Style="AppButton.ButtonStyle.ThemeLight" Disabled="busy" OnClick="Guest">@Localization.CapGet("guest")</AppButton>
     </div>
 
@@ -26,6 +27,14 @@
 
 @code {
     private bool busy;
+
+    private void Login()
+    {
+        busy = true;
+        // Interactive: straight to AAC, without the library's hidden check first (AAC never answers it).
+        Navigation.NavigateToLogin("authentication/login",
+            new InteractiveRequestOptions { Interaction = InteractionType.SignIn, ReturnUrl = Navigation.Uri });
+    }
 
     private async Task Guest()
     {

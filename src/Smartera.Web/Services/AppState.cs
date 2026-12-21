@@ -1,10 +1,14 @@
+using Microsoft.JSInterop;
+
 namespace Smartera.Web.Services;
 
 // What every page shares: the loaded session and where the user is. The language is LocalizationService's.
 // The texts load at start, so the login page is translated; the session loads after signing in: signed-in users get
-// their SIPs from the server, guests (the only way in until the real login of M1-1) the sample save.
-public class AppState(HttpClient http, AuthState auth, ApiClient api, LocalizationService localization)
+// their SIPs from the server, guests the sample save.
+public class AppState(HttpClient http, AuthState auth, ApiClient api, LocalizationService localization,
+    IJSRuntime js, AppConfig config)
 {
+
     public event Action? Changed;
 
     // Texts loaded: pages can show.
@@ -20,9 +24,28 @@ public class AppState(HttpClient http, AuthState auth, ApiClient api, Localizati
     {
         SaveManager.currentSession = new Save();
         await localization.LoadAsync(await localization.StartLanguageAsync(language, false));
+        // M1-1: every start shows the login page; the app never asks the login library who is signed in, because
+        // that starts a hidden check with AAC (prompt=none) which AAC never answers: the app would wait 10 s.
         Ready = true;
         Changed?.Invoke();
     }
+
+    // M1-1: called on the return from AAC, when the library has checked the answer and stored the user.
+    // Unity: OIDC.OnWebLoginSuccessToken -> LoadingManager.PostLoginLoadChain(email, AccountType.google).
+    public async Task SignInWithAccountAsync()
+    {
+        if (HasSession) return;
+        string? stored;
+        try { stored = await js.InvokeAsync<string?>("sessionStorage.getItem", OidcUser.StorageKey(config)); }
+        catch (JSException) { return; } // storage blocked: stay signed out
+        string? email = OidcUser.Email(stored), idToken = OidcUser.IdToken(stored);
+        if (email == null || idToken == null) return;
+        auth.SignIn(email, AccountType.google, idToken);
+        await LoadSessionAsync();
+    }
+
+    // True for a signed-in AAC account (not a guest): logging out then also ends the AAC session.
+    public bool IsAccount => HasSession && auth.IsSignedIn && !auth.IsGuest;
 
     // Unity: LoginManager.GuestLogin, then the load chain.
     public async Task SignInAsGuestAsync()
@@ -72,6 +95,19 @@ public class AppState(HttpClient http, AuthState auth, ApiClient api, Localizati
         return fromServer != null;
     }
 
+    // M1-1: an AAC account also ends its AAC session. The app forgets the user, then the page goes to AAC's end-session
+    // address, which sends it back to the login page. Done here rather than by the library, whose logout first asks who
+    // is signed in (the same 10 s wait as at start).
+    public async Task LogOutAccountAsync(Uri loginPage)
+    {
+        string? idToken = auth.IdToken;
+        try { await js.InvokeVoidAsync("sessionStorage.removeItem", OidcUser.StorageKey(config)); }
+        catch (JSException) { } // storage blocked: nothing was stored
+        SignOut();
+        try { await js.InvokeVoidAsync("location.assign", OidcUser.EndSessionUrl(config, idToken, loginPage)); }
+        catch (JSException) { } // signed out in the app already; the login page shows
+    }
+
     // Unity: SaveManager.RevokeSession.
     public void SignOut()
     {
@@ -88,8 +124,9 @@ public class AppState(HttpClient http, AuthState auth, ApiClient api, Localizati
         if (sip == Sip && tile == Tile) return;
         if (sip != null && sip != Sip)
         {
-            // Unity: SaveManager.AssignCurrentSIP, then BoardView turns ingredient names into codes.
+            // Unity: SaveManager.AssignCurrentSIP, then BoardView adds a missing "sustainability" and turns ingredient names into codes.
             SaveManager.currentSIP = sip;
+            LoadingManager.AddMissingSustainability(sip);
             LoadingManager.CheckMissions();
             LoadingManager.CheckBadges();
             SaveManager.UpdateSIPIngredientNamesWithCodes();

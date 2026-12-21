@@ -8,12 +8,17 @@
 <PageTitle>Smartera Co-design Tool</PageTitle>
 
 <main>
-    <SipSection Title="@Localization.Get("current_sips")" Sips="SipLists.Current(State.Session)" OnTogglePublished="Ask"
+    <SipSection Title="@Localization.Get("current_sips")" Sips="NewFirst(SipLists.Current(State.Session))" OnTogglePublished="Ask"
                 OnEdit="Edit" OnDelete="Delete" OnLike="Like" CanLike="!Auth.IsGuest">
         <Start><CreateJoinSlot OnCreate="() => form = FormKind.Create" OnJoin="OpenJoin" /></Start>
     </SipSection>
     <SipSection Title="@Localization.Get("completed_sips")" Sips="SipLists.Published(State.Session)" Published="true" OnTogglePublished="Ask"
                 OnEdit="Edit" OnDelete="Delete" OnLike="Like" CanLike="!Auth.IsGuest" />
+    @if (SipLists.Current(State.Session).Count == 0 && SipLists.Published(State.Session).Count == 0)
+    {
+        @* Unity: SIPView.UpdateInstructionsVisibility, when both lists are empty. *@
+        <p class="instructions" style="max-width:40rem;margin:1.5rem auto;color:#444;font-size:1.1rem;text-align:center">@Localization.CapGet("project_instructions")</p>
+    }
 </main>
 
 @if (form == FormKind.Create || form == FormKind.Edit)
@@ -30,6 +35,11 @@ else if (form == FormKind.Join)
 
     private FormKind form;
     private SIP? editing;
+    // SIPs created on this visit, newest first: Unity puts a new card right after Create/Join (SetSiblingIndex(1)).
+    private readonly List<SIP> created = [];
+
+    private IReadOnlyList<SIP> NewFirst(IReadOnlyList<SIP> sips) =>
+        created.Where(sips.Contains).Concat(sips.Where(sip => !created.Contains(sip))).ToList();
 
     protected override async Task OnInitializedAsync()
     {
@@ -54,6 +64,7 @@ else if (form == FormKind.Join)
         {
             // Unity: InputSIPBehaviour.Add, then AssignCurrentSIP and Save.
             SIP sip = SipEditing.Create(State.Session, result.Title, result.Description, result.Picture);
+            created.Insert(0, sip);
             SaveManager.currentSIP = sip;
             LoadingManager.CheckMissions();
             LoadingManager.CheckBadges();

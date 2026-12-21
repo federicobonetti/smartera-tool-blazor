@@ -1,47 +1,83 @@
 @* The board as a picture for the SIP report (video 262 s): the 13 ingredients in their places and colours, each with
    its instance count in a small dark hexagon; ingredients that are not active are faint. Unity took a screenshot
-   with an off-screen camera (PDFImage); here the same SVG is shown on the page and embedded in the print. *@
+   with an off-screen camera (PDFImage); here the same SVG is shown on the page and embedded in the print.
+   On the page each tile shows its name on hover, and an active one opens its ingredient (Unity:
+   ReportIngredientBubbleBehaviour, ReportIngredientMainInteraction). *@
 @using System.Globalization
 @using System.Text
+@inject NavigationManager Navigation
 
-<div class="board-picture" role="img" aria-label="@Label(Sip)">@((MarkupString)Svg(Sip))</div>
+<div class="board-picture" role="group" aria-label="@Localization.CapGet("board")">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="@ViewBox" width="400" height="305" style="max-width:100%;height:auto">
+        @foreach (var (tile, ingredient) in Tiles(Sip))
+        {
+            string name = Ingredient.GetTranslationFromCode(tile.Code);
+            int count = ingredient?.instances?.Count ?? 0;
+            if (ingredient?.active == true)
+            {
+                <g transform="@HexShape.Translate(tile.X, tile.Y)" class="tile" role="link" tabindex="0" style="cursor:pointer;outline-offset:2px"
+                   aria-label="@($"{name}, {count}")" @onclick="() => Open(tile)" @onkeydown="e => OpenByKey(e, tile)">
+                    <title>@name</title>
+                    @((MarkupString)Shapes(tile, ingredient))
+                </g>
+            }
+            else
+            {
+                <g transform="@HexShape.Translate(tile.X, tile.Y)" opacity="0.3" aria-hidden="true">
+                    <title>@name</title>
+                    @((MarkupString)Shapes(tile, ingredient))
+                </g>
+            }
+        }
+    </svg>
+</div>
 
 @code {
     [Parameter, EditorRequired] public SIP Sip { get; set; } = null!;
 
     private const string CountFill = "#a33a30"; // the dark red of Unity's count hexagons
+    private const string ViewBox = "-2 -0.45 4 3.05";
+
+    private void Open(BoardTile tile) => Navigation.NavigateTo(Links.Board(Sip, tile));
+
+    private void OpenByKey(KeyboardEventArgs e, BoardTile tile)
+    {
+        if (e.Key is "Enter" or " ") Open(tile);
+    }
 
     private static IEnumerable<(BoardTile tile, Ingredient? ingredient)> Tiles(SIP sip) =>
         BoardLayout.Tiles.Where(t => t.Code != BoardLayout.All).Select(t => (t, (Ingredient?)BoardLayout.FindIngredient(sip, t)));
-
-    // Read out instead of the picture: every active ingredient with its count.
-    public static string Label(SIP sip) => string.Join(", ", Tiles(sip)
-        .Where(x => x.ingredient?.active == true)
-        .Select(x => $"{Ingredient.GetTranslationFromCode(x.tile.Code)} {x.ingredient!.instances?.Count ?? 0}"));
 
     // A self-contained SVG (no CSS), so it prints the same from a data address.
     public static string Svg(SIP sip)
     {
         var svg = new StringBuilder();
-        svg.Append("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 -0.45 4 3.05\" width=\"400\" height=\"305\">");
+        svg.Append($"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{ViewBox}\" width=\"400\" height=\"305\">");
         foreach (var (tile, ingredient) in Tiles(sip))
         {
             bool active = ingredient?.active == true;
-            int count = ingredient?.instances?.Count ?? 0;
             svg.Append($"<g transform=\"{HexShape.Translate(tile.X, tile.Y)}\" opacity=\"{(active ? "1" : "0.3")}\">");
-            svg.Append($"<path d=\"{HexShape.Tile}\" fill=\"{tile.Color}\" fill-opacity=\"0.85\" stroke=\"{tile.Color}\" stroke-width=\"0.04\"/>");
-            if (count > 0)
-            {
-                svg.Append($"<path d=\"{HexShape.Tile}\" transform=\"scale(0.62)\" fill=\"{CountFill}\" stroke=\"#fff\" stroke-width=\"0.05\"/>");
-                svg.Append($"<text y=\"0.07\" font-family=\"sans-serif\" font-size=\"0.2\" fill=\"#fff\" text-anchor=\"middle\">{count.ToString(CultureInfo.InvariantCulture)}</text>");
-            }
-            else
-            {
-                svg.Append($"<path d=\"{HexShape.Tile}\" transform=\"scale(0.62)\" fill=\"#fff\"/>");
-            }
-            svg.Append("</g>");
+            svg.Append(Shapes(tile, ingredient)).Append("</g>");
         }
         return svg.Append("</svg>").ToString();
+    }
+
+    // One tile: the coloured hexagon, and the count in a small dark hexagon (white when empty).
+    private static string Shapes(BoardTile tile, Ingredient? ingredient)
+    {
+        int count = ingredient?.instances?.Count ?? 0;
+        var svg = new StringBuilder();
+        svg.Append($"<path d=\"{HexShape.Tile}\" fill=\"{tile.Color}\" fill-opacity=\"0.85\" stroke=\"{tile.Color}\" stroke-width=\"0.04\"/>");
+        if (count > 0)
+        {
+            svg.Append($"<path d=\"{HexShape.Tile}\" transform=\"scale(0.62)\" fill=\"{CountFill}\" stroke=\"#fff\" stroke-width=\"0.05\"/>");
+            svg.Append($"<text y=\"0.07\" font-family=\"sans-serif\" font-size=\"0.2\" fill=\"#fff\" text-anchor=\"middle\">{count.ToString(CultureInfo.InvariantCulture)}</text>");
+        }
+        else
+        {
+            svg.Append($"<path d=\"{HexShape.Tile}\" transform=\"scale(0.62)\" fill=\"#fff\"/>");
+        }
+        return svg.ToString();
     }
 
     // For the printed page: the picture as a data address in place of Unity's screenshot (SipReport.ImageIdentifier).

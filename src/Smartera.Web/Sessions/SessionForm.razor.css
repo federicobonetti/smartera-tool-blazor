@@ -1,0 +1,7 @@
+/* The session's stakeholders: one tick box per stakeholder type of the SIP. The text fields are styled by the Sessions page. */
+.people { margin: 0.6rem 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
+.people legend { margin-bottom: 0.35rem; padding: 0; color: #444; font-weight: 600; }
+.people .none { margin: 0; color: #666; }
+fieldset.people label.person { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0.3rem 0.7rem; border-radius: 1rem; background: #fdf0b5; color: #333; font-weight: 400; cursor: pointer; }
+fieldset.people label.person input { width: 1.1rem; height: 1.1rem; margin: 0; padding: 0; accent-color: var(--color-active); }
+fieldset.people label.person:has(input:focus-visible) { outline: 3px solid var(--color-active); outline-offset: 1px; }
