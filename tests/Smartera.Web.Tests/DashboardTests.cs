@@ -36,4 +36,18 @@ public class DashboardTests : ComponentTest
         SaveManager.Save();
         cut.WaitForAssertion(() => Assert.That(cut.Find("a.sessions").ClassList.Contains("ready"), Is.True));
     }
+
+    // FIX-35: Unity's guide beside the red button, only while no session is active.
+    [Test]
+    public void GuideShowsBesideTheRedButtonUntilASessionIsActive()
+    {
+        var cut = RenderDashboard();
+        var guide = cut.Find("p.guide");
+        Assert.That(guide.TextContent, Is.EqualTo(Localization.CapGet("g_create_new_session")));
+        Assert.That(cut.Find("a.sessions").GetAttribute("aria-describedby"), Is.EqualTo(guide.Id));
+
+        Sip.AddSession(new Session { id = "s1", sessionNumber = 1, active = true });
+        SaveManager.Save();
+        cut.WaitForAssertion(() => Assert.That(cut.FindAll("p.guide"), Is.Empty));
+    }
 }
