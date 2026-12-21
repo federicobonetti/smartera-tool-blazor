@@ -57,6 +57,13 @@ h3 { margin: 0; color: #333; font-size: 1.5rem; font-weight: 400; line-height: 1
     cursor: pointer;
 }
 .action.view { background: var(--color-active); color: #fff; }
+/* FIX-32: the whole card opens the SIP, as View: View's link is stretched over the card (one link for the keyboard
+   and screen readers; Ctrl/Cmd-click still opens a new tab). The other buttons and the menu sit above it. */
+.action.view::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.card { cursor: pointer; transition: background-color 0.15s; }
+.card:hover { background: #e9eeec; }
+.actions > :not(.view) { position: relative; z-index: 1; } /* the menu (.more) is already above */
+.card:has(.action.view:focus-visible) { outline: 3px solid #6248ff; outline-offset: 2px; }
 .action.report { background: var(--button-theme-light-normal); }
 .action.like { background: #fff; }
 .action.publish { background: var(--button-important-normal); }
