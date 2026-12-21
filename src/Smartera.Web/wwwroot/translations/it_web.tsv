@@ -55,3 +55,4 @@ web_change_session	Cambia sessione
 web_sesam_none_suggested	Nessuna categoria di ingredienti suggerita: nessuna dimensione ha un punteggio basso o metriche ad alta priorità.
 web_sesam_incomplete	SESAM non completo
 web_sesam_explained	SESAM è l'autovalutazione della tua comunità su sei dimensioni: un questionario, una mappa delle emozioni e una pesatura degli indicatori. Il report finale mostra punti di forza e debolezze e suggerisce di quali categorie di ingredienti il tuo SIP ha più bisogno. Completa tutte le sezioni: i suggerimenti sono affidabili solo quanto le risposte su cui si basano.
+web_privacy_unavailable	Non è stato possibile caricare l'informativa sulla privacy. Controlla la connessione e riaprila dal menu dell'account (Privacy).

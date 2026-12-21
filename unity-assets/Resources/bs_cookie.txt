@@ -1,0 +1,70 @@
+<b>Obavijest o privatnosti i informacije o pohrani</b>
+<b>SmartEra Digital Tool – Platforma za ko-dizajn</b>
+<i>Posljednje ažuriranje: 6. novembar 2026.</i>
+
+<b>Ukratko</b>
+• Tražimo da se prijavite putem Googlea. Primamo samo vašu e-mail adresu.
+• Vaše radnje u Alatu šalju se na naše servere radi istraživanja <i>samo ako date svoj pristanak</i>. Možete odbiti i nastaviti koristiti Alat.
+• Rezultati istraživanja objavljuju se samo u agregiranom i anonimnom obliku.
+• Ne koristimo reklamne ili kolačiće za praćenje.
+• Svoj pristanak možete povući u bilo kojem trenutku klikom na krug u gornjem desnom uglu i odabirom Privacy.
+
+<b>1. Ko je odgovoran za vaše podatke</b>
+Alat je razvijen u Unity/WebGL okruženju u okviru evropskog projekta SmartEra (https://smartera-project.eu/) i usklađen je s Općom uredbom o zaštiti podataka (EU) 2016/679 (GDPR).
+
+Voditelj obrade podataka: Fondazione Bruno Kessler (FBK), Via Sommarive 18, 38123 Povo, Trento, Italija.
+Kontakt: segreteria.generale@fbk.eu
+Službenik za zaštitu podataka (DPO): privacy@fbk.eu
+
+<b>2. Koje podatke prikupljamo, zašto i na kojem pravnom osnovu</b>
+
+<b>2.1 Podaci o prijavi</b>
+• Podaci: vaša e-mail adresa, dobivena putem Google OAuth 2.0 (tražimo samo identitet i e-mail, nikada vašu Google lozinku).
+• Svrha: da vas identifikujemo i upravljamo vašim sesijama.
+• Pravni osnov: izvršavanje usluge koju tražite (čl. 6(1)(b) GDPR).
+• Njihovo davanje neophodno je za korištenje Alata.
+
+<b>2.2 Podaci o istraživanju (evidencije interakcija)</b>
+• Podaci: radnje u Alatu, kao što su kreiranje radnih sesija, odabir "sastojaka" i dizajnerske odluke (JSON datoteke).
+• Svrha: naučno istraživanje projekta SmartEra, odnosno procjena alata za ko-dizajn i načina na koji ga ljudi koriste.
+• Pravni osnov: vaš pristanak (čl. 6(1)(a) GDPR). Bez pristanka, ovi podaci ostaju na vašem uređaju i ne šalju se.
+• Rezultati se objavljuju samo u agregiranom i anonimiziranom obliku.
+
+<b>2.3 Preference</b>
+• Podaci: jezik interfejsa i postavke prikaza koje odaberete.
+• Svrha: pamćenje vaših izbora između sesija.
+• Pravni osnov: riječ je o tehničkim podacima potrebnim za pružanje postavke koju ste zatražili, pa pristanak nije potreban.
+
+<b>2.4 Sadržaj koji učitavate</b>
+• Prilagođene datoteke: slike ili tekstualni prijevodi koje dodajete materijalima za ko-dizajn. Mogu ih vidjeti samo drugi učesnici u vašoj sesiji i niko drugi.
+• Podaci (kako se unose putem SIP ili Smart Innovation Package ulaznih sučelja): drugi učesnici mogu vidjeti podatke, kao i svaki učesnik ili korisnik pozvan putem koda za pozivnicu; ovlašteni istraživači u projektu SmartEra i u objektu FBK.
+• Molimo vas da ne učitavate: osobe koje se mogu identificirati (npr. lica), lične podatke drugih osoba, slike s GPS metapodacima o lokaciji (EXIF) ili materijal koji nemate pravo dijeliti.
+• Pravni osnov: vaš pristanak.
+
+<b>3. Kolačići i lokalna pohrana</b>
+Alat koristi Local Storage preglednika i Unity PlayerPrefs. Primjenjuju se ista pravila kao za kolačiće.
+
+• Sesija prijave (OAuth token): tehnička, strogo neophodna, ne može se onemogućiti. Trajanje: do kraja sesije ili odjave s Google računa.
+• Jezik i postavke interfejsa: tehničke, koje odaberete vi. Trajanje: dok se kolačić ne izbriše iz lokalne pohrane preglednika.
+
+Ne koristimo kolačiće trećih strana za oglašavanje ili profiliranje. Google može postaviti vlastite kolačiće tokom prijave, kako je opisano u njegovoj politici privatnosti.
+
+<b>4. Ko prima vaše podatke, gdje se čuvaju i koliko dugo</b>
+• Primatelji: ovlašteno istraživačko osoblje SmartEre (kao što su istraživači i programeri FBK-a); Google, isključivo kao pružalac usluge prijave i nezavisni voditelj obrade za tu uslugu.
+• Lokacija: serveri u Evropskoj uniji hostovani na infrastrukturi FBK-a; serveri u SAD-u kada je riječ o prijavi putem Googlea, u skladu s Okvirom za privatnost podataka EU–SAD (EU–US Data Privacy Framework).
+• Čuvanje: e-mail adresa i podaci računa brišu se na kraju projekta ili ranije ako to zatražite. Pseudonimizirani istraživački podaci čuvaju se za potrebe projekta i revizija koje zahtijeva sporazum o finansiranju, do 5 godina nakon isplate konačnog salda, a zatim se brišu ili nepovratno anonimiziraju.
+• Ne donosimo automatizirane odluke o vama.
+
+<b>5. Sigurnost</b>
+Enkripcija tokom prijenosa (HTTPS), pristup ograničen na ovlašteno istraživačko osoblje i pseudonimizacija istraživačkih podataka.
+
+<b>6. Vaša prava</b>
+Možete od nas zatražiti: pristup svojim podacima, njihovo ispravljanje, brisanje, ograničavanje obrade ili prigovor na nju, primanje svojih podataka u strukturiranom formatu (JSON) i povlačenje pristanka u bilo kojem trenutku (to ne utiče na obradu koja je već izvršena).
+Imajte na umu: kada se podaci nepovratno anonimiziraju, više ih ne možemo identificirati niti izbrisati ili vratiti.
+Da biste ostvarili svoja prava, pišite DPO-u na privacy@fbk.eu. Također imate pravo podnijeti pritužbu Italijanskom organu za zaštitu podataka (Garante per la protezione dei dati personali, www.garanteprivacy.it) ili organu svoje zemlje.
+
+<b>7. Dob</b>
+Alat je namijenjen osobama od 18 godina ili starijim.
+
+<b>8. Izmjene</b>
+Ako se ova obavijest značajno promijeni, obavijestit ćemo vas u Alatu i, kada bude potrebno, ponovno zatražiti vaš pristanak.

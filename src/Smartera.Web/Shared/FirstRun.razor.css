@@ -1,4 +1,2 @@
-/* The notice is long: it scrolls inside the window, left-aligned and a little smaller than the dialog text. */
-.notice { max-height: min(55vh, 30rem); overflow: auto; padding: 0.25rem 0.5rem 0.25rem 0; font-size: 0.95rem; line-height: 1.45; text-align: left; overflow-wrap: anywhere; }
-.notice:focus-visible { outline: 2px solid #333; outline-offset: 2px; }
+/* FIX-40: the notice's styles moved to PrivacyNotice.razor.css. */
 .welcome { max-width: 32rem; line-height: 1.5; }

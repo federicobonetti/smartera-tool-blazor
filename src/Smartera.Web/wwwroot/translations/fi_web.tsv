@@ -55,3 +55,4 @@ web_change_session	Vaihda istunto
 web_sesam_none_suggested	Yhtään ainesosaluokkaa ei ehdoteta: millään ulottuvuudella ei ole matalaa pistemäärää eikä korkean prioriteetin mittareita.
 web_sesam_incomplete	SESAM kesken
 web_sesam_explained	SESAM on yhteisösi itsearviointi kuudella ulottuvuudella: kysely, tunnekartta ja indikaattorien painotus. Sen loppuraportti näyttää vahvuudet ja heikkoudet ja ehdottaa, mitä ainesosaluokkia SIP:si eniten tarvitsee. Täytä kaikki osiot: ehdotukset ovat vain niin luotettavia kuin vastaukset, joihin ne perustuvat.
+web_privacy_unavailable	Tietosuojailmoitusta ei voitu ladata. Tarkista yhteys ja avaa se uudelleen tilivalikosta (Tietosuoja).

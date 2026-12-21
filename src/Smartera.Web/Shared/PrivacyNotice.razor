@@ -1,0 +1,64 @@
+@* FIX-40: the privacy notice as Unity shows it (Cookies.cs): Resources/<language>_cookie.txt, served from
+   wwwroot/unity/privacy, \uXXXX escapes decoded, TextMeshPro bold and italic kept, line breaks as in the file.
+   English when the language has no file; a short message when none loads (offline). The text is the human's
+   approved legal text: shown as it is. Everything else in it is encoded, so only <b> and <i> become markup. *@
+@implements IDisposable
+@inject HttpClient Http
+@inject LocalizationService Languages
+
+<div class="notice" tabindex="0" data-autofocus lang="@language">
+    @if (html != null)
+    {
+        @((MarkupString)html)
+    }
+    else if (failed)
+    {
+        <p class="failed">@Localization.CapGet("web_privacy_unavailable")</p>
+    }
+</div>
+
+@code {
+    private string? html, language;
+    private bool failed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Languages.Changed += LanguageChanged;
+        await LoadAsync();
+    }
+
+    private void LanguageChanged() => _ = InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    private async Task LoadAsync()
+    {
+        foreach (string code in new[] { Languages.Current.ToString(), "en" }.Distinct())
+        {
+            try
+            {
+                string text = await Http.GetStringAsync($"unity/privacy/{code}_cookie.txt");
+                (html, language, failed) = (Format(text), code, false);
+                return;
+            }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { }
+        }
+        (html, failed) = (null, true);
+    }
+
+    public static string Format(string text)
+    {
+        // Unity: Cookies.DecodeUnicode.
+        text = System.Text.RegularExpressions.Regex.Replace(text, @"\\u([0-9A-Fa-f]{4})",
+            m => ((char)int.Parse(m.Groups[1].Value, System.Globalization.NumberStyles.HexNumber)).ToString());
+        // Only the characters that matter in HTML are encoded, so the other languages stay readable in the source.
+        string encoded = text.Replace("\r\n", "\n").Trim().Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;");
+        foreach (string tag in new[] { "b", "i" })
+            encoded = encoded.Replace($"&lt;{tag}&gt;", $"<{tag}>").Replace($"&lt;/{tag}&gt;", $"</{tag}>");
+        return encoded;
+    }
+
+    public void Dispose() => Languages.Changed -= LanguageChanged;
+}

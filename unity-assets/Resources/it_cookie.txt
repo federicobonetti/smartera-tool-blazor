@@ -1,0 +1,70 @@
+<b>Informativa sulla Privacy e sull'Archiviazione dei Dati</b>
+<b>SmartEra Digital Tool – Piattaforma di Co-design</b>
+<i>Ultimo aggiornamento: 6 novembre 2026</i>
+
+<b>In breve</b>
+• Ti chiediamo di accedere con Google. Riceviamo solo il tuo indirizzo email.
+• Le tue azioni nello Strumento vengono inviate ai nostri server per la ricerca <i>solo se dai il tuo consenso</i>. Puoi rifiutare e continuare a usare lo Strumento.
+• I risultati della ricerca sono pubblicati solo in forma aggregata e anonima.
+• Non utilizziamo cookie pubblicitari o di tracciamento.
+• Puoi revocare il tuo consenso in qualsiasi momento cliccando sul cerchio in alto a destra e selezionando Privacy.
+
+<b>1. Chi è responsabile dei tuoi dati</b>
+Lo Strumento è sviluppato in Unity/WebGL nell'ambito del progetto europeo SmartEra (https://smartera-project.eu/) e rispetta il Regolamento Generale sulla Protezione dei Dati (UE) 2016/679 (GDPR).
+
+Titolare del Trattamento: Fondazione Bruno Kessler (FBK), Via Sommarive 18, 38123 Povo, Trento, Italia.
+Contatto: segreteria.generale@fbk.eu
+Responsabile della Protezione dei Dati (DPO): privacy@fbk.eu
+
+<b>2. Quali dati raccogliamo, perché e su quale base giuridica</b>
+
+<b>2.1 Dati di accesso</b>
+• Dati: il tuo indirizzo email, ricevuto tramite Google OAuth 2.0 (richiediamo solo l'identità e l'email, mai la tua password Google).
+• Scopo: identificarti e gestire le tue sessioni.
+• Base giuridica: esecuzione del servizio che richiedi (art. 6(1)(b) GDPR).
+• Il conferimento è necessario per utilizzare lo Strumento.
+
+<b>2.2 Dati di ricerca (registri di interazione)</b>
+• Dati: azioni nello Strumento, come la creazione di sessioni di lavoro, la selezione di "ingredienti" e le scelte progettuali (file JSON).
+• Scopo: ricerca scientifica del progetto SmartEra, ovvero valutare lo strumento di co-design e come le persone lo utilizzano.
+• Base giuridica: il tuo consenso (art. 6(1)(a)). Senza consenso, questi dati restano sul tuo dispositivo e non vengono inviati.
+• I risultati sono pubblicati solo in forma aggregata e anonimizzata.
+
+<b>2.3 Preferenze</b>
+• Dati: lingua dell'interfaccia e impostazioni di visualizzazione che scegli.
+• Scopo: ricordare le tue scelte tra una sessione e l'altra.
+• Base giuridica: si tratta di elementi tecnici necessari a fornire l'impostazione richiesta, quindi non è richiesto alcun consenso.
+
+<b>2.4 Contenuti che carichi</b>
+• File personalizzati: immagini o traduzioni testuali che aggiungi ai materiali di co-design. Solo gli altri partecipanti alla tua sessione possono vederli, e nessun altro.
+• Dati (così come inseriti nelle interfacce di input dei SIP o di Smart Innovation Package): gli altri partecipanti possono vedere i dati, così come qualsiasi partecipante o utente invitato tramite il codice di invito; i ricercatori autorizzati nell'ambito del progetto SmartEra e presso la struttura FBK.
+• Ti chiediamo di non caricare: persone identificabili (ad es. volti), dati personali di altre persone, immagini con metadati di localizzazione GPS (EXIF) o materiale che non hai il diritto di condividere.
+• Base giuridica: il tuo consenso.
+
+<b>3. Cookie e archiviazione locale</b>
+Lo Strumento utilizza il Local Storage del browser e Unity PlayerPrefs. Si applicano le stesse regole dei cookie.
+
+• Sessione di accesso (token OAuth): tecnica, strettamente necessaria, non disattivabile. Durata: fino alla fine della sessione o alla disconnessione dall'account Google.
+• Lingua e impostazioni dell'interfaccia: tecniche, scelte da te. Durata: fino alla cancellazione del cookie dall'archiviazione locale del browser.
+
+Non utilizziamo cookie di terze parti per pubblicità o profilazione. Google può impostare i propri cookie durante l'accesso, come descritto nella sua informativa sulla privacy.
+
+<b>4. Chi riceve i tuoi dati, dove sono conservati e per quanto tempo</b>
+• Destinatari: personale di ricerca autorizzato di SmartEra (come ricercatori e sviluppatori FBK); Google, esclusivamente come fornitore di accesso e titolare autonomo per quel servizio.
+• Luogo: server nell'Unione Europea ospitati sull'infrastruttura FBK; server negli Stati Uniti per quanto riguarda l'accesso con Google, nel rispetto del Quadro UE–USA sulla Privacy dei Dati (EU–US Data Privacy Framework).
+• Conservazione: l'indirizzo email e i dati dell'account vengono cancellati alla fine del progetto, o prima se lo richiedi. I dati di ricerca pseudonimizzati sono conservati per il progetto e per le verifiche richieste dall'accordo di finanziamento, fino a 5 anni dopo il pagamento del saldo finale, poi cancellati o anonimizzati in modo irreversibile.
+• Non prendiamo decisioni automatizzate che ti riguardano.
+
+<b>5. Sicurezza</b>
+Crittografia in transito (HTTPS), accesso limitato al personale di ricerca autorizzato e pseudonimizzazione dei dati di ricerca.
+
+<b>6. I tuoi diritti</b>
+Puoi chiederci di: accedere ai tuoi dati, correggerli, cancellarli, limitarne o opporti al trattamento, ricevere i tuoi dati in un formato strutturato (JSON) e revocare il consenso in qualsiasi momento (ciò non pregiudica il trattamento già effettuato).
+Nota: una volta che i dati sono stati anonimizzati in modo irreversibile, non possiamo più identificarli né cancellarli o restituirli.
+Per esercitare i tuoi diritti scrivi al DPO all'indirizzo privacy@fbk.eu. Hai anche il diritto di presentare un reclamo all'Autorità italiana per la protezione dei dati personali (Garante per la protezione dei dati personali, www.garanteprivacy.it) o all'autorità del tuo Paese.
+
+<b>7. Età</b>
+Lo Strumento è destinato a persone di età pari o superiore a 18 anni.
+
+<b>8. Modifiche</b>
+Se la presente informativa cambia in modo rilevante, te lo comunicheremo nello Strumento e, ove necessario, ti chiederemo nuovamente il consenso.

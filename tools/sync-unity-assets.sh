@@ -22,7 +22,7 @@ copy StreamingAssets 'SESAMPairwiseMap.json' 'sesamScoring.json' 'dimension-ingr
 copy StreamingAssets/CardImages '*.png'
 for language in en it es fi bg bs sl; do copy "StreamingAssets/RQ/$language" '*.png'; done
 copy Resources/Pictures '*.jpg'
-copy Resources 'badge_*.png'
+copy Resources 'badge_*.png' '*_cookie.txt' # FIX-40: the privacy notice, per language (Unity: Cookies.cs)
 copy UI/Images 'smartera_logo.png'
 copy Plugins 'ColorManagerScriptableObject.asset'
 echo "unity-assets: $(find "$dst" -type f | wc -l | tr -d ' ') files, $(du -sh "$dst" | cut -f1)"
