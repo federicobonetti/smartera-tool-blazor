@@ -4,7 +4,7 @@
 {
     bool lifted = p.Instance == Lifted;
     <InstanceTile @key="p.Instance" Instance="p.Instance" X="@(lifted ? LiftedAt.x : p.X)" Y="@(lifted ? LiftedAt.y : p.Y)"
-                  Color="@p.Color" Order="p.Order" DelayMilliseconds="@(Ingredient == null ? 10 : 50)"
+                  Color="@p.Color" Order="p.Order" DelayMilliseconds="Step"
                   Faded="!SessionFilter.Shows(SelectedSessions, p.Instance)"
                   Interactive="Interactive" Lifted="lifted" Taken="lifted && LiftedTaken"
                   OnActivate="OnActivate" OnMenu="@(CanEdit && Lifted == null ? OnMenu : default)" />
@@ -29,6 +29,11 @@
     [Parameter] public EventCallback<Instance> OnMenu { get; set; }
 
     private List<Placed> placed = new();
+
+    // Unity's load loop starts a hexagon every 50 ms (10 ms with all ingredients). FIX-26: the whole cascade is kept
+    // within 0.5 s, so a view with many instances is complete in under a second.
+    private const int MaxCascadeMilliseconds = 500;
+    private int Step => placed.Count <= 1 ? 0 : Math.Min(Ingredient == null ? 10 : 50, MaxCascadeMilliseconds / (placed.Count - 1));
     private int? placedRevision;
     private object? rendered;
 
