@@ -1,11 +1,11 @@
-.slot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; min-height: 19rem; }
+.slot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; aspect-ratio: 2.15 / 1; } /* FIX-28: one card's shape, a half each */
 
 .start {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1.5rem 1.25rem;
+    gap: 0.4rem;
+    padding: 0.9rem 0.75rem;
     border: 0;
     border-radius: 1.5rem;
     background: var(--color-uibg);
@@ -16,5 +16,6 @@
 }
 .start.create { background: var(--color-positive-light); }
 .start:disabled { cursor: not-allowed; }
-.name { font-size: 1.75rem; }
-.start ::deep .icon { margin: auto 0; font-size: 4.5rem; color: #666; }
+.name { font-size: 1.5rem; line-height: 1.2; }
+.hint { font-size: 0.8rem; line-height: 1.3; }
+.start ::deep .icon { margin: auto 0; font-size: 3rem; color: #666; }
