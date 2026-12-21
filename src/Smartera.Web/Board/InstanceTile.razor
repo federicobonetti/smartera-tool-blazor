@@ -1,8 +1,9 @@
 @* One instance hexagon, placed over the grid by its world position (InstanceGrid sets --u, one world unit).
    The description shows on hover and keyboard focus (Unity FIX-16: the hover bubble); Escape hides it.
    Renders only when its own data changes, so panning does not touch it. *@
-<div class="tile @(Lifted ? "lifted" : "") @(Taken ? "taken" : "") @(Faded ? "faded" : "")"
-     style="--x:@HexShape.Number(X);--y:@HexShape.Number(Y);animation-delay:@(Order * DelayMilliseconds)ms" @onkeydown="OnKey">
+<div class="tile @(Lifted ? "lifted" : "") @(Taken ? "taken" : "") @(Faded ? "faded" : "") @(dropped ? "dropped" : "")"
+     style="--x:@HexShape.Number(X);--y:@HexShape.Number(Y);animation-delay:@(Order * DelayMilliseconds)ms" @onkeydown="OnKey"
+     @onpointerleave="() => dropped = false">
     @if (Interactive)
     {
         <button class="hex" type="button" aria-label="@Label" aria-describedby="@DescriptionId" aria-pressed="@(Lifted ? "true" : null)"
@@ -47,7 +48,17 @@
     [Parameter] public EventCallback<Instance> OnMenu { get; set; }
 
     private bool hidden;
-    private (Instance, string?, string?, float, float, string, bool, bool, bool, bool, bool, bool) rendered;
+    private (Instance, string?, string?, float, float, string, bool, bool, bool, bool, bool, bool, bool) rendered;
+    // FIX-31: just put down. The pointer is still on it: no hover zoom until it leaves, so the drop does not shrink
+    // the hexagon and grow it again.
+    private bool dropped, wasLifted;
+
+    protected override void OnParametersSet()
+    {
+        if (wasLifted && !Lifted) dropped = true;
+        if (Lifted) dropped = false;
+        wasLifted = Lifted;
+    }
 
     private string DescriptionId => id;
     private string Label => $"{Instance.name}, {Localization.CapGet("session")} {Instance.sessionNumber}";
@@ -77,7 +88,7 @@
 
     protected override bool ShouldRender()
     {
-        var current = (Instance, Instance.name, Instance.description, X, Y, Color, Faded, Interactive, Lifted, Taken, hidden, OnMenu.HasDelegate);
+        var current = (Instance, Instance.name, Instance.description, X, Y, Color, Faded, Interactive, Lifted, Taken, hidden, OnMenu.HasDelegate, dropped);
         if (current == rendered) return false;
         rendered = current;
         return true;

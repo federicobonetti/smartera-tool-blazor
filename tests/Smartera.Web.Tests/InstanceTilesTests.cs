@@ -44,4 +44,21 @@ public class InstanceTilesTests : ComponentTest
         cut.Render(p => p.Add(c => c.SelectedSessions, selected));
         Assert.That(cut.FindAll(".tile.faded"), Is.Empty);
     }
+
+    // FIX-31: a hexagon just put down skips the hover zoom until the pointer leaves it.
+    [Test]
+    public void DroppedHexagonSkipsTheHoverZoomUntilThePointerLeaves()
+    {
+        Instance lifted = IngredientOf("people").instances[0];
+        var cut = Context.Render<InstanceTiles>(p => p
+            .Add(c => c.Sip, Sip).Add(c => c.SelectedSessions, selected)
+            .Add(c => c.Ingredient, IngredientOf("people")).Add(c => c.Lifted, lifted));
+        Assert.That(cut.FindAll(".tile.dropped"), Is.Empty, "while lifted");
+
+        cut.Render(p => p.Add(c => c.Lifted, (Instance?)null));
+        Assert.That(cut.FindAll(".tile.dropped"), Has.Count.EqualTo(1));
+
+        cut.Find(".tile.dropped").PointerLeave();
+        Assert.That(cut.FindAll(".tile.dropped"), Is.Empty);
+    }
 }

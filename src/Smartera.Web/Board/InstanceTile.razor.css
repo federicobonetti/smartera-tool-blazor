@@ -18,7 +18,7 @@
     background: none;
     cursor: default;
     pointer-events: none;
-    transition: scale 0.1s linear;
+    transition: scale 0.15s ease-out; /* FIX-31: was 0.1s linear; the drop eases from 1.5 to 1 */
 }
 button.hex { cursor: pointer; }
 .hex svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -26,6 +26,7 @@ button.hex { cursor: pointer; }
    neighbours. Clicks on them reach the button. */
 .hex svg ::deep path, .hex svg ::deep rect, .hex svg ::deep text { pointer-events: visiblePainted; }
 .tile:has(.hex svg :hover) .hex { scale: 1.1; }
+.tile.dropped .hex { scale: 1; } /* FIX-31: no hover zoom right after a drop */
 .hex:focus-visible { outline: 3px solid var(--color-active); outline-offset: -0.2rem; border-radius: 50%; }
 
 .lifted { z-index: 3; }
