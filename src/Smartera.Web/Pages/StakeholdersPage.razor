@@ -37,7 +37,7 @@
         @if (canAdd)
         {
             <h2 class="add-title" id="add-title">@Localization.CapGet("add_stakeholder")</h2>
-            <form class="add" aria-labelledby="add-title" @onsubmit="Add">
+            <form class="add" data-hint="add-stakeholder" aria-labelledby="add-title" @onsubmit="Add">
                 <div class="field type">
                     <label for="stakeholder-type">@Localization.CapGet("web_stakeholder_type")</label>
                     <select id="stakeholder-type" @bind="code">
@@ -55,6 +55,8 @@
                 <AppButton Style="AppButton.ButtonStyle.Positive" Type="submit" Disabled="@(!CanSubmit)">@Localization.CapGet("add")</AppButton>
             </form>
         }
+        @* ONB-2: first-use hints. *@
+        <HintHost Hints="HintService.Stakeholders" />
     </main>
 }
 

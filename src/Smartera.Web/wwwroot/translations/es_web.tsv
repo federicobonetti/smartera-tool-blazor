@@ -39,3 +39,15 @@ web_hint_next	Siguiente
 web_hint_done	Entendido
 web_hint_skip	Omitir consejos
 web_hint_reset	Mostrar consejos de nuevo
+web_hint_sips_create	Empieza aquí: crea un Smart Innovation Package (SIP).
+web_hint_sips_join	¿Tienes un código de invitación? Únete a un SIP que compartieron contigo.
+web_hint_sips_open	Abre un SIP para trabajar en su tablero, línea de tiempo, misiones, SESAM e informe.
+web_hint_sessions_add	Crea una sesión para cada taller; solo la activa recibe nuevos ingredientes.
+web_hint_stakeholders_add	Indica quién participa: elige un tipo de parte interesada y agrégalo.
+web_hint_missions_go	Las misiones son tareas por completar; → te lleva a donde hacerlas.
+web_hint_missions_add	Agrega una misión propia.
+web_hint_timeline_switch	Cambia entre una sola línea y una línea por categoría de ingredientes.
+web_hint_sesam_next	SESAM es una encuesta por pasos: responde y continúa con Siguiente. Las respuestas se guardan sobre la marcha.
+web_hint_report_print	Este informe reúne todo el SIP; imprímelo o guárdalo como PDF.
+web_hint_access_code	Comparte este código para invitar personas al SIP.
+web_hint_page	Mostrar los consejos de esta página

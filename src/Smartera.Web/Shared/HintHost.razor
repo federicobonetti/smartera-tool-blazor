@@ -39,7 +39,11 @@
         Service.Changed += OnChanged;
     }
 
-    protected override void OnParametersSet() => current = Pending.FirstOrDefault();
+    protected override void OnParametersSet()
+    {
+        current = Pending.FirstOrDefault();
+        Service.Show(Hints); // ONB-2: the top bar's "?" replays these
+    }
 
     private void OnChanged() => InvokeAsync(() =>
     {
@@ -87,6 +91,7 @@
     public async ValueTask DisposeAsync()
     {
         Service.Changed -= OnChanged;
+        Service.Hide(Hints);
         try
         {
             if (module != null)

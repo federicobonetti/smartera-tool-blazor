@@ -39,3 +39,15 @@ web_hint_next	Naslednje
 web_hint_done	Razumem
 web_hint_skip	Preskoči namige
 web_hint_reset	Znova pokaži namige
+web_hint_sips_create	Začnite tukaj: ustvarite Smart Innovation Package (SIP).
+web_hint_sips_join	Imate kodo povabila? Pridružite se SIP-u, ki ga je nekdo delil z vami.
+web_hint_sips_open	Odprite SIP za delo na tabli, časovnici, misijah, SESAM in poročilu.
+web_hint_sessions_add	Ustvarite sejo za vsako delavnico; samo aktivna prejema nove sestavine.
+web_hint_stakeholders_add	Navedite, kdo sodeluje: izberite vrsto deležnika in ga dodajte.
+web_hint_missions_go	Misije so naloge za dokončanje; → vas pelje tja, kjer jih opravite.
+web_hint_missions_add	Dodajte svojo misijo.
+web_hint_timeline_switch	Preklapljajte med eno vrstico in eno vrstico za vsako kategorijo sestavin.
+web_hint_sesam_next	SESAM je vprašalnik v korakih: odgovorite in nadaljujte z Naslednje. Odgovori se sproti shranjujejo.
+web_hint_report_print	To poročilo zbere celoten SIP; natisnite ga ali shranite kot PDF.
+web_hint_access_code	Delite to kodo, da povabite ljudi v SIP.
+web_hint_page	Pokaži namige te strani

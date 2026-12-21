@@ -37,6 +37,13 @@
     }
 
     <div class="account" @onkeydown="CloseOnEscape">
+        @* ONB-2: shows the hints of the page on screen again. *@
+        @if (Hints.Page != null)
+        {
+            <Tooltip Text="@Localization.CapGet("web_hint_page")">
+                <button class="tips" type="button" aria-label="@Localization.CapGet("web_hint_page")" @onclick="() => Hints.Reset(Hints.Page)">?</button>
+            </Tooltip>
+        }
         <button class="avatar" aria-label="@Localization.Get("web_account")" aria-expanded="@(open ? "true" : "false")" @onclick="() => open = !open"></button>
         @if (open)
         {
@@ -81,14 +88,18 @@
     protected override void OnInitialized()
     {
         State.Changed += StateHasChanged;
+        Hints.Changed += Redraw;
         Navigation.LocationChanged += Moved;
     }
 
     public void Dispose()
     {
         State.Changed -= StateHasChanged;
+        Hints.Changed -= Redraw;
         Navigation.LocationChanged -= Moved;
     }
+
+    private void Redraw() => InvokeAsync(StateHasChanged);
 
     private void Moved(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
 

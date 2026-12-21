@@ -39,3 +39,15 @@ web_hint_next	Sljedeće
 web_hint_done	Razumijem
 web_hint_skip	Preskoči savjete
 web_hint_reset	Ponovo prikaži savjete
+web_hint_sips_create	Počnite ovdje: kreirajte Smart Innovation Package (SIP).
+web_hint_sips_join	Imate kod pozivnice? Pridružite se SIP-u koji je neko podijelio s vama.
+web_hint_sips_open	Otvorite SIP da radite na njegovoj ploči, vremenskoj liniji, misijama, SESAM-u i izvještaju.
+web_hint_sessions_add	Kreirajte sesiju za svaku radionicu; samo aktivna prima nove sastojke.
+web_hint_stakeholders_add	Navedite ko učestvuje: odaberite tip dionika i dodajte ga.
+web_hint_missions_go	Misije su zadaci za izvršiti; → vas vodi tamo gdje ih radite.
+web_hint_missions_add	Dodajte vlastitu misiju.
+web_hint_timeline_switch	Prebacujte između jedne linije i po jedne linije za svaku kategoriju sastojaka.
+web_hint_sesam_next	SESAM je anketa u koracima: odgovorite, pa nastavite sa Sljedeće. Odgovori se čuvaju usput.
+web_hint_report_print	Ovaj izvještaj sabira cijeli SIP; odštampajte ga ili sačuvajte kao PDF.
+web_hint_access_code	Podijelite ovaj kod da pozovete ljude u SIP.
+web_hint_page	Prikaži savjete za ovu stranicu

@@ -54,9 +54,11 @@
             <nav class="steps" aria-label="@Localization.CapGet("sesam")">
                 <button type="button" class="nav" disabled="@(!assessment.CanGoBack)" @onclick="Previous">@Localization.CapGet("previous")</button>
                 <span class="where" aria-live="polite">@assessment.StepText()</span>
-                <button type="button" class="nav" disabled="@(!assessment.CanGoNext)" @onclick="Next">@Localization.CapGet("next")</button>
+                <button type="button" class="nav" data-hint="sesam-next" disabled="@(!assessment.CanGoNext)" @onclick="Next">@Localization.CapGet("next")</button>
             </nav>
         }
+        @* ONB-2: first-use hints. *@
+        <HintHost Hints="HintService.Sesam" />
     </main>
 }
 

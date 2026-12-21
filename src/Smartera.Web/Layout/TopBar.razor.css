@@ -43,7 +43,11 @@
 .view.share { background: var(--button-theme-alt-normal); }
 .view:disabled { opacity: 0.55; cursor: not-allowed; }
 
-.account { position: relative; margin-left: auto; }
+.account { position: relative; display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
+/* ONB-2: the "?" that shows the page's hints again. */
+.tips { width: 2rem; height: 2rem; padding: 0; border: 2px solid #288e2a; border-radius: 50%; background: #fff; color: #288e2a; font: inherit; font-weight: 700; cursor: pointer; }
+.tips:hover { background: #e8f3e8; }
+.tips:focus-visible { outline: 3px solid var(--color-active); outline-offset: 2px; }
 .avatar { display: block; width: 2.2rem; height: 2.2rem; border: 3px solid #fff; border-radius: 50%; background: #6dadb9; outline: 1.5px solid #8a8a8a; cursor: pointer; }
 .avatar:focus-visible { outline: 3px solid var(--color-active); }
 .outside { position: fixed; inset: 0; }

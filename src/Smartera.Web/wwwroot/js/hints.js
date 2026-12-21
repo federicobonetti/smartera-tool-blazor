@@ -24,6 +24,7 @@ export function track(callout, selector, side, page) {
         let left, top;
         if (side === 'left') { left = t.left - c.width - gap; top = t.top + t.height / 2 - c.height / 2; }
         else if (side === 'bottom') { left = t.left + t.width / 2 - c.width / 2; top = t.bottom + gap; }
+        else if (side === 'top') { left = t.left + t.width / 2 - c.width / 2; top = t.top - c.height - gap; }
         else { left = t.right + gap; top = t.top + t.height / 2 - c.height / 2; }
         left = Math.max(8, Math.min(left, window.innerWidth - c.width - 8));
         top = Math.max(8, Math.min(top, window.innerHeight - c.height - 8));

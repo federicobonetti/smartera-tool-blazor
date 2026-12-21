@@ -1,11 +1,11 @@
 @* One card-sized slot, Create and Join side by side, a half each (as Unity). The page opens their forms. *@
 <div class="slot">
-    <button class="start create" @onclick="() => OnCreate.InvokeAsync()">
+    <button class="start create" data-hint="create" @onclick="() => OnCreate.InvokeAsync()">
         <span class="name">@Localization.CapGet("create_sip")</span>
         <span class="hint">@Localization.CapGet("click_to_create_sip")</span>
         <Icon Name="plus" />
     </button>
-    <button class="start" @onclick="() => OnJoin.InvokeAsync()">
+    <button class="start" data-hint="join" @onclick="() => OnJoin.InvokeAsync()">
         <span class="name">@Localization.CapGet("join")</span>
         <span class="hint">@Localization.CapGet("click_here_to_join")</span>
         <Icon Name="pencil" />

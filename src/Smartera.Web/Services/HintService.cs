@@ -39,8 +39,59 @@ public sealed class HintService
         new("instances_cards", "[data-hint=cards]", "web_hint_cards", "bottom"),
     ];
 
-    public static IEnumerable<string> AllIds =>
-        Board.Concat(PhoneBoard).Concat(Instances).Concat(PhoneInstances).Select(h => h.Id).Distinct();
+    // ONB-2: the other pages.
+    public static readonly IReadOnlyList<Hint> Sips =
+    [
+        new("sips_create", "[data-hint=create]", "web_hint_sips_create", "bottom"),
+        new("sips_join", "[data-hint=join]", "web_hint_sips_join", "bottom"),
+        new("sips_open", ".card .action.view", "web_hint_sips_open", "bottom"), // once a SIP exists
+    ];
+
+    public static readonly IReadOnlyList<Hint> Sessions =
+        [new("sessions_add", "[data-hint=add-session]", "web_hint_sessions_add", "left")];
+
+    public static readonly IReadOnlyList<Hint> Stakeholders =
+        [new("stakeholders_add", "[data-hint=add-stakeholder]", "web_hint_stakeholders_add", "top")];
+
+    public static readonly IReadOnlyList<Hint> Missions =
+    [
+        new("missions_go", "[data-hint=mission-go]", "web_hint_missions_go", "left"),
+        new("missions_add", "[data-hint=add-mission]", "web_hint_missions_add", "left"),
+    ];
+
+    public static readonly IReadOnlyList<Hint> Timeline =
+        [new("timeline_switch", "[data-hint=timeline-switch]", "web_hint_timeline_switch", "left")];
+
+    public static readonly IReadOnlyList<Hint> Sesam =
+        [new("sesam_next", "[data-hint=sesam-next]", "web_hint_sesam_next", "top")];
+
+    public static readonly IReadOnlyList<Hint> Report =
+        [new("report_print", "[data-hint=print]", "web_hint_report_print", "bottom")];
+
+    public static readonly IReadOnlyList<Hint> Access =
+        [new("access_code", "[data-hint=invite-code]", "web_hint_access_code", "bottom")];
+
+    private static readonly IReadOnlyList<Hint>[] Pages =
+        [Board, PhoneBoard, Instances, PhoneInstances, Sips, Sessions, Stakeholders, Missions, Timeline, Sesam, Report, Access];
+
+    public static IEnumerable<string> AllIds => Pages.SelectMany(p => p).Select(h => h.Id).Distinct();
+
+    // ONB-2: the hints of the page on screen (set by its HintHost), for the top bar's "?" button.
+    public IReadOnlyList<Hint>? Page { get; private set; }
+
+    public void Show(IReadOnlyList<Hint> hints)
+    {
+        if (Page == hints) return;
+        Page = hints;
+        Changed?.Invoke();
+    }
+
+    public void Hide(IReadOnlyList<Hint> hints)
+    {
+        if (Page != hints) return;
+        Page = null;
+        Changed?.Invoke();
+    }
 
     // The first active ingredient category of a board, in the given order: the target of the category hint.
     public static string? FirstCategory(SIP sip, IEnumerable<BoardTile> tiles) =>
@@ -85,11 +136,13 @@ public sealed class HintService
         Changed?.Invoke();
     }
 
-    // "Show tips again" in the account menu.
-    public void Reset()
+    // "Show tips again" in the account menu: every hint; the "?" button: the given ones (ONB-2).
+    public void Reset(IEnumerable<Hint>? only = null)
     {
-        Done.RemoveAll(entry => entry.StartsWith(Prefix, StringComparison.Ordinal));
-        visit.Clear();
+        HashSet<string>? ids = only?.Select(h => Prefix + h.Id).ToHashSet();
+        bool Cleared(string entry) => ids?.Contains(entry) ?? entry.StartsWith(Prefix, StringComparison.Ordinal);
+        Done.RemoveAll(Cleared);
+        visit.RemoveAll(Cleared);
         Resets++;
         SaveManager.Save();
         Changed?.Invoke();

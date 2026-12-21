@@ -16,7 +16,7 @@
     <main class="report">
         <header>
             <h1>@Localization.CapGet("sip_report")</h1>
-            <button type="button" class="print" @onclick="Print">@Localization.CapGet("print")</button>
+            <button type="button" class="print" data-hint="print" @onclick="Print">@Localization.CapGet("print")</button>
         </header>
 
         @foreach (SipReportField field in SipReport.MainFields)
@@ -113,6 +113,8 @@
                 </section>
             }
         </section>
+        @* ONB-2: first-use hints. *@
+        <HintHost Hints="HintService.Report" />
     </main>
 }
 

@@ -15,7 +15,7 @@
             <span class="date start">@Format(start)</span>
             <span class="date now">@Format(now)</span>
             <Tooltip Text="@Localization.CapGet("web_switch_view")">
-                <button class="switch" type="button" aria-label="@Localization.CapGet("web_switch_view")" aria-pressed="@(multi ? "true" : "false")" @onclick="Switch">
+                <button class="switch" type="button" data-hint="timeline-switch" aria-label="@Localization.CapGet("web_switch_view")" aria-pressed="@(multi ? "true" : "false")" @onclick="Switch">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg>
                 </button>
             </Tooltip>
@@ -53,6 +53,8 @@
                 }
             </ul>
         </div>
+        @* ONB-2: first-use hints. *@
+        <HintHost Hints="HintService.Timeline" />
     </main>
 }
 

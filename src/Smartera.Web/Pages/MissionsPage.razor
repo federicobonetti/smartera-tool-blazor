@@ -28,7 +28,7 @@
                         <span>@MissionRules.ProgressText(mission)</span>
                         @if (link != null)
                         {
-                            <a class="go" href="@link" aria-label="@($"{Localization.CapGet("web_go_to")}: {mission.title}")">→</a>
+                            <a class="go" data-hint="mission-go" href="@link" aria-label="@($"{Localization.CapGet("web_go_to")}: {mission.title}")">→</a>
                         }
                     </p>
                 </li>
@@ -64,7 +64,7 @@
         {
             <div class="add">
                 <Tooltip Text="@Localization.CapGet("add_mission")">
-                    <button class="plus" type="button" aria-label="@Localization.CapGet("add_mission")" @ref="addRef" @onclick="() => formOpen = true"><Icon Name="plus" /></button>
+                    <button class="plus" type="button" data-hint="add-mission" aria-label="@Localization.CapGet("add_mission")" @ref="addRef" @onclick="() => formOpen = true"><Icon Name="plus" /></button>
                 </Tooltip>
             </div>
         }
@@ -90,6 +90,8 @@
                 </Dialog>
             </div>
         }
+        @* ONB-2: first-use hints. *@
+        <HintHost Hints="HintService.Missions" />
     </main>
 }
 

@@ -84,4 +84,42 @@ public class HintTests : ComponentTest
         Assert.That(cut.FindAll("[data-hint=category]"), Has.Count.EqualTo(1));
         Assert.That(HintService.FirstCategory(Sip, BoardLayout.Tiles), Is.EqualTo("legal"));
     }
+
+    // ONB-2: every hint's target is marked somewhere in the app's markup, and its text exists in the 7 languages.
+    [Test]
+    public void EveryHintHasAMarkedTargetAndItsTexts()
+    {
+        string web = Path.GetFullPath(Path.Combine(NUnit.Framework.TestContext.CurrentContext.TestDirectory, "../../../../../src/Smartera.Web"));
+        string markup = string.Concat(Directory.GetFiles(web, "*.razor", SearchOption.AllDirectories).Select(File.ReadAllText));
+        string[] languages = ["en", "it", "es", "fi", "bg", "bs", "sl"];
+        var texts = languages.ToDictionary(l => l, l => File.ReadAllLines(Path.Combine(web, $"wwwroot/translations/{l}_web.tsv")).Select(line => line.Split('\t')[0]).ToHashSet());
+        var hints = new[] { HintService.Board, HintService.PhoneBoard, HintService.Instances, HintService.PhoneInstances, HintService.Sips,
+            HintService.Sessions, HintService.Stakeholders, HintService.Missions, HintService.Timeline, HintService.Sesam,
+            HintService.Report, HintService.Access }.SelectMany(h => h).ToList();
+        foreach (HintService.Hint hint in hints)
+        {
+            var mark = System.Text.RegularExpressions.Regex.Match(hint.Target, @"\[data-hint=([a-z-]+)\]");
+            if (mark.Success)
+                Assert.That(markup.Contains($"data-hint=\"{mark.Groups[1].Value}\"") || hint.Target.Contains("category") || hint.Target.Contains("all"),
+                    Is.True, hint.Id);
+            foreach (string l in languages) Assert.That(texts[l], Does.Contain(hint.TextKey), $"{l}: {hint.TextKey}");
+        }
+        foreach (string l in languages) Assert.That(texts[l], Does.Contain("web_hint_page"), l);
+    }
+
+    // ONB-2: the top bar's "?" brings back the hints of the page on screen only.
+    [Test]
+    public void ResettingAPageKeepsTheOtherPagesRead()
+    {
+        service.SkipAll();
+        var cut = Render();
+        Assert.That(service.Page, Is.SameAs(Two));
+        service.Reset(service.Page);
+        cut.WaitForAssertion(() => Assert.That(cut.Find(".hint-text").TextContent, Is.EqualTo(Localization.CapGet("web_hint_category"))));
+        Assert.That(service.IsDone("sessions_add"), Is.True);
+        Assert.That(service.IsDone("board_all"), Is.False);
+
+        Context.DisposeComponentsAsync().GetAwaiter().GetResult();
+        Assert.That(service.Page, Is.Null);
+    }
 }

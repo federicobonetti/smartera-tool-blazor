@@ -19,6 +19,8 @@
         @* Unity: SIPView.UpdateInstructionsVisibility, when both lists are empty. *@
         <p class="instructions" style="max-width:40rem;margin:1.5rem auto;color:#444;font-size:1.1rem;text-align:center">@Localization.CapGet("project_instructions")</p>
     }
+    @* ONB-2: first-use hints. *@
+    <HintHost Hints="HintService.Sips" />
 </main>
 
 @if (form == FormKind.Create || form == FormKind.Edit)

@@ -61,7 +61,7 @@
             @* Unity: a big "+" in the bottom right corner. *@
             <div class="add">
                 <Tooltip Text="@Localization.CapGet("add_session")">
-                    <button class="plus" type="button" aria-label="@Localization.CapGet("add_session")" @onclick="Add"><Icon Name="plus" /></button>
+                    <button class="plus" type="button" data-hint="add-session" aria-label="@Localization.CapGet("add_session")" @onclick="Add"><Icon Name="plus" /></button>
                 </Tooltip>
             </div>
         }
@@ -70,6 +70,8 @@
         {
             <SessionForm Session="editing" Sip="sip" OnConfirm="Confirm" OnCancel="CloseForm" />
         }
+        @* ONB-2: first-use hints. *@
+        <HintHost Hints="HintService.Sessions" />
     </main>
 }
 

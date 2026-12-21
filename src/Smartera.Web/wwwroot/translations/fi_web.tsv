@@ -39,3 +39,15 @@ web_hint_next	Seuraava
 web_hint_done	Selvä
 web_hint_skip	Ohita vinkit
 web_hint_reset	Näytä vinkit uudelleen
+web_hint_sips_create	Aloita tästä: luo Smart Innovation Package (SIP).
+web_hint_sips_join	Onko sinulla kutsukoodi? Liity sinulle jaettuun SIP:iin.
+web_hint_sips_open	Avaa SIP työskennelläksesi sen taulun, aikajanan, tehtävien, SESAMin ja raportin parissa.
+web_hint_sessions_add	Luo istunto jokaiselle työpajalle; vain aktiivinen istunto saa uudet ainesosat.
+web_hint_stakeholders_add	Luettele osallistujat: valitse sidosryhmän tyyppi ja lisää se.
+web_hint_missions_go	Tehtävät ovat suoritettavia tehtäviä; → vie sinut paikkaan, jossa ne tehdään.
+web_hint_missions_add	Lisää oma tehtävä.
+web_hint_timeline_switch	Vaihda yhden rivin ja ainesosaluokittaisten rivien välillä.
+web_hint_sesam_next	SESAM on vaiheittainen kysely: vastaa ja jatka Seuraava-painikkeella. Vastaukset tallentuvat samalla.
+web_hint_report_print	Tämä raportti kokoaa koko SIP:n; tulosta se tai tallenna PDF:nä.
+web_hint_access_code	Jaa tämä koodi kutsuaksesi ihmisiä SIP:iin.
+web_hint_page	Näytä tämän sivun vinkit
