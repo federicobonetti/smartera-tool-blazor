@@ -49,8 +49,8 @@
 
     private bool hidden;
     private (Instance, string?, string?, float, float, string, bool, bool, bool, bool, bool, bool, bool) rendered;
-    // FIX-31: just put down. The pointer is still on it: no hover zoom until it leaves, so the drop does not shrink
-    // the hexagon and grow it again.
+    // FIX-31/34: just put down, until the pointer leaves it. The CSS then eases the hexagon from the lifted size to
+    // its next one (zoomed when the pointer is on it), instead of shrinking it and growing it again.
     private bool dropped, wasLifted;
 
     protected override void OnParametersSet()
