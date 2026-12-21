@@ -6,7 +6,7 @@
     height: var(--u);
     left: calc(50% + (var(--x) - 0.5) * var(--u));
     top: calc(50% + (-1 * var(--y) - 1.5) * var(--u));
-    animation: pop 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; /* FIX-26: was 1 s; a light overshoot */
+    animation: pop 0.45s cubic-bezier(0.34, 1.25, 0.64, 1) backwards; /* FIX-26/34: was 1 s; a soft overshoot */
 }
 
 .hex {
@@ -26,7 +26,9 @@ button.hex { cursor: pointer; }
    neighbours. Clicks on them reach the button. */
 .hex svg ::deep path, .hex svg ::deep rect, .hex svg ::deep text { pointer-events: visiblePainted; }
 .tile:has(.hex svg :hover) .hex { scale: 1.1; }
-.tile.dropped .hex { scale: 1; } /* FIX-31: no hover zoom right after a drop */
+/* FIX-34: just dropped. The clickable hexagon is a new element (a picture while placing), so it eases from the
+   lifted 1.5 to whatever size it has now: 1.1 under the pointer, else 1. No shrink-then-grow. */
+.tile.dropped .hex { animation: settle 0.25s ease-out; }
 .hex:focus-visible { outline: 3px solid var(--color-active); outline-offset: -0.2rem; border-radius: 50%; }
 
 .lifted { z-index: 3; }
@@ -89,8 +91,12 @@ button.hex { cursor: pointer; }
     from { transform: scale(0); }
 }
 
+@keyframes settle {
+    from { scale: 1.5; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .tile { animation: none; }
-    .hex { transition: none; }
+    .hex, .tile.dropped .hex { transition: none; animation: none; }
     .description, .tile:has(.hex svg :hover) .description.show, .tile:has(.hex:focus-visible) .description.show { transition: none; }
 }
