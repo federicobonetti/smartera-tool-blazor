@@ -40,7 +40,7 @@
         @* ONB-2: shows the hints of the page on screen again. *@
         @if (Hints.Page != null)
         {
-            <Tooltip Text="@Localization.CapGet("web_hint_page")">
+            <Tooltip Text="@Localization.CapGet("web_hint_page")" Placement="below" Align="end">
                 <button class="tips" type="button" aria-label="@Localization.CapGet("web_hint_page")" @onclick="() => Hints.Reset(Hints.Page)">?</button>
             </Tooltip>
         }

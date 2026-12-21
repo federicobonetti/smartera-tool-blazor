@@ -21,6 +21,7 @@
 }
 .tip.above { bottom: calc(100% + 0.4rem); }
 .tip.below { top: calc(100% + 0.4rem); }
+.tip.end { left: auto; right: 0; transform: none; } /* FIX-39 */
 
 /* Half a second on hover; at once on keyboard focus, where the user asked for this element. */
 .tip-host:hover .tip { visibility: visible; opacity: 1; transition: opacity 0.12s 0.5s, visibility 0s 0.5s; }

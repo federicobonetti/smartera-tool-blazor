@@ -2,7 +2,7 @@
    the pointer or the focus leaves. Screen readers get it through the content's aria-describedby: pass Id there. *@
 <span class="tip-host @(dismissed ? "dismissed" : "")" @onkeydown="OnKey" @onmouseleave="Reset" @onfocusout="Reset">
     @ChildContent
-    <span class="tip @Placement" role="tooltip" id="@Id">@Text</span>
+    <span class="tip @Placement @Align" role="tooltip" id="@Id">@Text</span>
 </span>
 
 @code {
@@ -10,6 +10,7 @@
 
     [Parameter, EditorRequired] public string Text { get; set; } = "";
     [Parameter] public string Placement { get; set; } = "above"; // above or below
+    [Parameter] public string Align { get; set; } = "center"; // center, or end: right edges lined up (FIX-39, near the window's right side)
     [Parameter] public string Id { get; set; } = $"tooltip-{++count}";
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
