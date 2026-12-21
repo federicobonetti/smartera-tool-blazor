@@ -27,7 +27,7 @@
 .stakeholders:hover { background: #fff4c9; }
 .stakeholders ::deep .icon { font-size: 1.4rem; }
 
-.sessions:focus-visible, .stakeholders:focus-visible, .sesam-open:focus-visible, .sesam-info:focus-visible { outline: 3px solid #6248ff; outline-offset: 2px; }
+.sessions:focus-visible, .stakeholders:focus-visible { outline: 3px solid #6248ff; outline-offset: 2px; }
 
 /* FIX-35: Unity's Guide beside the red button: green (#288E2A), white text, an arrow on its left, bobbing 5 px left
    and right, a full swing a second (Guide.cs: PingPong(Time.time * 10, 5)). On narrow screens it wraps under. */
@@ -56,11 +56,3 @@
 }
 @keyframes guide-bob { to { translate: 5px 0; } }
 @media (prefers-reduced-motion: reduce) { .guide { animation: none; } }
-
-/* FIX-37: "SESAM not complete" with an (i) that explains SESAM. */
-.sesam-state { display: inline-flex; align-items: center; gap: 0.4rem; }
-.sesam-open { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.8rem; border-radius: 0.7rem; background: #ffd8a8; color: #5c3a00; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
-.sesam-open:hover { background: #ffe7c7; }
-.sesam-info { width: 1.6rem; height: 1.6rem; padding: 0; border: 2px solid #b26a00; border-radius: 50%; background: #fff; color: #b26a00; font: inherit; font-weight: 700; font-style: italic; font-family: Georgia, serif; cursor: pointer; }
-.sesam-info:hover { background: #fff3e0; }
-.sesam-about { margin: 0; line-height: 1.5; }

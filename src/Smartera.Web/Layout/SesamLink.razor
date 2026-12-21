@@ -1,0 +1,50 @@
+@* The top bar's SESAM button. FIX-38: while the open SIP's SESAM is not complete (any question, metric or comparison
+   unanswered, or never started), a ⚠ before the label and a "SESAM not complete" tooltip. Not in Unity. *@
+@implements IDisposable
+@inject StaticData Data
+@inject LocalizationService Languages
+
+@if (incomplete)
+{
+    <Tooltip Text="@Localization.CapGet("web_sesam_incomplete")" Placement="below" Id="@tipId">
+        <a class="view sesam incomplete" href="@Links.Sesam(Sip)" aria-current="@(Current ? "page" : null)" style="@Style"
+           aria-describedby="@tipId"><span class="warn" aria-hidden="true">⚠</span>@Localization.Get("sesam")</a>
+    </Tooltip>
+}
+else
+{
+    <a class="view sesam" href="@Links.Sesam(Sip)" aria-current="@(Current ? "page" : null)" style="@Style">@Localization.Get("sesam")</a>
+}
+
+@code {
+    private static int count;
+    private readonly string tipId = $"sesam-tip-{++count}";
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter] public bool Current { get; set; }
+    [Parameter] public string? Style { get; set; }
+
+    private SesamContent? content;
+    private bool incomplete;
+
+    protected override void OnInitialized() => SaveManager.SaveRequested += Refresh;
+
+    // The questionnaire is needed to tell; without it (offline), no ⚠.
+    protected override async Task OnInitializedAsync()
+    {
+        try { content = await Data.SesamAsync(Languages.Current); }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException) { return; }
+        incomplete = SesamReport.IsIncomplete(Sip, content);
+    }
+
+    protected override void OnParametersSet() => incomplete = SesamReport.IsIncomplete(Sip, content);
+
+    // Answers are saved as they are given, so the ⚠ goes with the last one.
+    private void Refresh() => _ = InvokeAsync(() =>
+    {
+        incomplete = SesamReport.IsIncomplete(Sip, content);
+        StateHasChanged();
+    });
+
+    public void Dispose() => SaveManager.SaveRequested -= Refresh;
+}

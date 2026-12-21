@@ -63,7 +63,10 @@ public sealed class HintService
         [new("timeline_switch", "[data-hint=timeline-switch]", "web_hint_timeline_switch", "left")];
 
     public static readonly IReadOnlyList<Hint> Sesam =
-        [new("sesam_next", "[data-hint=sesam-next]", "web_hint_sesam_next", "top")];
+    [
+        new("sesam_about", "[data-hint=sesam-title]", "web_sesam_explained", "bottom"), // FIX-38: what SESAM is
+        new("sesam_next", "[data-hint=sesam-next]", "web_hint_sesam_next", "top"),
+    ];
 
     public static readonly IReadOnlyList<Hint> Report =
         [new("report_print", "[data-hint=print]", "web_hint_report_print", "bottom")];

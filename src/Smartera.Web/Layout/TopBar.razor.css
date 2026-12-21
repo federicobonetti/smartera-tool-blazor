@@ -27,7 +27,7 @@
 .crumb.sip { background: #ffd34f; }
 
 .views { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.view {
+.view, .views ::deep .view {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -42,6 +42,8 @@
 .view.report { background: var(--button-theme-light-normal); }
 .view.share { background: var(--button-theme-alt-normal); }
 .view:disabled { opacity: 0.55; cursor: not-allowed; }
+/* FIX-38: the SESAM button (Layout/SesamLink.razor) with a ⚠ while SESAM is not complete. */
+.views ::deep .view .warn { color: #c77700; font-size: 1.05em; line-height: 1; }
 
 .account { position: relative; display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
 /* ONB-2: the "?" that shows the page's hints again. */
@@ -73,5 +75,5 @@
     .account { order: 1; }
     .crumbs { order: 2; flex-basis: 100%; }
     .views { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; }
-    .view { flex-shrink: 0; }
+    .view, .views ::deep .view, .views ::deep .tip-host { flex-shrink: 0; }
 }

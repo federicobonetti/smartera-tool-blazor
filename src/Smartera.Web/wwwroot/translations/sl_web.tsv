@@ -54,6 +54,4 @@ web_hint_page	Pokaži namige te strani
 web_change_session	Spremeni sejo
 web_sesam_none_suggested	Nobena kategorija sestavin ni predlagana: nobena dimenzija nima nizke ocene ali meril visoke prioritete.
 web_sesam_incomplete	SESAM ni dokončan
-web_sesam_about	Kaj je SESAM?
 web_sesam_explained	SESAM je samoocena vaše skupnosti v šestih dimenzijah: vprašalnik, zemljevid čustev in uteževanje kazalnikov. Njegovo končno poročilo pokaže prednosti in slabosti ter predlaga, katere kategorije sestavin vaš SIP najbolj potrebuje. Izpolnite vse razdelke: predlogi so zanesljivi le toliko kot odgovori, na katerih temeljijo.
-web_sesam_go	Pojdi na SESAM

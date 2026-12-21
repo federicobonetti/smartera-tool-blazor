@@ -54,6 +54,4 @@ web_hint_page	Mostrar los consejos de esta página
 web_change_session	Cambiar sesión
 web_sesam_none_suggested	No se sugiere ninguna categoría de ingredientes: ninguna dimensión tiene una puntuación baja ni métricas de alta prioridad.
 web_sesam_incomplete	SESAM incompleto
-web_sesam_about	¿Qué es SESAM?
 web_sesam_explained	SESAM es la autoevaluación de tu comunidad en seis dimensiones: un cuestionario, un mapa de emociones y una ponderación de los indicadores. Su informe final muestra fortalezas y puntos débiles y sugiere qué categorías de ingredientes necesita más tu SIP. Completa todas las secciones: las sugerencias son tan fiables como las respuestas en que se basan.
-web_sesam_go	Ir a SESAM

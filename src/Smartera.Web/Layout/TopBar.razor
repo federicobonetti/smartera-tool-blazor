@@ -30,7 +30,7 @@
         <div class="views">
             <a class="view timeline" href="@Links.Timeline(State.Sip)" aria-current="@(On(Links.Timeline(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Timeline(State.Sip))">@Localization.Get("timeline")</a>
             <a class="view missions" href="@Links.Missions(State.Sip)" aria-current="@(On(Links.Missions(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Missions(State.Sip))">@Localization.Get("missions")</a>
-            <a class="view sesam" href="@Links.Sesam(State.Sip)" aria-current="@(On(Links.Sesam(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Sesam(State.Sip))">@Localization.Get("sesam")</a>
+            <SesamLink Sip="State.Sip" Current="On(Links.Sesam(State.Sip))" Style="@LinkStyle(Links.Sesam(State.Sip))" />
             <a class="view report" href="@Links.Report(State.Sip)" aria-current="@(On(Links.Report(State.Sip)) ? "page" : null)" style="@LinkStyle(Links.Report(State.Sip))">@Localization.Get("report")</a>
             <button class="view share" aria-current="@(OnAccess ? "page" : null)" @onclick="OpenAccess"><Icon Name="share" />@Localization.Get("share")</button>
         </div>
