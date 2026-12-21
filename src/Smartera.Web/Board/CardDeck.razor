@@ -12,14 +12,14 @@
                         <figure>
                             <img src="@($"unity/cards/{InstanceRules.CardImage(card)}")" alt="" />
                             <figcaption tabindex="0">
-                                <h3>@card.title</h3>
-                                @if (!string.IsNullOrWhiteSpace(card.description)) { <p class="lead">@card.description</p> }
+                                <h3>@Breaks(card.title)</h3>
+                                @if (!string.IsNullOrWhiteSpace(card.description)) { <p class="lead">@Breaks(card.description)</p> }
                                 @foreach (Paragraph p in card.paragraphs ?? new())
                                 {
-                                    @if (!string.IsNullOrWhiteSpace(p.title)) { <h4>@p.title</h4> }
-                                    @if (!string.IsNullOrWhiteSpace(p.text)) { <p>@p.text</p> }
+                                    @if (!string.IsNullOrWhiteSpace(p.title)) { <h4>@Breaks(p.title)</h4> }
+                                    @if (!string.IsNullOrWhiteSpace(p.text)) { <p>@Breaks(p.text)</p> }
                                 }
-                                @if (!string.IsNullOrWhiteSpace(card.question)) { <p class="question">@card.question</p> }
+                                @if (!string.IsNullOrWhiteSpace(card.question)) { <p class="question">@Breaks(card.question)</p> }
                             </figcaption>
                         </figure>
                     }
@@ -58,6 +58,13 @@
     [Parameter] public EventCallback OnAddInstance { get; set; }
 
     private int index;
+
+    // FIX-25: the card files mark line breaks with <br>, which Unity's text shows as a new line. Here it becomes a real
+    // line break (shown by white-space: pre-line); the text is still encoded, so nothing else in it becomes markup.
+    private static readonly System.Text.RegularExpressions.Regex LineBreak =
+        new(@"<br\s*/?>", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    public static string Breaks(string? text) => LineBreak.Replace(text ?? "", "\n");
 
     private int Count => Cards?.Count > 0 ? Cards.Count : Pictures?.Count ?? 0;
 
