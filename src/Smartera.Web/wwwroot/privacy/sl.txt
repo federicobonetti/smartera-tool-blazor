@@ -1,0 +1,70 @@
+<b>Obvestilo o zasebnosti in informacije o shranjevanju</b>
+<b>SmartEra Digital Tool – Platforma za sooblikovanje</b>
+<i>Zadnja posodobitev: 21. december 2026</i>
+
+<b>Na kratko</b>
+• Prosimo, da se prijavite z Googlom. Prejmemo samo vaš e-poštni naslov.
+• Vaša dejanja v orodju se pošljejo na naše strežnike za raziskave <i>samo, če daste privolitev</i>. Lahko zavrnete in še vedno uporabljate orodje.
+• Rezultati raziskav se objavijo le v združeni in anonimni obliki.
+• Ne uporabljamo oglaševalskih ali sledilnih piškotkov.
+• Svojo privolitev lahko kadar koli prekličete tako, da kliknete krog v zgornjem desnem kotu in izberete Privacy.
+
+<b>1. Kdo je odgovoren za vaše podatke</b>
+Orodje je spletna aplikacija, razvita v okviru evropskega projekta SmartEra (https://smartera-project.eu/) in je skladno s Splošno uredbo o varstvu podatkov (EU) 2016/679 (GDPR).
+
+Upravljavec podatkov: Fondazione Bruno Kessler (FBK), Via Sommarive 18, 38123 Povo, Trento, Italija.
+Kontakt: segreteria.generale@fbk.eu
+Pooblaščena oseba za varstvo podatkov (DPO): privacy@fbk.eu
+
+<b>2. Katere podatke zbiramo, zakaj in na kateri pravni podlagi</b>
+
+<b>2.1 Podatki o prijavi</b>
+• Podatki: vaš e-poštni naslov, prejet prek Google OAuth 2.0 (zahtevamo le identiteto in e-pošto, nikoli vašega gesla za Google).
+• Namen: da vas prepoznamo in upravljamo vaše seje.
+• Pravna podlaga: izvajanje storitve, ki jo zahtevate (člen 6(1)(b) GDPR).
+• Njihova zagotovitev je potrebna za uporabo orodja.
+
+<b>2.2 Raziskovalni podatki (dnevniki interakcij)</b>
+• Podatki: dejanja v orodju, kot so ustvarjanje delovnih sej, izbira »sestavin« in oblikovalske odločitve (datoteke JSON).
+• Namen: znanstveno raziskovanje projekta SmartEra, torej ocenjevanje orodja za sooblikovanje in tega, kako ga ljudje uporabljajo.
+• Pravna podlaga: vaša privolitev (člen 6(1)(a) GDPR). Brez privolitve ti podatki ostanejo na vaši napravi in se ne pošljejo.
+• Rezultati se objavijo le v združeni in anonimizirani obliki.
+
+<b>2.3 Nastavitve</b>
+• Podatki: jezik vmesnika in nastavitve prikaza, ki jih izberete.
+• Namen: da si zapomnimo vaše izbire med sejami.
+• Pravna podlaga: to so tehnični podatki, potrebni za zagotavljanje nastavitve, ki ste jo zahtevali, zato privolitev ni potrebna.
+
+<b>2.4 Vsebina, ki jo naložite</b>
+• Prilagojene datoteke: slike ali besedilni prevodi, ki jih dodate gradivu za sooblikovanje. Vidijo jih lahko le drugi udeleženci vaše seje in nihče drug.
+• Podatki (kot se vnesejo v vhodne vmesnike SIP ali Smart Innovation Package): drugi udeleženci lahko vidijo podatke, pa tudi vsak udeleženec ali uporabnik, povabljen s kodo za povabilo; pooblaščeni raziskovalci v projektu SmartEra in v objektu FBK.
+• Prosimo, ne nalagajte: prepoznavnih oseb (npr. obrazov), osebnih podatkov drugih oseb, slik z metapodatki o lokaciji GPS (EXIF) ali gradiva, ki ga nimate pravice deliti.
+• Pravna podlaga: vaša privolitev.
+
+<b>3. Piškotki in lokalna shramba</b>
+Orodje uporablja Local Storage in Session Storage brskalnika. Veljajo enaka pravila kot za piškotke.
+
+• Prijavna seja (žeton OAuth): tehnična, nujno potrebna, je ni mogoče onemogočiti. Trajanje: do konca seje ali odjave iz računa Google.
+• Jezik in nastavitve vmesnika: tehnične, ki jih izberete sami. Trajanje: dokler piškotek ni izbrisan iz lokalne shrambe brskalnika.
+
+Ne uporabljamo piškotkov tretjih oseb za oglaševanje ali profiliranje. Google lahko med prijavo nastavi svoje piškotke, kot je opisano v njegovi politiki zasebnosti.
+
+<b>4. Kdo prejme vaše podatke, kje so shranjeni in kako dolgo</b>
+• Prejemniki: pooblaščeno raziskovalno osebje SmartEra (kot so raziskovalci in razvijalci FBK); Google izključno kot ponudnik prijave in neodvisni upravljavec za to storitev.
+• Lokacija: strežniki v Evropski uniji, gostovani na infrastrukturi FBK; strežniki v ZDA, kar zadeva prijavo z Googlom, v skladu z Okvirom za zasebnost podatkov EU–ZDA (EU–US Data Privacy Framework).
+• Hramba: e-poštni naslov in podatki računa se izbrišejo ob koncu projekta ali prej, če to zahtevate. Psevdonimizirani raziskovalni podatki se hranijo za projekt in za revizije, ki jih zahteva sporazum o financiranju, do 5 let po plačilu končnega salda, nato pa se izbrišejo ali nepovratno anonimizirajo.
+• O vas ne sprejemamo avtomatiziranih odločitev.
+
+<b>5. Varnost</b>
+Šifriranje med prenosom (HTTPS), dostop, omejen na pooblaščeno raziskovalno osebje, in psevdonimizacija raziskovalnih podatkov.
+
+<b>6. Vaše pravice</b>
+Lahko zahtevate: dostop do svojih podatkov, njihov popravek, izbris, omejitev obdelave ali ugovor zoper njo, prejem svojih podatkov v strukturirani obliki (JSON) in preklic privolitve kadar koli (to ne vpliva na že izvedeno obdelavo).
+Upoštevajte: ko so podatki nepovratno anonimizirani, jih ne moremo več prepoznati niti izbrisati ali vrniti.
+Za uveljavljanje svojih pravic pišite DPO-ju na privacy@fbk.eu. Prav tako imate pravico vložiti pritožbo pri italijanskem organu za varstvo podatkov (Garante per la protezione dei dati personali, www.garanteprivacy.it) ali pri organu svoje države.
+
+<b>7. Starost</b>
+Orodje je namenjeno osebam, starim 18 let ali več.
+
+<b>8. Spremembe</b>
+Če se to obvestilo pomembno spremeni, vas bomo o tem obvestili v orodju in po potrebi znova zaprosili za privolitev.

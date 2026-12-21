@@ -11,13 +11,13 @@ public class PrivacyNoticeTests : ComponentTest
     {
         public bool Offline;
 
-        private static string Resources([CallerFilePath] string file = "") =>
-            Path.GetFullPath(Path.Combine(Path.GetDirectoryName(file)!, "../../unity-assets/Resources"));
+        public static string Folder([CallerFilePath] string file = "") =>
+            Path.GetFullPath(Path.Combine(Path.GetDirectoryName(file)!, "../../src/Smartera.Web/wwwroot/privacy"));
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
         {
             if (Offline) throw new HttpRequestException("offline");
-            string path = Path.Combine(Resources(), Path.GetFileName(request.RequestUri!.AbsolutePath));
+            string path = Path.Combine(Folder(), Path.GetFileName(request.RequestUri!.AbsolutePath));
             return Task.FromResult(File.Exists(path)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(File.ReadAllText(path)) }
                 : new HttpResponseMessage(HttpStatusCode.NotFound));
@@ -70,14 +70,15 @@ public class PrivacyNoticeTests : ComponentTest
         cut.WaitForAssertion(() => Assert.That(cut.Find(".failed").TextContent, Is.EqualTo(Localization.CapGet("web_privacy_unavailable"))));
     }
 
-    [Test]
-    public void TheItalianFileIsTheRealOneToo()
+    // FIX-41: the web's own notices, in the 7 languages: FBK's details, no placeholder, nothing about Unity.
+    [TestCase("en"), TestCase("it"), TestCase("es"), TestCase("fi"), TestCase("bg"), TestCase("bs"), TestCase("sl")]
+    public void EveryLanguageIsTheRealWebNotice(string language)
     {
-        string it = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Translations())!, "../Resources/it_cookie.txt"));
-        Assert.That(PrivacyNotice.Format(it), Does.Contain("Titolare del Trattamento: Fondazione Bruno Kessler"));
-        Assert.That(it, Does.Not.Contain("[Insert"));
+        string text = File.ReadAllText(Path.Combine(Files.Folder(), $"{language}.txt"));
+        Assert.That(text, Does.Contain("Fondazione Bruno Kessler"));
+        Assert.That(text, Does.Contain("privacy@fbk.eu"));
+        Assert.That(text, Does.Contain("Session Storage"));
+        Assert.That(text, Does.Not.Contain("[Insert"));
+        Assert.That(text, Does.Not.Match("(?i)unity|webgl|playerprefs"));
     }
-
-    private static string Translations([CallerFilePath] string file = "") =>
-        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(file)!, "../../unity-assets/StreamingAssets/Translations"));
 }

@@ -1,0 +1,70 @@
+<b>Tietosuoja- ja tallennustietoilmoitus</b>
+<b>SmartEra Digital Tool – Yhteissuunnittelualusta</b>
+<i>Päivitetty viimeksi: 21. joulukuuta 2026</i>
+
+<b>Lyhyesti</b>
+• Pyydämme sinua kirjautumaan sisään Googlella. Saamme vain sähköpostiosoitteesi.
+• Työkalussa tekemäsi toimet lähetetään palvelimillemme tutkimusta varten <i>vain jos annat suostumuksesi</i>. Voit kieltäytyä ja käyttää Työkalua silti.
+• Tutkimustulokset julkaistaan vain yhdistetyssä ja nimettömässä muodossa.
+• Emme käytä mainonta- tai seurantaevästeitä.
+• Voit peruuttaa suostumuksesi milloin tahansa napsauttamalla oikeassa yläkulmassa olevaa ympyrää ja valitsemalla Privacy.
+
+<b>1. Kuka vastaa tiedoistasi</b>
+Työkalu on verkkosovellus, joka on kehitetty eurooppalaisessa SmartEra-hankkeessa (https://smartera-project.eu/) ja noudattaa yleistä tietosuoja-asetusta (EU) 2016/679 (GDPR).
+
+Rekisterinpitäjä: Fondazione Bruno Kessler (FBK), Via Sommarive 18, 38123 Povo, Trento, Italia.
+Yhteystieto: segreteria.generale@fbk.eu
+Tietosuojavastaava (DPO): privacy@fbk.eu
+
+<b>2. Mitä tietoja keräämme, miksi ja millä oikeusperusteella</b>
+
+<b>2.1 Kirjautumistiedot</b>
+• Tiedot: sähköpostiosoitteesi, joka saadaan Google OAuth 2.0 -palvelun kautta (pyydämme vain henkilöllisyyden ja sähköpostin, emme koskaan Google-salasanaasi).
+• Tarkoitus: sinun tunnistaminen ja istuntojesi hallinta.
+• Oikeusperuste: pyytämäsi palvelun suorittaminen (GDPR:n 6 artiklan 1 kohdan b alakohta).
+• Tietojen antaminen on välttämätöntä Työkalun käyttämiseksi.
+
+<b>2.2 Tutkimustiedot (vuorovaikutuslokit)</b>
+• Tiedot: Työkalussa tehdyt toimet, kuten työistuntojen luominen, "ainesosien" valitseminen ja suunnitteluvalinnat (JSON-tiedostot).
+• Tarkoitus: SmartEra-hankkeen tieteellinen tutkimus eli yhteissuunnittelutyökalun ja sen käytön arvioiminen.
+• Oikeusperuste: suostumuksesi (GDPR:n 6 artiklan 1 kohdan a alakohta). Ilman suostumusta nämä tiedot pysyvät laitteellasi eikä niitä lähetetä.
+• Tulokset julkaistaan vain yhdistetyssä ja anonymisoidussa muodossa.
+
+<b>2.3 Asetukset</b>
+• Tiedot: käyttöliittymän kieli ja valitsemasi näyttöasetukset.
+• Tarkoitus: valintojesi muistaminen istuntojen välillä.
+• Oikeusperuste: kyse on teknisistä tiedoista, jotka tarvitaan pyytämäsi asetuksen tarjoamiseen, joten suostumusta ei tarvita.
+
+<b>2.4 Lataamasi sisältö</b>
+• Mukautetut tiedostot: kuvat tai tekstikäännökset, jotka lisäät yhteissuunnittelumateriaaleihin. Vain muut istuntosi osallistujat voivat nähdä ne, eivät ketkään muut.
+• Tiedot (sellaisina kuin ne syötetään SIP- tai Smart Innovation Package -syöttöliittymiin): muut osallistujat voivat nähdä tiedot sekä kuka tahansa osallistuja tai käyttäjä, joka on kutsuttu kutsukoodilla; valtuutetut tutkijat SmartEra-hankkeessa ja FBK:n tiloissa.
+• Älä lataa: tunnistettavia henkilöitä (esim. kasvoja), muiden henkilöiden henkilötietoja, kuvia, joissa on GPS-sijaintitietoja (EXIF), tai materiaalia, jota sinulla ei ole oikeutta jakaa.
+• Oikeusperuste: suostumuksesi.
+
+<b>3. Evästeet ja paikallinen tallennus</b>
+Työkalu käyttää selaimen Local Storage- ja Session Storage -tallennusta. Samat säännöt kuin evästeisiin soveltuvat.
+
+• Kirjautumisistunto (OAuth-tunniste): tekninen, ehdottoman välttämätön, ei voi poistaa käytöstä. Kesto: istunnon loppuun tai Google-tilistä kirjautumiseen asti.
+• Kieli- ja käyttöliittymäasetukset: tekniset, sinun valitsemasi. Kesto: kunnes eväste poistetaan selaimen paikallisesta tallennuksesta.
+
+Emme käytä kolmannen osapuolen evästeitä mainontaan tai profilointiin. Google voi asettaa omia evästeitään kirjautumisen aikana tietosuojakäytäntönsä mukaisesti.
+
+<b>4. Kuka vastaanottaa tietosi, missä niitä säilytetään ja kuinka kauan</b>
+• Vastaanottajat: valtuutettu SmartEra-tutkimushenkilöstö (kuten FBK:n tutkijat ja kehittäjät); Google ainoastaan kirjautumispalvelun tarjoajana ja kyseisen palvelun itsenäisenä rekisterinpitäjänä.
+• Sijainti: palvelimet Euroopan unionissa FBK:n infrastruktuurissa; palvelimet Yhdysvalloissa siltä osin kuin on kyse Google-kirjautumisesta, EU–US Data Privacy Framework -kehyksen mukaisesti.
+• Säilytys: sähköpostiosoite ja tilitiedot poistetaan hankkeen päättyessä tai aiemmin, jos pyydät. Pseudonymisoidut tutkimustiedot säilytetään hanketta ja rahoitussopimuksen edellyttämiä tarkastuksia varten 5 vuotta loppumaksun suorittamisen jälkeen, minkä jälkeen ne poistetaan tai anonymisoidaan peruuttamattomasti.
+• Emme tee sinua koskevia automatisoituja päätöksiä.
+
+<b>5. Turvallisuus</b>
+Salaus siirron aikana (HTTPS), pääsy rajoitettu valtuutettuun tutkimushenkilöstöön ja tutkimustietojen pseudonymisointi.
+
+<b>6. Oikeutesi</b>
+Voit pyytää meitä: antamaan pääsyn tietoihisi, oikaisemaan ne, poistamaan ne, rajoittamaan niiden käsittelyä tai vastustamaan sitä, toimittamaan tietosi jäsennellyssä muodossa (JSON) ja peruuttamaan suostumuksen milloin tahansa (tämä ei vaikuta jo suoritettuun käsittelyyn).
+Huomaa: kun tiedot on anonymisoitu peruuttamattomasti, emme voi enää tunnistaa niitä emmekä poistaa tai palauttaa niitä.
+Käyttääksesi oikeuksiasi kirjoita tietosuojavastaavalle osoitteeseen privacy@fbk.eu. Sinulla on myös oikeus tehdä valitus Italian tietosuojaviranomaiselle (Garante per la protezione dei dati personali, www.garanteprivacy.it) tai oman maasi viranomaiselle.
+
+<b>7. Ikä</b>
+Työkalu on tarkoitettu 18-vuotiaille ja sitä vanhemmille henkilöille.
+
+<b>8. Muutokset</b>
+Jos tämä ilmoitus muuttuu olennaisesti, ilmoitamme siitä Työkalussa ja pyydämme tarvittaessa suostumuksesi uudelleen.

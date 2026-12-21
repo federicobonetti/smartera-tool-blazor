@@ -1,0 +1,70 @@
+<b>Privacy Notice and Storage Information</b>
+<b>SmartEra Digital Tool – Co-design Platform</b>
+<i>Last updated: 21 December 2026</i>
+
+<b>In short</b>
+• We ask you to log in with Google. We only receive your email address.
+• Your actions in the Tool are sent to our servers for research <i>only if you give your consent</i>. You can say no and still use the Tool.
+• Research results are published only in aggregated, anonymous form.
+• We do not use advertising or tracking cookies.
+• You can withdraw your consent at any time by clicking the top-right circle and selecting Privacy.
+
+<b>1. Who is responsible for your data</b>
+The Tool is a web application developed within the European project SmartEra (https://smartera-project.eu/) and complies with the General Data Protection Regulation (EU) 2016/679 (GDPR).
+
+Data Controller: Fondazione Bruno Kessler (FBK), Via Sommarive 18, 38123 Povo, Trento, Italy.
+Contact: segreteria.generale@fbk.eu
+Data Protection Officer (DPO): privacy@fbk.eu
+
+<b>2. What data we collect, why, and on what legal basis</b>
+
+<b>2.1 Login data</b>
+• Data: your email address, received through Google OAuth 2.0 (we request only identity and email, never your Google password).
+• Purpose: to identify you and manage your sessions.
+• Legal basis: performance of the service you request (art. 6(1)(b) GDPR).
+• Providing it is required to use the Tool.
+
+<b>2.2 Research data (interaction logs)</b>
+• Data: actions in the Tool, such as creating work sessions, selecting "ingredients" and design choices (JSON files).
+• Purpose: scientific research of the SmartEra project, i.e. evaluating the co-design tool and how people use it.
+• Legal basis: your consent (art. 6(1)(a)). Without consent, these data stay on your device and are not sent.
+• Results are published only in aggregated and anonymised form.
+
+<b>2.3 Preferences</b>
+• Data: interface language and display settings you choose.
+• Purpose: to remember your choices between sessions.
+• Legal basis: these are technical items needed to provide the setting you requested, so no consent is required.
+
+<b>2.4 Content you upload</b>
+• Custom files: images or text translations you add to co-design materials. Only other participants in your session can see this, and nobody else.
+• Data (as inserted within the SIPs or Smart Innovation Package input interfaces): Other participants can see the data, and any participant or user who is invited via the invite code; authorised researchers within the SmartEra project and at the FBK facility.
+• Please do not upload: identifiable people (e.g. faces), personal data of other people, images with GPS location metadata (EXIF), or material you do not have the right to share.
+• Legal basis: your consent.
+
+<b>3. Cookies and local storage</b>
+The Tool uses the browser's Local Storage and Session Storage. The same rules as for cookies apply.
+
+• Login session (OAuth token): technical, strictly necessary, cannot be disabled. Duration: until end of session or logout from the Google account.
+• Language and UI settings: technical, chosen by you. Duration: until the cookie is deleted from the browser's local storage.
+
+We do not use third-party cookies for advertising or profiling. Google may set its own cookies during login, as described in its privacy policy.
+
+<b>4. Who receives your data, where it is stored, how long</b>
+• Recipients: authorised SmartEra research staff (such as FBK researchers and developers); Google, only as login provider and independent controller for that service.
+• Location: servers in the European Union hosted on FBK infrastructure; servers in the US for what concerns the Google login, adhering to the EU–US Data Privacy Framework.
+• Retention: email address and account data are deleted at the end of the project, or earlier if you ask. Pseudonymised research data are kept for the project and for audits required by the funding agreement, until 5 years after payment of the final balance, then deleted or irreversibly anonymised.
+• We make no automated decisions about you.
+
+<b>5. Security</b>
+Encryption in transit (HTTPS), access limited to authorised research staff, and pseudonymisation of research data.
+
+<b>6. Your rights</b>
+You can ask us to: access your data, correct it, delete it, restrict or object to its processing, receive your data in a structured format (JSON), and withdraw consent at any time (this does not affect processing already done).
+Please note: once data have been irreversibly anonymised, we can no longer identify and delete or return them.
+To exercise your rights write to the DPO at privacy@fbk.eu. You also have the right to lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali, www.garanteprivacy.it) or the authority of your country.
+
+<b>7. Age</b>
+The Tool is intended for people aged 18 or over.
+
+<b>8. Changes</b>
+If this notice changes in a relevant way, we will inform you in the Tool and, where needed, ask for your consent again.

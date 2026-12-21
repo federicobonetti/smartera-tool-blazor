@@ -49,8 +49,7 @@
     <UnityAsset Include="..\..\unity-assets\UI\Images\smartera_logo.png" Folder="images" />
     <!-- M3-3: the earned-badge pictures on the board (Unity: Resources/badge_*.png, named by the badges TSV). -->
     <UnityAsset Include="..\..\unity-assets\Resources\badge_*.png" Folder="badges" />
-    <!-- FIX-40: the privacy notice per language (Unity: Cookies.cs loads Resources/<language>_cookie.txt). -->
-    <UnityAsset Include="..\..\unity-assets\Resources\*_cookie.txt" Folder="privacy" />
+    <!-- FIX-41: the privacy notice is the web's own (wwwroot/privacy); unity-assets/Resources keeps Unity's for comparison. -->
     <!-- M3-4: the instance view's decks (Unity: StreamingAssets/CardImages and RQ/<language>), loaded only when shown. -->
     <UnityAsset Include="..\..\unity-assets\StreamingAssets\CardImages\*.png" Folder="cards" />
     <UnityAsset Include="..\..\unity-assets\StreamingAssets\RQ\en\*.png" Folder="rq\en" />

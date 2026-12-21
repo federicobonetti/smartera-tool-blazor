@@ -1,0 +1,70 @@
+<b>Aviso de Privacidad e Información sobre el Almacenamiento</b>
+<b>SmartEra Digital Tool – Plataforma de Co-diseño</b>
+<i>Última actualización: 21 de diciembre de 2026</i>
+
+<b>En resumen</b>
+• Le pedimos que inicie sesión con Google. Solo recibimos su dirección de correo electrónico.
+• Sus acciones en la Herramienta se envían a nuestros servidores para investigación <i>solo si usted da su consentimiento</i>. Puede negarse y seguir usando la Herramienta.
+• Los resultados de la investigación se publican solo de forma agregada y anónima.
+• No utilizamos cookies publicitarias ni de seguimiento.
+• Puede retirar su consentimiento en cualquier momento haciendo clic en el círculo de la esquina superior derecha y seleccionando Privacy.
+
+<b>1. Quién es responsable de sus datos</b>
+La Herramienta es una aplicación web desarrollada en el marco del proyecto europeo SmartEra (https://smartera-project.eu/) y cumple con el Reglamento General de Protección de Datos (UE) 2016/679 (RGPD).
+
+Responsable del Tratamiento: Fondazione Bruno Kessler (FBK), Via Sommarive 18, 38123 Povo, Trento, Italia.
+Contacto: segreteria.generale@fbk.eu
+Delegado de Protección de Datos (DPO): privacy@fbk.eu
+
+<b>2. Qué datos recopilamos, por qué y con qué base jurídica</b>
+
+<b>2.1 Datos de inicio de sesión</b>
+• Datos: su dirección de correo electrónico, recibida a través de Google OAuth 2.0 (solicitamos solo identidad y correo electrónico, nunca su contraseña de Google).
+• Finalidad: identificarle y gestionar sus sesiones.
+• Base jurídica: ejecución del servicio que usted solicita (art. 6(1)(b) RGPD).
+• Facilitarlos es necesario para utilizar la Herramienta.
+
+<b>2.2 Datos de investigación (registros de interacción)</b>
+• Datos: acciones en la Herramienta, como la creación de sesiones de trabajo, la selección de "ingredientes" y las decisiones de diseño (archivos JSON).
+• Finalidad: investigación científica del proyecto SmartEra, es decir, evaluar la herramienta de co-diseño y cómo la utilizan las personas.
+• Base jurídica: su consentimiento (art. 6(1)(a)). Sin consentimiento, estos datos permanecen en su dispositivo y no se envían.
+• Los resultados se publican solo de forma agregada y anonimizada.
+
+<b>2.3 Preferencias</b>
+• Datos: idioma de la interfaz y ajustes de visualización que usted elige.
+• Finalidad: recordar sus elecciones entre sesiones.
+• Base jurídica: se trata de elementos técnicos necesarios para proporcionar el ajuste que usted solicita, por lo que no se requiere consentimiento.
+
+<b>2.4 Contenido que usted sube</b>
+• Archivos personalizados: imágenes o traducciones de texto que añade a los materiales de co-diseño. Solo pueden verlos los demás participantes de su sesión, y nadie más.
+• Datos (tal como se introducen en las interfaces de entrada de los SIP o de Smart Innovation Package): los demás participantes pueden ver los datos, así como cualquier participante o usuario invitado mediante el código de invitación; investigadores autorizados dentro del proyecto SmartEra y en las instalaciones de FBK.
+• Por favor, no suba: personas identificables (por ejemplo, rostros), datos personales de otras personas, imágenes con metadatos de ubicación GPS (EXIF) o material que no tenga derecho a compartir.
+• Base jurídica: su consentimiento.
+
+<b>3. Cookies y almacenamiento local</b>
+La Herramienta utiliza el Local Storage y el Session Storage del navegador. Se aplican las mismas reglas que para las cookies.
+
+• Sesión de inicio de sesión (token OAuth): técnica, estrictamente necesaria, no se puede desactivar. Duración: hasta el final de la sesión o el cierre de sesión de la cuenta de Google.
+• Idioma y ajustes de la interfaz: técnicos, elegidos por usted. Duración: hasta que se elimine la cookie del almacenamiento local del navegador.
+
+No utilizamos cookies de terceros para publicidad o elaboración de perfiles. Google puede establecer sus propias cookies durante el inicio de sesión, según se describe en su política de privacidad.
+
+<b>4. Quién recibe sus datos, dónde se almacenan y durante cuánto tiempo</b>
+• Destinatarios: personal de investigación autorizado de SmartEra (como investigadores y desarrolladores de FBK); Google, únicamente como proveedor de inicio de sesión y responsable independiente de ese servicio.
+• Ubicación: servidores en la Unión Europea alojados en la infraestructura de FBK; servidores en los Estados Unidos por lo que respecta al inicio de sesión con Google, conforme al Marco de Privacidad de Datos UE–EE. UU. (EU–US Data Privacy Framework).
+• Conservación: la dirección de correo electrónico y los datos de la cuenta se eliminan al final del proyecto, o antes si usted lo solicita. Los datos de investigación seudonimizados se conservan durante el proyecto y para las auditorías exigidas por el acuerdo de financiación, hasta 5 años después del pago del saldo final, y luego se eliminan o se anonimizan de forma irreversible.
+• No tomamos decisiones automatizadas sobre usted.
+
+<b>5. Seguridad</b>
+Cifrado en tránsito (HTTPS), acceso limitado al personal de investigación autorizado y seudonimización de los datos de investigación.
+
+<b>6. Sus derechos</b>
+Puede solicitarnos: acceder a sus datos, rectificarlos, suprimirlos, limitar u oponerse a su tratamiento, recibir sus datos en un formato estructurado (JSON) y retirar el consentimiento en cualquier momento (esto no afecta al tratamiento ya realizado).
+Tenga en cuenta: una vez que los datos se han anonimizado de forma irreversible, ya no podemos identificarlos ni eliminarlos o devolverlos.
+Para ejercer sus derechos, escriba al DPO a privacy@fbk.eu. También tiene derecho a presentar una reclamación ante la Autoridad Italiana de Protección de Datos (Garante per la protezione dei dati personali, www.garanteprivacy.it) o ante la autoridad de su país.
+
+<b>7. Edad</b>
+La Herramienta está destinada a personas de 18 años o más.
+
+<b>8. Cambios</b>
+Si este aviso cambia de forma relevante, se lo comunicaremos en la Herramienta y, cuando sea necesario, le pediremos de nuevo su consentimiento.

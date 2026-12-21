@@ -1,5 +1,6 @@
-@* FIX-40: the privacy notice as Unity shows it (Cookies.cs): Resources/<language>_cookie.txt, served from
-   wwwroot/unity/privacy, \uXXXX escapes decoded, TextMeshPro bold and italic kept, line breaks as in the file.
+@* FIX-40: the privacy notice as Unity shows it (Cookies.cs: Resources/<language>_cookie.txt). FIX-41: the web's own
+   copy, wwwroot/privacy/<language>.txt (Unity's text with "Unity/WebGL" and "PlayerPrefs" reworded for the web and
+   the date updated; change both when the notice changes). \uXXXX escapes decoded, TextMeshPro bold and italic kept, line breaks as in the file.
    English when the language has no file; a short message when none loads (offline). The text is the human's
    approved legal text: shown as it is. Everything else in it is encoded, so only <b> and <i> become markup. *@
 @implements IDisposable
@@ -39,7 +40,7 @@
         {
             try
             {
-                string text = await Http.GetStringAsync($"unity/privacy/{code}_cookie.txt");
+                string text = await Http.GetStringAsync($"privacy/{code}.txt");
                 (html, language, failed) = (Format(text), code, false);
                 return;
             }
