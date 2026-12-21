@@ -18,8 +18,8 @@
 .card { min-width: 0; }
 figure { margin: 0; border-radius: 1.4rem; overflow: hidden; background: #fff; text-align: left; }
 figure img { display: block; width: 100%; height: 34vh; object-fit: cover; background: #ccc; }
-/* The picture stays in view; only the text scrolls. */
-figcaption { max-height: calc(100vh - 34vh - 15rem); overflow: auto; padding: 1rem 1.25rem 1.25rem; }
+/* The picture stays in view; only the text scrolls. FIX-22: room left for the title, counter and buttons. */
+figcaption { max-height: calc(100dvh - 34vh - 19rem); overflow: auto; padding: 1rem 1.25rem 1.25rem; }
 figcaption:focus-visible { outline: 3px solid var(--color-active); outline-offset: -3px; }
 h3 { margin: 0 0 0.5rem; color: #333; font-size: 1.3rem; }
 h4 { margin: 0.9rem 0 0.25rem; color: #333; font-size: 1.05rem; }
@@ -33,4 +33,5 @@ p { margin: 0; line-height: 1.45; }
     .stage { grid-template-columns: 1fr 1fr; }
     .card { grid-column: 1 / -1; grid-row: 1; }
     .nav { justify-self: center; }
+    figcaption { max-height: calc(100dvh - 34vh - 23rem); } /* the ◀ ▶ row below the card */
 }

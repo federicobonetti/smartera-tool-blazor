@@ -1,5 +1,6 @@
 .backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / 0.45); }
-.dialog { box-sizing: border-box; width: min(100%, 28rem); max-height: 100%; overflow: auto; padding: 1.5rem; border-radius: 1rem; background: #fff; text-align: center; outline: none; }
+/* FIX-22: max-height in dvh, as a percentage does not limit a grid item: a tall dialog lost its top. */
+.dialog { box-sizing: border-box; width: min(100%, 28rem); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.5rem; border-radius: 1rem; background: #fff; text-align: center; outline: none; }
 h2 { margin: 0 0 0.75rem; color: #333; font-size: 1.3rem; font-weight: 700; }
 .body { margin: 0 0 1.25rem; font-size: 1.1rem; overflow-wrap: anywhere; }
 .body ::deep p { margin: 0; }
