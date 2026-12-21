@@ -6,7 +6,7 @@
 
 <div class="grid @(Placing ? "placing" : "") @(dragging ? "dragging" : "")" @ref="gridRef" tabindex="-1" role="region" aria-label="@Title"
      @onpointerdown="StartDrag" @onpointermove="Drag" @onpointerup="EndDrag" @onkeydown="OnKey" @onkeydown:preventDefault="Placing">
-    <div class="layer" style="transform:translate(@(Pixels(panX)), @(Pixels(panY)))">
+    <div class="layer" data-hint="instances" style="transform:translate(@(Pixels(panX)), @(Pixels(panY)))">
         <InstanceTiles Sip="Sip" Ingredient="Ingredient" SelectedSessions="SelectedSessions" Revision="revision"
                        Interactive="@(Ingredient != null && InstanceRules.CanMove(Sip) && !Placing)" CanEdit="@InstanceRules.CanEditOrDelete(Sip)"
                        Lifted="moving" LiftedAt="@CursorPlace" LiftedTaken="CursorTaken"
@@ -65,7 +65,7 @@ else if (Ingredient == null && Sip.GetInstanceCount() == 0)
             <button class="tool" type="button" aria-label="@Localization.CapGet("sort_instances")" disabled="@Placing" @onclick="Sort"><Icon Name="sort" /></button>
         </Tooltip>
         <Tooltip Text="@Localization.CapGet("add_instance")">
-            <button class="tool" type="button" aria-label="@Localization.CapGet("add_instance")" disabled="@Placing" @ref="addRef" @onclick="StartAdding"><Icon Name="plus" /></button>
+            <button class="tool" type="button" data-hint="add" aria-label="@Localization.CapGet("add_instance")" disabled="@Placing" @ref="addRef" @onclick="StartAdding"><Icon Name="plus" /></button>
         </Tooltip>
     </div>
     <div @onpointerdown:stopPropagation="true">

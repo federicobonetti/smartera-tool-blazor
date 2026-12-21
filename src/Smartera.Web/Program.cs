@@ -34,6 +34,7 @@ builder.Services.AddScoped<LocalizationService>();
 builder.Services.AddScoped<AppState>();
 builder.Services.AddScoped<Dialogs>();
 builder.Services.AddScoped<LayoutState>(); // MOB-1: phone or desktop layout
+builder.Services.AddScoped<HintService>(); // ONB-1: first-use hints
 
 var host = builder.Build();
 host.Services.GetRequiredService<SaveService>().Start();

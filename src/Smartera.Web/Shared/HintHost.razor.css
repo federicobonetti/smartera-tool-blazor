@@ -1,0 +1,43 @@
+/* ONB-1: the hint callout, in the colours of the board's no-session guide (Unity's Guide), with an arrow towards its
+   target. js/hints.js sets left/top and data-open. */
+.hint {
+    position: fixed;
+    z-index: 15;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 1rem));
+    padding: 0.7rem 0.85rem 0.6rem;
+    border-radius: 0.7rem;
+    background: #288e2a;
+    color: #fff;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0s 0.2s;
+}
+.hint[data-open="true"] { visibility: visible; opacity: 1; transition: opacity 0.2s; }
+.hint::before { content: ""; position: absolute; border: 0.5rem solid transparent; }
+.hint[data-side="right"]::before { top: 50%; right: 100%; border-right-color: #288e2a; transform: translateY(-50%); }
+.hint[data-side="left"]::before { top: 50%; left: 100%; border-left-color: #288e2a; transform: translateY(-50%); }
+.hint[data-side="bottom"]::before { bottom: 100%; left: 50%; border-bottom-color: #288e2a; transform: translateX(-50%); }
+
+.hint-text { margin: 0 0 0.6rem; font-size: 1rem; line-height: 1.35; }
+.hint-actions { display: flex; align-items: center; gap: 0.5rem; }
+.hint-step { margin-right: auto; font-size: 0.85rem; opacity: 0.85; white-space: nowrap; }
+.hint-skip, .hint-next {
+    min-height: 2rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 0.6rem;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.hint-skip { border: 0; background: none; color: #fff; text-decoration: underline; }
+.hint-next { border: 0; background: #fff; color: #1d6b1f; font-weight: 700; }
+.hint-skip:focus-visible, .hint-next:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hint, .hint[data-open="true"] { transition: none; }
+}

@@ -7,14 +7,14 @@
 <div class="dashboard">
     @if (ready)
     {
-        <a class="sessions ready" href="@Links.Sessions(Sip)"><Icon Name="sessions" /><span>@SessionsText</span><Icon Name="arrow" /></a>
+        <a class="sessions ready" data-hint="sessions" href="@Links.Sessions(Sip)"><Icon Name="sessions" /><span>@SessionsText</span><Icon Name="arrow" /></a>
     }
     else
     {
         @* Unity: SessionDashboardInfo.SetRed shows a Guide beside the red button, an arrow pointing at it, bobbing left
            and right (FIX-35; it was a hover tooltip here). *@
         <div class="guided">
-            <a class="sessions none" href="@Links.Sessions(Sip)" aria-describedby="@tipId"><Icon Name="sessions" /><span>@SessionsText</span><Icon Name="arrow" /></a>
+            <a class="sessions none" data-hint="sessions" href="@Links.Sessions(Sip)" aria-describedby="@tipId"><Icon Name="sessions" /><span>@SessionsText</span><Icon Name="arrow" /></a>
             <p class="guide" id="@tipId">@Localization.CapGet("g_create_new_session")</p>
         </div>
     }

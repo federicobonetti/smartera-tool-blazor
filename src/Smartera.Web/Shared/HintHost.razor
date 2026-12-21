@@ -1,0 +1,101 @@
+@* ONB-1: shows a page's first-use hints one at a time, in order, as a green callout next to its target (the style of
+   the board's no-session guide). "Next" / "Got it" marks the hint read; "Skip tips" marks every hint read; the
+   account menu's "Show tips again" brings them back. js/hints.js places the callout and hides it while a dialog is
+   open. The callout does not take the focus; its buttons are reachable with Tab and its text is announced. *@
+@implements IAsyncDisposable
+@inject HintService Service
+@inject IJSRuntime JS
+
+@if (current != null)
+{
+    <div class="hint" @ref="callout" data-open="false" data-side="@current.Side" aria-live="polite">
+        <p class="hint-text">@Localization.CapGet(current.TextKey)</p>
+        <div class="hint-actions">
+            <span class="hint-step">@string.Format(Localization.Get("web_hint_step"), Step, Hints.Count)</span>
+            <button class="hint-skip" type="button" @onclick="Service.SkipAll">@Localization.CapGet("web_hint_skip")</button>
+            <button class="hint-next" type="button" @onclick="Next">@Localization.CapGet(IsLast ? "web_hint_done" : "web_hint_next")</button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<HintService.Hint> Hints { get; set; } = [];
+
+    // Targets not on the page on this visit (for example no ingredient yet): shown on a later visit.
+    private readonly HashSet<string> missing = new();
+    private HintService.Hint? current, tracked;
+    private int resets;
+    private ElementReference callout;
+    private IJSObjectReference? module;
+    private DotNetObjectReference<HintHost>? self;
+
+    private List<HintService.Hint> Pending => Hints.Where(h => !Service.IsDone(h.Id) && !missing.Contains(h.Id)).ToList();
+    private int Step => current == null ? 0 : Hints.ToList().IndexOf(current) + 1;
+    private bool IsLast => Pending.Count <= 1;
+
+    protected override void OnInitialized()
+    {
+        resets = Service.Resets;
+        Service.Changed += OnChanged;
+    }
+
+    protected override void OnParametersSet() => current = Pending.FirstOrDefault();
+
+    private void OnChanged() => InvokeAsync(() =>
+    {
+        if (resets != Service.Resets) missing.Clear();
+        resets = Service.Resets;
+        current = Pending.FirstOrDefault();
+        StateHasChanged();
+    });
+
+    private void Next()
+    {
+        if (current != null) Service.MarkDone(current.Id); // Changed moves on to the next one
+    }
+
+    // Escape (hints.js): the same as Next / Got it.
+    [JSInvokable]
+    public void Close() => InvokeAsync(Next);
+
+    [JSInvokable]
+    public void Missing()
+    {
+        if (current != null) missing.Add(current.Id);
+        current = Pending.FirstOrDefault();
+        StateHasChanged();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (current == tracked) return;
+        tracked = current;
+        try
+        {
+            if (current == null)
+            {
+                if (module != null) await module.InvokeVoidAsync("untrack");
+                return;
+            }
+            module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/hints.js");
+            self ??= DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("track", callout, current.Target, current.Side, self);
+        }
+        catch (JSException) { } // without it, no hints: the page works as before
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Service.Changed -= OnChanged;
+        try
+        {
+            if (module != null)
+            {
+                await module.InvokeVoidAsync("untrack");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { }
+        self?.Dispose();
+    }
+}

@@ -21,7 +21,7 @@
         {
             <h2 class="group" style="--ingredient:@color">@Ingredient.GetTranslationFromCode(Ingredient.GetCode(ingredient.name))</h2>
         }
-        <ul class="rows">
+        <ul class="rows" data-hint="instances">
             @foreach (Instance instance in instances)
             {
                 bool faded = !SessionFilter.Shows(SelectedSessions, instance);
@@ -44,7 +44,7 @@
 
 @if (Ingredient != null)
 {
-    <button class="add" type="button" aria-label="@Localization.CapGet("add_instance")" @onclick="StartAdding"><Icon Name="plus" /></button>
+    <button class="add" type="button" data-hint="add" aria-label="@Localization.CapGet("add_instance")" @onclick="StartAdding"><Icon Name="plus" /></button>
 }
 
 @if (form)

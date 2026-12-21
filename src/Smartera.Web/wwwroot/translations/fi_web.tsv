@@ -27,3 +27,15 @@ web_signing_out	Kirjaudutaan ulos…
 web_login_failed	Kirjautuminen epäonnistui. Yritä uudelleen.
 web_logout_failed	Uloskirjautuminen epäonnistui.
 web_show_description	Näytä kuvaus
+web_hint_category	Jokainen kuusikulmio on ainesosaluokka. Napsauta sitä nähdäksesi ja lisätäksesi sen ainesosia.
+web_hint_sessions	Ainesosat lisätään istunnon aikana: luo ja aktivoi istunto täältä.
+web_hint_all	Näe kaikki tämän SIP:n ainesosat kerralla.
+web_hint_add	Lisää ainesosa tähän luokkaan.
+web_hint_move	Napsauta ainesosaa nostaaksesi ja siirtääksesi sen; ⋯ muokkaa tai poista.
+web_hint_move_phone	Napauta ainesosaa muokataksesi tai poistaaksesi sen.
+web_hint_cards	Kortit selittävät tämän luokan; pohdintakysymykset auttavat miettimään sitä.
+web_hint_step	{0} / {1}
+web_hint_next	Seuraava
+web_hint_done	Selvä
+web_hint_skip	Ohita vinkit
+web_hint_reset	Näytä vinkit uudelleen

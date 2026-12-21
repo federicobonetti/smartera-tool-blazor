@@ -5,7 +5,7 @@
 @if (Compact)
 {
     @* MOB-1: on phones, two buttons above the list instead of the drawer. *@
-    <div class="compact">
+    <div class="compact" data-hint="cards">
         @if (cards.Count > 0)
         {
             <button class="chip" type="button" @onclick="() => Zoom(Deck.Cards)">@Localization.CapGet("web_cards")</button>
@@ -16,7 +16,7 @@
 else
 {
 <aside class="drawer @(open ? "open" : "")" aria-label="@Localization.CapGet("web_cards")">
-    <button class="handle" type="button" aria-expanded="@(open ? "true" : "false")" aria-controls="@panelId"
+    <button class="handle" type="button" data-hint="cards" aria-expanded="@(open ? "true" : "false")" aria-controls="@panelId"
             aria-label="@Localization.CapGet("web_cards")" @onclick="() => open = !open">
         <span aria-hidden="true">@(open ? "▶" : "◀")</span>
     </button>

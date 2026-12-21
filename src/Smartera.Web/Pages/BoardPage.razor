@@ -31,6 +31,8 @@
             <footer>
                 <SessionChips Sessions="sip.GetSessions().Select(s => s.sessionNumber)" Selected="selected" OnChanged="StateHasChanged" />
             </footer>
+            @* ONB-1: first-use hints. *@
+            <HintHost Hints="@(Layout.IsPhone ? HintService.PhoneBoard : HintService.Board)" />
         </main>
     }
     else
@@ -55,6 +57,11 @@
                 <a class="back" href="@Links.Board(sip)" aria-label="@Localization.CapGet("board")"><Icon Name="back" /></a>
                 <SessionChips Sessions="sip.GetSessions().Select(s => s.sessionNumber)" Selected="selected" OnChanged="StateHasChanged" />
             </div>
+            @* ONB-1: first-use hints, inside an ingredient category only ("All ingredients" has no + and no cards). *@
+            @if (tile.Code != BoardLayout.All)
+            {
+                <HintHost @key="Layout.IsPhone" Hints="@(Layout.IsPhone ? HintService.PhoneInstances : HintService.Instances)" />
+            }
         </main>
     }
 }

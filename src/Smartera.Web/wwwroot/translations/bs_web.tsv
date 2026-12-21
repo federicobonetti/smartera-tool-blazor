@@ -27,3 +27,15 @@ web_signing_out	Odjava u toku…
 web_login_failed	Prijava nije uspjela. Pokušajte ponovo.
 web_logout_failed	Odjava nije uspjela.
 web_show_description	Prikaži opis
+web_hint_category	Svaki šestougao je kategorija sastojaka. Kliknite na njega da vidite i dodate njegove sastojke.
+web_hint_sessions	Sastojci se dodaju tokom sesije: kreirajte i aktivirajte sesiju odavde.
+web_hint_all	Pogledajte sve sastojke ovog SIP-a odjednom.
+web_hint_add	Dodajte sastojak ovoj kategoriji.
+web_hint_move	Kliknite na sastojak da ga podignete i pomjerite; ⋯ za uređivanje ili brisanje.
+web_hint_move_phone	Dodirnite sastojak da ga uredite ili obrišete.
+web_hint_cards	Kartice objašnjavaju ovu kategoriju; pitanja za razmišljanje pomažu vam da je promislite.
+web_hint_step	{0} / {1}
+web_hint_next	Sljedeće
+web_hint_done	Razumijem
+web_hint_skip	Preskoči savjete
+web_hint_reset	Ponovo prikaži savjete

@@ -1,4 +1,5 @@
 @* Logo, breadcrumb, the views of the open SIP, and the account menu with the language choice. *@
+@inject HintService Hints
 @inject AppState State
 @inject LocalizationService Texts
 @inject AuthState Auth
@@ -43,6 +44,7 @@
             <div class="menu">
                 <strong class="user">@Auth.Account.username</strong>
                 <button class="privacy" @onclick="OpenPrivacy">@Localization.Get("web_privacy")</button>
+                <button class="hints" @onclick="ShowTips">@Localization.CapGet("web_hint_reset")</button>
                 <button class="logout" @onclick="LogOut">@Localization.CapGet("logout")</button>
                 <strong id="menu-language">@Localization.Get("web_language")</strong>
                 <div role="group" aria-labelledby="menu-language" style="display:flex;flex-direction:column">
@@ -60,6 +62,13 @@
 @code {
     private bool open;
     private FirstRun? firstRun;
+
+    // ONB-1: every first-use hint shows again.
+    private void ShowTips()
+    {
+        open = false;
+        Hints.Reset();
+    }
 
     // Unity: the account menu's Privacy button opens the privacy notice again.
     private void OpenPrivacy()

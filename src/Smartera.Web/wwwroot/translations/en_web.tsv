@@ -27,3 +27,15 @@ web_signing_out	Signing out…
 web_login_failed	Login failed. Please try again.
 web_logout_failed	Logout failed.
 web_show_description	Show description
+web_hint_category	Each hexagon is an ingredient category. Click one to see and add its ingredients.
+web_hint_sessions	Ingredients are added during a session: create and activate one from here.
+web_hint_all	See every ingredient of this SIP at once.
+web_hint_add	Add an ingredient to this category.
+web_hint_move	Click an ingredient to pick it up and move it; ⋯ to edit or delete it.
+web_hint_move_phone	Tap an ingredient to edit or delete it.
+web_hint_cards	Cards explain this category; reflection questions help you think it through.
+web_hint_step	{0} / {1}
+web_hint_next	Next
+web_hint_done	Got it
+web_hint_skip	Skip tips
+web_hint_reset	Show tips again

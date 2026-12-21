@@ -6,6 +6,7 @@
     {
         BoardTile tile = Ordered[i];
         bool isAll = tile.Code == BoardLayout.All;
+        string? hint = isAll ? "all" : tile.Code == HintCategory ? "category" : null; @* ONB-1 hint targets *@
         Ingredient? ingredient = isAll ? null : BoardLayout.FindIngredient(Sip, tile);
         bool active = isAll || ingredient?.active == true;
         bool faded = !active || (ingredient != null && !SessionFilter.Shows(SelectedSessions, ingredient));
@@ -14,7 +15,7 @@
         bool shown = described == tile.Code;
 
         <li @key="tile.Code" class="cell @(i % 2 == 0 ? "left" : "right") @(shown ? "open" : "")" style="grid-row:@(i / 2 + 1)">
-            <button class="hex @(faded ? "faded" : "")" type="button" disabled="@(!active)"
+            <button class="hex @(faded ? "faded" : "")" type="button" disabled="@(!active)" data-hint="@hint"
                     aria-label="@(count > 0 ? $"{label}, {count}" : label)" @onclick="() => OnOpen.InvokeAsync(tile)">
                 <svg viewBox="-0.5 -0.44 1 0.88" aria-hidden="true" focusable="false">
                     @if (isAll)
@@ -48,6 +49,9 @@
 </ol>
 
 @code {
+    // ONB-1: the first active ingredient category, in reading order, carries the board's category hint.
+    private string? HintCategory => HintService.FirstCategory(Sip, Ordered);
+
     private static int count;
     private readonly int id = ++count;
     private string? described;

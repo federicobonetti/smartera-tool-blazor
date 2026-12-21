@@ -27,3 +27,15 @@ web_signing_out	Odjava poteka…
 web_login_failed	Prijava ni uspela. Poskusite znova.
 web_logout_failed	Odjava ni uspela.
 web_show_description	Prikaži opis
+web_hint_category	Vsak šestkotnik je kategorija sestavin. Kliknite nanj, da vidite in dodate njegove sestavine.
+web_hint_sessions	Sestavine se dodajajo med sejo: ustvarite in aktivirajte sejo tukaj.
+web_hint_all	Oglejte si vse sestavine tega SIP-a naenkrat.
+web_hint_add	Dodajte sestavino v to kategorijo.
+web_hint_move	Kliknite sestavino, da jo primete in premaknete; ⋯ za urejanje ali brisanje.
+web_hint_move_phone	Tapnite sestavino, da jo uredite ali izbrišete.
+web_hint_cards	Kartice pojasnjujejo to kategorijo; vprašanja za razmislek vam pomagajo o njej razmisliti.
+web_hint_step	{0} / {1}
+web_hint_next	Naslednje
+web_hint_done	Razumem
+web_hint_skip	Preskoči namige
+web_hint_reset	Znova pokaži namige

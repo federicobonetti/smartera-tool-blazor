@@ -6,6 +6,7 @@
     {
         BoardTile tile = BoardLayout.Tiles[i];
         bool isAll = tile.Code == BoardLayout.All;
+        string? hint = isAll ? "all" : tile.Code == HintCategory ? "category" : null; @* ONB-1 hint targets *@
         Ingredient? ingredient = isAll ? null : BoardLayout.FindIngredient(Sip, tile);
         bool active = isAll || ingredient?.active == true;
         bool faded = !active || (ingredient != null && !SessionFilter.Shows(SelectedSessions, ingredient));
@@ -14,7 +15,7 @@
 
         <g @key="tile.Code" transform="@HexShape.Translate(tile.X, tile.Y)">
             <g class="tile enter @(faded ? "faded" : "") @(active ? "active" : "")" style="animation-delay:@((i + 1) * 25)ms"
-               role="button" tabindex="@(active ? 0 : -1)" aria-disabled="@(active ? "false" : "true")"
+               role="button" tabindex="@(active ? 0 : -1)" aria-disabled="@(active ? "false" : "true")" data-hint="@hint"
                aria-label="@(count > 0 ? $"{label}, {count}" : label)" aria-describedby="@(isAll ? null : DescriptionId(tile))"
                @onmouseenter="() => Hover(isAll ? null : tile.Code)" @onmouseleave="() => Hover(null)"
                @onfocus="() => Focus(isAll ? null : tile.Code)" @onblur="() => Focus(null)"
@@ -53,6 +54,9 @@
 </div>
 
 @code {
+    // ONB-1: the first active ingredient category carries the board's category hint.
+    private string? HintCategory => HintService.FirstCategory(Sip, BoardLayout.Tiles);
+
     // The SVG's viewBox; the descriptions use it to sit above their tile.
     private const float ViewLeft = -2.1f, ViewTop = -1.5f, ViewWidth = 4.2f, ViewHeight = 5f;
 

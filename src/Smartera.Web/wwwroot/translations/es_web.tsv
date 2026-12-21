@@ -27,3 +27,15 @@ web_signing_out	Cerrando sesión…
 web_login_failed	No se pudo iniciar sesión. Inténtalo de nuevo.
 web_logout_failed	No se pudo cerrar sesión.
 web_show_description	Mostrar descripción
+web_hint_category	Cada hexágono es una categoría de ingredientes. Haz clic en uno para ver y agregar sus ingredientes.
+web_hint_sessions	Los ingredientes se agregan durante una sesión: crea y activa una desde aquí.
+web_hint_all	Ve todos los ingredientes de este SIP a la vez.
+web_hint_add	Agrega un ingrediente a esta categoría.
+web_hint_move	Haz clic en un ingrediente para tomarlo y moverlo; ⋯ para editarlo o eliminarlo.
+web_hint_move_phone	Toca un ingrediente para editarlo o eliminarlo.
+web_hint_cards	Las cartas explican esta categoría; las preguntas de reflexión te ayudan a pensarla.
+web_hint_step	{0} / {1}
+web_hint_next	Siguiente
+web_hint_done	Entendido
+web_hint_skip	Omitir consejos
+web_hint_reset	Mostrar consejos de nuevo

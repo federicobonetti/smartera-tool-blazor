@@ -27,3 +27,15 @@ web_signing_out	Disconnessione in corso…
 web_login_failed	Accesso non riuscito. Riprova.
 web_logout_failed	Disconnessione non riuscita.
 web_show_description	Mostra descrizione
+web_hint_category	Ogni esagono è una categoria di ingredienti. Fai clic su uno per vederne e aggiungerne gli ingredienti.
+web_hint_sessions	Gli ingredienti si aggiungono durante una sessione: creane e attivane una da qui.
+web_hint_all	Vedi tutti gli ingredienti di questo SIP insieme.
+web_hint_add	Aggiungi un ingrediente a questa categoria.
+web_hint_move	Fai clic su un ingrediente per prenderlo e spostarlo; ⋯ per modificarlo o eliminarlo.
+web_hint_move_phone	Tocca un ingrediente per modificarlo o eliminarlo.
+web_hint_cards	Le carte spiegano questa categoria; le domande di riflessione ti aiutano a ragionarci.
+web_hint_step	{0} / {1}
+web_hint_next	Avanti
+web_hint_done	Ho capito
+web_hint_skip	Salta i suggerimenti
+web_hint_reset	Mostra di nuovo i suggerimenti
