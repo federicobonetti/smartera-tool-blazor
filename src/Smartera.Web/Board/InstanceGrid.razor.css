@@ -40,15 +40,16 @@
     pointer-events: none;
 }
 
+/* FIX-27: at the bottom; at the top it was under the page's top bar. */
 .placing-help {
     position: absolute;
     z-index: 6;
-    top: 1rem;
+    bottom: 1rem;
     left: 50%;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    max-width: calc(100vw - 2rem);
+    max-width: min(40rem, calc(100vw - 2rem));
     box-sizing: border-box;
     padding: 0.5rem 0.5rem 0.5rem 1rem;
     border-radius: 0.8rem;
