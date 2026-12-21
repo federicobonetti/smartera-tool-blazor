@@ -1,0 +1,37 @@
+@* FIX-36 (not in Unity): moves an instance to another session of its SIP, from the instance's menu. *@
+<Dialog Title="@Localization.CapGet("web_change_session")" OnCancel="() => OnCancel.InvokeAsync()">
+    <ChildContent>
+        <fieldset class="sessions">
+            <legend class="visually-hidden">@Instance.name</legend>
+            @foreach (Session session in Sip.GetSessions().OrderBy(s => s.sessionNumber))
+            {
+                <label class="choice @(session == chosen ? "chosen" : "")">
+                    <input type="radio" name="@name" checked="@(session == chosen)" @onchange="() => chosen = session"
+                           data-autofocus="@(session == chosen ? "" : null)" />
+                    <span>@SessionRules.TitleText(session)</span>
+                </label>
+            }
+        </fieldset>
+    </ChildContent>
+    <Actions>
+        <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => OnCancel.InvokeAsync()">@Localization.CapGet("web_cancel")</AppButton>
+        <AppButton Class="confirm" Style="AppButton.ButtonStyle.Theme" Disabled="@(chosen == null)" OnClick="Confirm">@Localization.CapGet("confirm")</AppButton>
+    </Actions>
+</Dialog>
+
+@code {
+    private static int count;
+    private readonly string name = $"session-choice-{++count}";
+
+    [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
+    [Parameter, EditorRequired] public Instance Instance { get; set; } = default!;
+    [Parameter] public EventCallback<Session> OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private Session? chosen;
+
+    protected override void OnInitialized() =>
+        chosen = Sip.GetSessions().FirstOrDefault(s => s.sessionNumber == Instance.sessionNumber);
+
+    private Task Confirm() => chosen == null ? Task.CompletedTask : OnConfirm.InvokeAsync(chosen);
+}

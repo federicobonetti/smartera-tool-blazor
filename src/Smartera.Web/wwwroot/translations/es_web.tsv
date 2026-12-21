@@ -48,6 +48,7 @@ web_hint_missions_go	Las misiones son tareas por completar; → te lleva a donde
 web_hint_missions_add	Agrega una misión propia.
 web_hint_timeline_switch	Cambia entre una sola línea y una línea por categoría de ingredientes.
 web_hint_sesam_next	SESAM es una encuesta por pasos: responde y continúa con Siguiente. Las respuestas se guardan sobre la marcha.
-web_hint_report_print	Este informe reúne todo el SIP; imprímelo o guárdalo como PDF.
+web_hint_report_print	Este informe reúne todo el SIP; imprímelo.
 web_hint_access_code	Comparte este código para invitar personas al SIP.
 web_hint_page	Mostrar los consejos de esta página
+web_change_session	Cambiar sesión

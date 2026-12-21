@@ -48,6 +48,7 @@ web_hint_missions_go	Tehtävät ovat suoritettavia tehtäviä; → vie sinut pai
 web_hint_missions_add	Lisää oma tehtävä.
 web_hint_timeline_switch	Vaihda yhden rivin ja ainesosaluokittaisten rivien välillä.
 web_hint_sesam_next	SESAM on vaiheittainen kysely: vastaa ja jatka Seuraava-painikkeella. Vastaukset tallentuvat samalla.
-web_hint_report_print	Tämä raportti kokoaa koko SIP:n; tulosta se tai tallenna PDF:nä.
+web_hint_report_print	Tämä raportti kokoaa koko SIP:n; tulosta se.
 web_hint_access_code	Jaa tämä koodi kutsuaksesi ihmisiä SIP:iin.
 web_hint_page	Näytä tämän sivun vinkit
+web_change_session	Vaihda istunto

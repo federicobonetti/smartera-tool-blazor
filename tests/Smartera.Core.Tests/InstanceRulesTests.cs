@@ -196,4 +196,24 @@ public class InstanceRulesTests
         Assert.That((InstanceRules.CanCreate(s), InstanceRules.CanMove(s), InstanceRules.CanEditOrDelete(s), InstanceRules.CanSort(s)),
             Is.EqualTo((create, move, editDelete, sort)));
     }
+
+    // FIX-36: an instance moves to another session of its SIP.
+    [Test]
+    public void ChangeSessionMovesAnInstanceToAnotherSessionOfTheSip()
+    {
+        var sip = new SIP(new Account("owner"));
+        var one = new Session { id = "s1", sessionNumber = 1 };
+        Assert.That(InstanceRules.CanChangeSession(sip), Is.False);
+        sip.AddSession(one);
+        Assert.That(InstanceRules.CanChangeSession(sip), Is.False);
+        var two = new Session { id = "s2", sessionNumber = 2 };
+        sip.AddSession(two);
+        Assert.That(InstanceRules.CanChangeSession(sip), Is.True);
+
+        var instance = new Instance { name = "x", sessionNumber = 1 };
+        Assert.That(InstanceRules.ChangeSession(sip, instance, two), Is.True);
+        Assert.That(instance.sessionNumber, Is.EqualTo(2));
+        Assert.That(InstanceRules.ChangeSession(sip, instance, new Session { id = "other", sessionNumber = 9 }), Is.False);
+        Assert.That(instance.sessionNumber, Is.EqualTo(2));
+    }
 }

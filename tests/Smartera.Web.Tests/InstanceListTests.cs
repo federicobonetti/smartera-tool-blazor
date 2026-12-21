@@ -132,4 +132,29 @@ public class InstanceListTests : ComponentTest
         chips[0].Click();
         Assert.That(Progress("m2"), Is.EqualTo(1));
     }
+
+    // FIX-36: "Change session" in the menu, only with two sessions or more; confirming moves the ingredient.
+    [Test]
+    public void TheMenuChangesAnIngredientsSession()
+    {
+        Sip.AddSession(new Session { id = "s1", sessionNumber = 1 });
+        Instance one = Placed("people", "one", (0, 0));
+        one.sessionNumber = 1;
+        var cut = RenderList(IngredientOf("people"));
+        cut.Find("button.row").Click();
+        Assert.That(cut.FindAll(".change-session"), Is.Empty);
+        cut.Find("[role=dialog] .light, [role=dialog] button").Click();
+
+        Sip.AddSession(new Session { id = "s2", sessionNumber = 2, title = "second" });
+        cut = RenderList(IngredientOf("people"));
+        cut.Find("button.row").Click();
+        cut.Find(".change-session").Click();
+        var choices = cut.FindAll(".choice input");
+        Assert.That(choices, Has.Count.EqualTo(2));
+        Assert.That(choices[0].HasAttribute("checked"), Is.True);
+        choices[1].Change(true);
+        cut.Find(".confirm").Click();
+        Assert.That(one.sessionNumber, Is.EqualTo(2));
+        Assert.That(cut.FindAll("[role=dialog]"), Is.Empty);
+    }
 }

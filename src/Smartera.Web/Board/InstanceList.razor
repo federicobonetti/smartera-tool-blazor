@@ -58,9 +58,18 @@
         <Actions>
             <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => menuFor = null">@Localization.CapGet("web_cancel")</AppButton>
             <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="EditFromMenu" data-autofocus>@Localization.CapGet("edit")</AppButton>
+            @if (InstanceRules.CanChangeSession(Sip))
+            {
+                <AppButton Class="change-session" Style="AppButton.ButtonStyle.Dark" OnClick="ChangeSessionFromMenu">@Localization.CapGet("web_change_session")</AppButton>
+            }
             <AppButton Style="AppButton.ButtonStyle.Negative" OnClick="DeleteFromMenu">@Localization.CapGet("delete")</AppButton>
         </Actions>
     </Dialog>
+}
+
+@if (sessionFor != null)
+{
+    <SessionChooser Sip="Sip" Instance="sessionFor" OnConfirm="ConfirmSession" OnCancel="() => sessionFor = null" />
 }
 
 @code {
@@ -71,7 +80,7 @@
 
     private bool canEdit;
     private bool form;
-    private Instance? editing, menuFor;
+    private Instance? editing, menuFor, sessionFor;
     private Ingredient? menuOwner;
 
     // One group per ingredient that has instances; one ingredient: just its own (even when empty, no group).
@@ -145,6 +154,16 @@
     {
         FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Deletion);
         (form, editing, menuFor) = (true, menuFor, null);
+    }
+
+    // FIX-36: the instance moves to another session (the menu's opening already counted the Interaction).
+    private void ChangeSessionFromMenu() => (sessionFor, menuFor) = (menuFor, null);
+
+    private void ConfirmSession(Session session)
+    {
+        Instance instance = sessionFor!;
+        sessionFor = null;
+        if (InstanceRules.ChangeSession(Sip, instance, session)) SaveManager.Save();
     }
 
     private async Task DeleteFromMenu()

@@ -88,9 +88,18 @@ else if (panX != 0 || panY != 0)
         <Actions>
             <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => menuFor = null">@Localization.CapGet("web_cancel")</AppButton>
             <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="EditFromMenu" data-autofocus>@Localization.CapGet("edit")</AppButton>
+            @if (InstanceRules.CanChangeSession(Sip))
+            {
+                <AppButton Class="change-session" Style="AppButton.ButtonStyle.Dark" OnClick="ChangeSessionFromMenu">@Localization.CapGet("web_change_session")</AppButton>
+            }
             <AppButton Style="AppButton.ButtonStyle.Negative" OnClick="DeleteFromMenu">@Localization.CapGet("delete")</AppButton>
         </Actions>
     </Dialog>
+}
+
+@if (sessionFor != null)
+{
+    <SessionChooser Sip="Sip" Instance="sessionFor" OnConfirm="ConfirmSession" OnCancel="() => sessionFor = null" />
 }
 
 @code {
@@ -116,7 +125,7 @@ else if (panX != 0 || panY != 0)
     private (int column, int row) cursor;
     private bool refused;
     private bool form;
-    private Instance? editing, menuFor;
+    private Instance? editing, menuFor, sessionFor;
 
     private bool Placing => adding != null || moving != null;
     private (float x, float y) CursorPlace { get { var p = InstanceRules.PlaceOf(cursor); return (p.x, p.y); } }
@@ -275,6 +284,20 @@ else if (panX != 0 || panY != 0)
     {
         FeedbackManager.ActionPerformed(ElementType.Instance, ActionMode.Deletion);
         (form, editing, menuFor) = (true, menuFor, null);
+    }
+
+    // FIX-36: the instance moves to another session (the menu's opening already counted the Interaction).
+    private void ChangeSessionFromMenu() => (sessionFor, menuFor) = (menuFor, null);
+
+    private async Task ConfirmSession(Session session)
+    {
+        Instance instance = sessionFor!;
+        sessionFor = null;
+        if (!InstanceRules.ChangeSession(Sip, instance, session)) return;
+        revision++;
+        SaveManager.Save();
+        StateHasChanged();
+        await FocusGrid();
     }
 
     private async Task DeleteFromMenu()

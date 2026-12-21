@@ -89,4 +89,26 @@ public class MissionActionTests : ComponentTest
         grid.Find("button.more").Click();
         Assert.That(Progress("m4"), Is.EqualTo(1));
     }
+
+    // FIX-36: the hexagon menu's "Change session" moves the ingredient to the chosen session.
+    [Test]
+    public void TheHexagonMenuChangesTheSession()
+    {
+        Sip.AddSession(new Session { id = "s1", sessionNumber = 1, active = true });
+        Sip.AddSession(new Session { id = "s2", sessionNumber = 2 });
+        Ingredient people = IngredientOf("people");
+        InstanceRules.Create(Sip, people, "one", "", (0, 0));
+        Instance one = people.instances.Single();
+        Assert.That(one.sessionNumber, Is.EqualTo(1));
+        var grid = Context.Render<InstanceGrid>(p => p
+            .Add(c => c.Sip, Sip)
+            .Add(c => c.SelectedSessions, sessions)
+            .Add(c => c.Ingredient, people));
+
+        grid.Find("button.more").Click();
+        grid.Find(".change-session").Click();
+        grid.FindAll(".choice input")[1].Change(true);
+        grid.Find(".confirm").Click();
+        Assert.That(one.sessionNumber, Is.EqualTo(2));
+    }
 }

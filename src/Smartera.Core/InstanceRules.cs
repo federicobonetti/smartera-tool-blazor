@@ -105,6 +105,16 @@ public static class InstanceRules
         instance.description = description;
     }
 
+    // FIX-36 (not in Unity): an instance moves to another session of its SIP. Only the session number changes.
+    public static bool CanChangeSession(SIP sip) => sip?.GetSessions()?.Count >= 2;
+
+    public static bool ChangeSession(SIP sip, Instance instance, Session session)
+    {
+        if (instance == null || session == null || sip?.GetSessions()?.Contains(session) != true) return false;
+        instance.sessionNumber = session.sessionNumber;
+        return true;
+    }
+
     // Unity: EditInstance.DeleteEffect (by id).
     public static void Delete(Ingredient ingredient, Instance instance) => ingredient.RemoveInstance(instance);
 

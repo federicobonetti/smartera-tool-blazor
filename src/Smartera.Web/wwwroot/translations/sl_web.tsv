@@ -48,6 +48,7 @@ web_hint_missions_go	Misije so naloge za dokončanje; → vas pelje tja, kjer ji
 web_hint_missions_add	Dodajte svojo misijo.
 web_hint_timeline_switch	Preklapljajte med eno vrstico in eno vrstico za vsako kategorijo sestavin.
 web_hint_sesam_next	SESAM je vprašalnik v korakih: odgovorite in nadaljujte z Naslednje. Odgovori se sproti shranjujejo.
-web_hint_report_print	To poročilo zbere celoten SIP; natisnite ga ali shranite kot PDF.
+web_hint_report_print	To poročilo zbere celoten SIP; natisnite ga.
 web_hint_access_code	Delite to kodo, da povabite ljudi v SIP.
 web_hint_page	Pokaži namige te strani
+web_change_session	Spremeni sejo
