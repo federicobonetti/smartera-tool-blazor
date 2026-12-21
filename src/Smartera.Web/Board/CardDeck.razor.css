@@ -27,11 +27,42 @@ p { margin: 0; line-height: 1.45; }
 .lead { font-size: 1.05rem; }
 .question { margin-top: 1rem; font-weight: 700; }
 .picture { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 1rem; background: #fff; }
-.count { margin-top: 0.5rem; color: #555; text-align: center; }
+.count { grid-column: 2; margin: 0; color: #555; text-align: center; }
+.pager { display: none; }
 
+/* FIX-24: narrow screens. The window fills the screen; the picture and the text scroll together, so the text gets
+   nearly the whole height; ◀ 1 / 5 ▶ joins the buttons in one row at the bottom. The title stays for screen readers:
+   the card shows its own. */
 @media (max-width: 600px) {
-    .stage { grid-template-columns: 1fr 1fr; }
-    .card { grid-column: 1 / -1; grid-row: 1; }
-    .nav { justify-self: center; }
-    figcaption { max-height: calc(100dvh - 34vh - 23rem); } /* the ◀ ▶ row below the card */
+    .deck ::deep .backdrop { padding: 0; }
+    .deck ::deep .dialog {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+        border-radius: 0;
+        overflow: hidden;
+    }
+    .deck ::deep .dialog h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .deck ::deep .dialog .body { flex: 1; min-height: 0; margin: 0 0 0.5rem; overflow: auto; }
+    .deck ::deep .dialog .actions { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
+    .deck ::deep .dialog .actions .app-button { min-width: 0; padding: 0.4rem 0.7rem; }
+    .stage { display: block; }
+    .stage > .nav, .count { display: none; }
+    figure { border-radius: 1rem; }
+    figure img { height: auto; max-height: none; aspect-ratio: auto; }
+    figcaption { max-height: none; overflow: visible; }
+    .picture { max-height: none; }
+    .pager { display: flex; align-items: center; gap: 0.35rem; margin-right: auto; }
+    .pager .nav { width: 2.6rem; height: 2.6rem; font-size: 1.1rem; }
+    .pager-count { min-width: 3.2rem; color: #555; text-align: center; white-space: nowrap; }
 }

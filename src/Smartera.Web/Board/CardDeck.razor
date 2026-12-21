@@ -27,12 +27,18 @@
                     {
                         <img class="picture" src="@Pictures[index]" alt="@($"{Title} {index + 1}/{Count}")" />
                     }
-                    <p class="count" aria-live="polite">@(index + 1) / @Count</p>
                 </div>
                 <button class="nav" type="button" aria-label="@Localization.CapGet("next")" disabled="@(index >= Count - 1)" @onclick="() => Go(1)">▶</button>
+                <p class="count" aria-live="polite">@(index + 1) / @Count</p>
             </div>
         </ChildContent>
         <Actions>
+            @* FIX-24: on narrow screens ◀ 1 / 5 ▶ sits here, in the bottom row with the buttons (the CSS shows one of the two). *@
+            <div class="pager">
+                <button class="nav" type="button" aria-label="@Localization.CapGet("previous")" disabled="@(index == 0)" @onclick="() => Go(-1)">◀</button>
+                <span class="pager-count" aria-live="polite">@(index + 1) / @Count</span>
+                <button class="nav" type="button" aria-label="@Localization.CapGet("next")" disabled="@(index >= Count - 1)" @onclick="() => Go(1)">▶</button>
+            </div>
             @if (OnAddInstance.HasDelegate)
             {
                 <AppButton Style="AppButton.ButtonStyle.Theme" OnClick="() => OnAddInstance.InvokeAsync()"><Icon Name="plus" /> @Localization.CapGet("add_instance")</AppButton>
