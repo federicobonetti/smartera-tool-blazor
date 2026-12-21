@@ -9,7 +9,7 @@ self.addEventListener('fetch', event => event.respondWith(onFetch(event)));
 const cacheNamePrefix = 'smartera-app-';
 const cacheName = `${cacheNamePrefix}${self.assetsManifest.version}`;
 const keep = [/^_framework\//, /^css\//, /^js\//, /\.css$/, /^index\.html$/, /^manifest\.webmanifest$/, /^icon-512\.png$/,
-    /^translations\//, /^unity\/translations\//];
+    /^translations\//, /^unity\/translations\//, /^privacy\//]; // FIX-42: the privacy notices (FIX-40/41), about 45 KB
 const base = new URL('/', self.origin);
 const kept = self.assetsManifest.assets.filter(asset => keep.some(pattern => pattern.test(asset.url)));
 const keptUrls = new Set(kept.map(asset => new URL(asset.url, base).href));
