@@ -116,6 +116,31 @@ public class SesamAssessmentTests
         Assert.That(SesamReport.Build(a, default).partialNotice, Is.Null);
     }
 
+    // FIX-37: the board's "not complete" and the report's line when nothing is suggested.
+    [TestCase(2, 5, false)] // metrics above 3: categories suggested
+    [TestCase(5, 3, true)]  // strong answers, metrics not above 3: nothing suggested
+    public void IncompleteUntilAnswered_AndNoneSuggestedSaysWhy(int answer, int rating, bool noneSuggested)
+    {
+        SesamContent content = LoadContent();
+        Assert.That(SesamReport.IsIncomplete(sip, content), Is.True, "never started");
+        Assert.That(sip.sesam, Is.Null, "reading does not create it");
+        SesamAssessment a = Open();
+        while (a.CanGoNext)
+        {
+            if (a.Part == MacroSection.Qualitative)
+            {
+                foreach (Question question in a.CurrentSection.questions) a.SetAnswer(question, answer);
+                for (int i = 0; i < a.CurrentSection.metrics_to_monitor.Count; i++) a.SetRating(a.CurrentSection, i, rating);
+            }
+            else AnswerStep(a);
+            a.Next();
+        }
+        Assert.That(SesamReport.IsIncomplete(sip, content), Is.False);
+        SesamReportContent report = SesamReport.Build(a, default);
+        Assert.That(report.noneSuggested != null, Is.EqualTo(noneSuggested));
+        Assert.That(report.ingredients.All(i => i.priority == 0), Is.EqualTo(noneSuggested));
+    }
+
     [TestCase(Role.sipowner, false)]
     [TestCase(Role.admin, false)]
     [TestCase(Role.leadcodesigner, true)]

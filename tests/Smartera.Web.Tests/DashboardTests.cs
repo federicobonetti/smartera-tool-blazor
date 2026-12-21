@@ -1,8 +1,40 @@
+using System.Net;
+using System.Runtime.CompilerServices;
+using Microsoft.Extensions.DependencyInjection;
 using Smartera.Web.Board;
+using Smartera.Web.Services;
+using Smartera.Web.Shared;
 
 // The board's dashboard (Unity: SessionDashboardInfo, StakeholderDashboardInfo).
 public class DashboardTests : ComponentTest
 {
+    // FIX-37: StaticData reads the SESAM files the app serves from wwwroot/unity, here from the Unity snapshot.
+    private sealed class Files : HttpMessageHandler
+    {
+        private static string Assets([CallerFilePath] string file = "") =>
+            Path.GetFullPath(Path.Combine(Path.GetDirectoryName(file)!, "../../unity-assets/StreamingAssets"));
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+        {
+            string path = request.RequestUri!.AbsolutePath.TrimStart('/');
+            string local = path.StartsWith("unity/translations/") ? Path.Combine(Assets(), "Translations", path["unity/translations/".Length..])
+                : Path.Combine(Assets(), path["unity/data/".Length..]);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(File.ReadAllText(local)) });
+        }
+    }
+
+    [SetUp]
+    public void SetUpData()
+    {
+        Context.JSInterop.Mode = JSRuntimeMode.Loose;
+        Context.Services.AddSingleton(new StaticData(new HttpClient(new Files()) { BaseAddress = new Uri("http://localhost/") }));
+        Context.Services.AddSingleton(new HttpClient());
+        Context.Services.AddSingleton<AuthState>();
+        Context.Services.AddSingleton(sp => new ApiClient(new HttpClient(), sp.GetRequiredService<AuthState>(), ""));
+        Context.Services.AddSingleton<LocalStore>();
+        Context.Services.AddSingleton<LocalizationService>();
+    }
+
     private IRenderedComponent<Dashboard> RenderDashboard() => Context.Render<Dashboard>(p => p.Add(c => c.Sip, Sip));
 
     [Test]
@@ -49,5 +81,16 @@ public class DashboardTests : ComponentTest
         Sip.AddSession(new Session { id = "s1", sessionNumber = 1, active = true });
         SaveManager.Save();
         cut.WaitForAssertion(() => Assert.That(cut.FindAll("p.guide"), Is.Empty));
+    }
+
+    // FIX-37: SESAM not complete, with an (i) that explains it.
+    [Test]
+    public void AnUnansweredSesamShowsTheChipAndTheExplanation()
+    {
+        var cut = RenderDashboard();
+        cut.WaitForAssertion(() => Assert.That(cut.Find(".sesam-open").TextContent, Does.Contain(Localization.CapGet("web_sesam_incomplete"))));
+        Assert.That(cut.Find(".sesam-open").GetAttribute("href"), Is.EqualTo(Links.Sesam(Sip)));
+        cut.Find(".sesam-info").Click();
+        Assert.That(cut.Find(".sesam-about").TextContent, Is.EqualTo(Localization.CapGet("web_sesam_explained")));
     }
 }

@@ -37,6 +37,7 @@
 .value { text-align: right; font-variant-numeric: tabular-nums; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0 0 0.75rem; color: #333; font-size: 0.82rem; }
+.none-suggested { margin: 0 0 0.75rem; color: #555; font-size: 0.85rem; font-style: italic; } /* FIX-37 */
 .sample { display: inline-block; width: 1.4rem; height: 0.8rem; border-radius: 0.4rem; background: rgb(120 120 120 / 0.55); vertical-align: middle; }
 .prio-3 { color: #d4a017; }
 .prio-2 { color: #1e88e5; }

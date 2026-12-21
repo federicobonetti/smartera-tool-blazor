@@ -3,6 +3,8 @@
    Unity's ingredient count (HexGroup) is switched off in the scene, so it is not shown.
    Saves follow every change, so the buttons are read again on each save instead of Unity's per-frame checks. *@
 @implements IDisposable
+@inject StaticData Data
+@inject LocalizationService Languages
 
 <div class="dashboard">
     @if (ready)
@@ -20,7 +22,26 @@
     }
     @* Unity: StakeholderDashboardInfo opens StakeholderView. *@
     <a class="stakeholders" href="@Links.Stakeholders(Sip)"><Icon Name="person" /><span>@BoardDashboard.Text(BoardDashboard.Stakeholders(Sip), BoardDashboard.StakeholdersKey)</span><Icon Name="arrow" /></a>
+    @* FIX-37 (not in Unity): SESAM not complete, with an (i) that explains SESAM. *@
+    @if (sesamIncomplete)
+    {
+        <div class="sesam-state" role="status">
+            <a class="sesam-open" href="@Links.Sesam(Sip)"><span aria-hidden="true">⚠</span> @Localization.CapGet("web_sesam_incomplete")</a>
+            <button class="sesam-info" type="button" aria-label="@Localization.CapGet("web_sesam_about")" @onclick="() => aboutOpen = true">i</button>
+        </div>
+    }
 </div>
+
+@if (aboutOpen)
+{
+    <Dialog Title="@Localization.CapGet("web_sesam_about")" OnCancel="() => aboutOpen = false">
+        <ChildContent><p class="sesam-about">@Localization.CapGet("web_sesam_explained")</p></ChildContent>
+        <Actions>
+            <AppButton Style="AppButton.ButtonStyle.Light" OnClick="() => aboutOpen = false">@Localization.CapGet("web_close")</AppButton>
+            <AppButton Class="sesam-go" Style="AppButton.ButtonStyle.Theme" OnClick="GoToSesam" data-autofocus>@Localization.CapGet("web_sesam_go")</AppButton>
+        </Actions>
+    </Dialog>
+}
 
 @code {
     private static int count;
@@ -28,17 +49,39 @@
 
     [Parameter, EditorRequired] public SIP Sip { get; set; } = default!;
 
-    private bool ready;
+    private bool ready, sesamIncomplete, aboutOpen;
+    private SesamContent? sesam;
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
 
     private string SessionsText => BoardDashboard.Text(BoardDashboard.Sessions(Sip), BoardDashboard.SessionsKey);
 
     protected override void OnInitialized() => SaveManager.SaveRequested += Refresh;
 
-    protected override void OnParametersSet() => ready = BoardDashboard.SessionsReady(Sip);
+    protected override void OnParametersSet()
+    {
+        ready = BoardDashboard.SessionsReady(Sip);
+        sesamIncomplete = SesamReport.IsIncomplete(Sip, sesam);
+    }
+
+    // FIX-37: the SESAM questionnaire is needed to tell; without it (offline), no chip.
+    protected override async Task OnInitializedAsync()
+    {
+        try { sesam = await Data.SesamAsync(Languages.Current); }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException) { return; }
+        sesamIncomplete = SesamReport.IsIncomplete(Sip, sesam);
+    }
+
+    private void GoToSesam()
+    {
+        aboutOpen = false;
+        Navigation.NavigateTo(Links.Sesam(Sip));
+    }
 
     private void Refresh() => _ = InvokeAsync(() =>
     {
         ready = BoardDashboard.SessionsReady(Sip);
+        sesamIncomplete = SesamReport.IsIncomplete(Sip, sesam);
         StateHasChanged();
     });
 

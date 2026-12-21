@@ -29,6 +29,7 @@ public class SesamReportContent
     public string ifNeededLabel;
     public string notSuggestedLabel;
     public List<SesamReportIngredient> ingredients = new();
+    public string noneSuggested; // FIX-37: why no symbol is shown; null when something is suggested
 
     public string emotionTitle;
     public string emotionDescription;
@@ -116,6 +117,7 @@ public static class SesamReportHtml
         ".suggested { background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.12); }" +
         ".legend { display: flex; flex-wrap: wrap; font-size: 13px; color: #333333; margin: 0 0 10px 0; }" +
         ".legend span { margin-right: 18px; }" +
+        ".none-suggested { margin: 0 0 10px 0; font-size: 13px; font-style: italic; color: #555555; }" +
         ".sample { display: inline-block; width: 26px; height: 12px; border-radius: 6px; background: rgba(117,117,117,0.55); vertical-align: middle; margin-right: 6px; }" +
         ".ingredient { display: flex; align-items: center; margin: 6px 0; }" +
         ".symbol { width: 30px; text-align: center; font-size: 18px; font-weight: bold; }" +
@@ -180,6 +182,8 @@ public static class SesamReportHtml
           .Append("<span><b class=\"prio-1\">&#9675;</b> ").Append(Enc(c.ifNeededLabel)).Append("</span>")
           .Append("<span><i class=\"sample\"></i>").Append(Enc(c.notSuggestedLabel)).Append("</span>")
           .Append("</div>");
+        if (!string.IsNullOrEmpty(c.noneSuggested))
+            sb.Append("<p class=\"none-suggested\">").Append(Enc(c.noneSuggested)).Append("</p>");
         foreach (SesamReportIngredient ingredient in c.ingredients)
         {
             string modifier = ingredient.priority >= 2 ? " strong" : ingredient.priority == 0 ? " faded" : "";

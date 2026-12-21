@@ -23,6 +23,7 @@ public static class SesamReport
         Dictionary<string, DimensionScores> scores = SESAMHelper.CalculateQualitativeScores(
             content.Questionnaire, data.answers, content.Scoring, data.metricRatings);
 
+        List<SesamReportIngredient> ingredients = SuggestedIngredients(SESAMHelper.GetSuggestedIngredientCodes(content.Ingredients, scores));
         return new SesamReportContent
         {
             pageTitle = hasTitle ? $"{sipTitle} - {reportTitle}" : reportTitle,
@@ -44,7 +45,8 @@ public static class SesamReport
             niceToHaveLabel = Localization.CapGet("nice_to_have"),
             ifNeededLabel = Localization.CapGet("if_needed"),
             notSuggestedLabel = Localization.CapGet("not_suggested"),
-            ingredients = SuggestedIngredients(SESAMHelper.GetSuggestedIngredientCodes(content.Ingredients, scores)),
+            ingredients = ingredients,
+            noneSuggested = ingredients.All(i => i.priority == 0) ? Localization.CapGet("web_sesam_none_suggested") : null,
             emotionTitle = Localization.CapGet("emotion_map"),
             emotionDescription = Localization.CapGet("emotion_map_report_description"),
             placeLabel = Localization.CapGet("place/area"),
@@ -97,6 +99,11 @@ public static class SesamReport
                 .ToList()
         };
     }
+
+    // FIX-37: the board's "SESAM not complete": some question, metric or comparison unanswered (as the report's partial
+    // notice), or never started. Reads the SIP's SESAM without creating it.
+    public static bool IsIncomplete(SIP sip, SesamContent content) =>
+        sip != null && content != null && SESAMHelper.IsPartiallyAnswered(content.Questionnaire, content.Pairwise, sip.sesam ?? new SESAM());
 
     // SESAM-D20: every category except "smartness" (shown as "further"); the highest tier wins.
     private static List<SesamReportIngredient> SuggestedIngredients(DimensionAssociatedIngredients suggested)

@@ -94,6 +94,16 @@ public class SesamReportHtmlTests
         StringAssert.Contains("<div class=\"notice\">Careful &lt;b&gt;</div>", SesamReportHtml.Build(content, "en"));
     }
 
+    // FIX-37
+    [Test]
+    public void Build_SaysWhyWhenNothingIsSuggested()
+    {
+        StringAssert.DoesNotContain("none-suggested\">", SesamReportHtml.Build(Sample(), "en"));
+        SesamReportContent content = Sample();
+        content.noneSuggested = "None <b>";
+        StringAssert.Contains("<p class=\"none-suggested\">None &lt;b&gt;</p>", SesamReportHtml.Build(content, "en"));
+    }
+
     [Test]
     public void Build_HasBalancedElements()
     {

@@ -90,6 +90,11 @@
         <span><b class="prio-1">○</b> @report.ifNeededLabel</span>
         <span><i class="sample"></i> @report.notSuggestedLabel</span>
     </p>
+    @if (report.noneSuggested != null)
+    {
+        @* FIX-37: nothing suggested, so no symbol: say why. *@
+        <p class="none-suggested">@report.noneSuggested</p>
+    }
     <ul class="ingredients">
         @foreach (SesamReportIngredient ingredient in report.ingredients)
         {

@@ -52,3 +52,8 @@ web_hint_report_print	Ovaj izvještaj sabira cijeli SIP; odštampajte ga.
 web_hint_access_code	Podijelite ovaj kod da pozovete ljude u SIP.
 web_hint_page	Prikaži savjete za ovu stranicu
 web_change_session	Promijeni sesiju
+web_sesam_none_suggested	Nije predložena nijedna kategorija sastojaka: nijedna dimenzija nema nizak rezultat niti metrike visokog prioriteta.
+web_sesam_incomplete	SESAM nije završen
+web_sesam_about	Šta je SESAM?
+web_sesam_explained	SESAM je samoprocjena vaše zajednice u šest dimenzija: upitnik, mapa emocija i ponderisanje indikatora. Njegov završni izvještaj pokazuje snage i slabosti i predlaže koje kategorije sastojaka su vašem SIP-u najpotrebnije. Popunite sve sekcije: prijedlozi su pouzdani koliko i odgovori na kojima se zasnivaju.
+web_sesam_go	Idi na SESAM
