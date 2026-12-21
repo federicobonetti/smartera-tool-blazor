@@ -1,4 +1,4 @@
-.slot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; aspect-ratio: 2.15 / 1; } /* FIX-28: one card's shape, a half each */
+.slot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; aspect-ratio: 1.9 / 1; } /* FIX-28/29: one card's shape, a half each */
 
 .start {
     display: flex;

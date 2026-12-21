@@ -3,7 +3,7 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    aspect-ratio: 2.15 / 1; /* FIX-28: Unity's wide card (about 330 x 155); grows if its text needs more room */
+    aspect-ratio: 1.9 / 1; /* FIX-28/29: a wide card, as Unity's; grows if its text needs more room */
     padding: 0.9rem 1.25rem 0.9rem;
     border-radius: 1.5rem;
     background: var(--color-uibg);
