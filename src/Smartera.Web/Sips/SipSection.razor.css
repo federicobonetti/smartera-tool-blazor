@@ -1,3 +1,5 @@
 section { margin-bottom: 2.5rem; }
 h2 { margin: 0 0 1rem; color: #555; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.03em; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; } /* FIX-30: the full width, under the headings (was max 84rem, centred) */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(24rem, (100% - 3.1rem) / 3)), 1fr)); gap: 1.5rem; }
+/* FIX-30: the full width, under the headings (was max 84rem, centred). At most 3 a row, each a third of the width
+   (2 and then 1 when a third would be under 24rem); rows with fewer cards keep the same card size. */
