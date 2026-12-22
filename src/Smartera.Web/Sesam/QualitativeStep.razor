@@ -37,14 +37,19 @@
         @for (int m = 0; m < Section.metrics_to_monitor.Count; m++)
         {
             int metric = m;
+            @* FIX-44: a fieldset's legend stays out of its grid, so the row's grid is an inner div: the name (seen), then
+               the five radios under 1-5. The legend names the group for screen readers. *@
             <fieldset class="metric" disabled="@Assessment.ReadOnly">
-                <legend>@Section.metrics_to_monitor[metric]</legend>
-                @for (int r = 1; r <= 5; r++)
-                {
-                    int rating = r;
-                    <input type="radio" name="@($"m-{Section.section_id}-{metric}")" aria-label="@rating"
-                           checked="@(Assessment.RatingOf(Section, metric) == rating)" @onchange="() => Rate(metric, rating)" />
-                }
+                <legend class="visually-hidden">@Section.metrics_to_monitor[metric]</legend>
+                <div class="metric-row">
+                    <span class="metric-name" aria-hidden="true">@Section.metrics_to_monitor[metric]</span>
+                    @for (int r = 1; r <= 5; r++)
+                    {
+                        int rating = r;
+                        <input type="radio" name="@($"m-{Section.section_id}-{metric}")" aria-label="@rating"
+                               checked="@(Assessment.RatingOf(Section, metric) == rating)" @onchange="() => Rate(metric, rating)" />
+                    }
+                </div>
             </fieldset>
         }
         <textarea rows="3" aria-label="@Localization.CapGet("notes")" placeholder="@Localization.Get("web_metric_notes_placeholder")"
