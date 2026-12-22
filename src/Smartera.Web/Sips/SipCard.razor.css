@@ -7,7 +7,10 @@
     padding: 0.9rem 1.25rem 0.9rem;
     border-radius: 1.5rem;
     background: var(--color-uibg);
-    overflow: hidden;
+    /* FIX-43: clip, not hidden: the picture and corners are still clipped, but the card is not a scroll container,
+       so it grows taller than its shape instead of cropping its buttons. Its width sizes the text (container). */
+    overflow: clip;
+    container-type: inline-size;
 }
 
 /* The photo fades towards the edges, under a light veil that keeps the text readable. */
@@ -22,13 +25,26 @@
     -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent);
 }
 
-h3 { margin: 0; color: #333; font-size: 1.5rem; font-weight: 400; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+h3 {
+    display: -webkit-box;
+    flex: none;
+    margin: 0;
+    color: #333;
+    font-size: clamp(1.2rem, 5.5cqi, 1.5rem); /* FIX-43 */
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
 
 .description {
     display: -webkit-box;
     margin: 0.35rem 0;
     color: #333;
-    font-size: 0.85rem;
+    font-size: clamp(0.72rem, 3cqi, 0.85rem); /* FIX-43: the description gives way first */
     line-height: 1.3;
     text-align: center;
     overflow: hidden;
@@ -36,11 +52,11 @@ h3 { margin: 0; color: #333; font-size: 1.5rem; font-weight: 400; line-height: 1
     -webkit-line-clamp: 2;
 }
 
-.counts { margin: auto 0 0.6rem; padding: 0; list-style: none; color: #333; font-size: 1rem; }
+.counts { flex: none; margin: auto 0 0.6rem; padding: 0; list-style: none; color: #333; font-size: 1rem; }
 .counts li { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.2rem; }
 .counts ::deep .icon { font-size: 1.4rem; color: #5c8f84; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.actions { display: flex; flex: none; flex-wrap: wrap; gap: 0.5rem; } /* FIX-43: always shown, wrapping if needed */
 .action {
     display: inline-flex;
     align-items: center;
@@ -106,3 +122,13 @@ h3 { padding: 0 2.5rem; }
 /* Unity's ActivityDot, 25 px from the top left corner of the SIP opened last. Unity's is white; here it is the theme
    green with a white ring, because the web cards' pictures are light and a white dot disappears on them. */
 .activity { position: absolute; top: 19px; left: 19px; z-index: 2; width: 12px; height: 12px; border-radius: 50%; background: var(--color-active); box-shadow: 0 0 0 2px #fff; }
+
+/* FIX-43: narrow cards (phones, narrow windows): counts on one line, one line of description, smaller buttons. */
+@container (max-width: 26rem) {
+    .description { -webkit-line-clamp: 1; margin: 0.25rem 0; }
+    .counts { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .counts ::deep .icon { font-size: 1.2rem; }
+    .actions { gap: 0.4rem; }
+    .action { min-height: 1.9rem; padding: 0.15rem 0.6rem; font-size: 0.82rem; }
+    .action ::deep .icon { font-size: 1.1rem; }
+}

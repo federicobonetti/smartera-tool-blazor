@@ -1,4 +1,4 @@
-.slot { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; aspect-ratio: 1.9 / 1; } /* FIX-28/29: one card's shape, a half each */
+.slot { container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; aspect-ratio: 1.9 / 1; } /* FIX-28/29: one card's shape, a half each */
 
 .start {
     display: flex;
@@ -16,6 +16,6 @@
 }
 .start.create { background: var(--color-positive-light); }
 .start:disabled { cursor: not-allowed; }
-.name { font-size: 1.5rem; line-height: 1.2; }
-.hint { font-size: 0.8rem; line-height: 1.3; }
+.name { font-size: clamp(1.15rem, 5.5cqi, 1.5rem); line-height: 1.2; }
+.hint { font-size: clamp(0.7rem, 2.8cqi, 0.8rem); line-height: 1.3; } /* FIX-43: shrinks on narrow slots */
 .start ::deep .icon { margin: auto 0; font-size: 3rem; color: #666; }
